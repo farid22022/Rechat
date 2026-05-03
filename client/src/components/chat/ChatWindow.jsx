@@ -1,0 +1,141 @@
+import { AnimatePresence } from "framer-motion";
+import { ArrowLeft, FilePlus2, Image, Mic, MoreHorizontal, Send, Smile, X } from "lucide-react";
+import { useEffect, useMemo, useRef, useState } from "react";
+import { messageApi } from "../../api/messageApi";
+import { getSocket } from "../../socket/socket";
+import { useAuthStore } from "../../store/authStore";
+import { useChatStore } from "../../store/chatStore";
+import { conversationAvatarUser, conversationTitle } from "../../utils/conversation";
+import { formatDate } from "../../utils/format";
+import Avatar from "../shared/Avatar";
+import EmptyState from "../shared/EmptyState";
+import Skeleton from "../shared/Skeleton";
+import MessageBubble from "./MessageBubble";
+import TypingDots from "./TypingDots";
+
+const ChatWindow = ({ onBack, onDetails, onPreview, mobileOpen }) => {
+  const user = useAuthStore((state) => state.user);
+  const { activeConversation, messages, loadingMessages, addMessage, fetchMessages, typing } = useChatStore();
+  const listRef = useRef(null);
+  const [text, setText] = useState("");
+  const [files, setFiles] = useState([]);
+  const [replyTo, setReplyTo] = useState(null);
+
+  const list = useMemo(() => (activeConversation ? messages[activeConversation._id] || [] : []), [activeConversation, messages]);
+  const title = conversationTitle(activeConversation, user);
+  const avatarUser = conversationAvatarUser(activeConversation, user);
+
+  useEffect(() => {
+    listRef.current?.scrollTo({ top: listRef.current.scrollHeight, behavior: "smooth" });
+  }, [list.length, activeConversation?._id]);
+
+  useEffect(() => {
+    if (!activeConversation) return;
+    const socket = getSocket();
+    socket.emit("join_conversation", activeConversation._id);
+    socket.emit("mark_seen", { conversationId: activeConversation._id });
+    return () => socket.emit("leave_conversation", activeConversation._id);
+  }, [activeConversation]);
+
+  if (!activeConversation) {
+    return <EmptyState title="Choose a conversation" body="Search for people, open a seeded chat, or create a group to start messaging." />;
+  }
+
+  const sendTyping = (value) => {
+    setText(value);
+    const socket = getSocket();
+    socket.emit(value ? "typing" : "stop_typing", { conversationId: activeConversation._id });
+  };
+
+  const send = async (event) => {
+    event.preventDefault();
+    if (!text.trim() && files.length === 0) return;
+    const uploaded = await messageApi.create({
+      conversationId: activeConversation._id,
+      text,
+      files,
+      type: files[0]?.type?.startsWith("image/") ? "image" : files.length ? "file" : text.length <= 2 ? "emoji" : "text",
+      replyTo: replyTo?._id
+    });
+    addMessage(uploaded);
+    getSocket().emit("stop_typing", { conversationId: activeConversation._id });
+    setText("");
+    setFiles([]);
+    setReplyTo(null);
+  };
+
+  const loadOlder = () => {
+    if (list[0]) fetchMessages(activeConversation._id, list[0].createdAt);
+  };
+
+  return (
+    <section className={`${mobileOpen ? "flex" : "hidden md:flex"} h-full min-w-0 flex-1 flex-col bg-white/30 dark:bg-slate-950/20`}>
+      <header className="flex h-20 items-center gap-3 border-b border-white/60 px-4 dark:border-white/10">
+        <button className="icon-btn md:hidden" onClick={onBack} title="Back"><ArrowLeft size={20} /></button>
+        <Avatar user={avatarUser} online={activeConversation.type === "private" && avatarUser?.isOnline} />
+        <div className="min-w-0 flex-1">
+          <h2 className="truncate text-base font-black text-slate-950 dark:text-white">{title}</h2>
+          <p className="text-xs text-slate-500 dark:text-slate-400">
+            {activeConversation.type === "group" ? `${activeConversation.members.length} members` : avatarUser?.isOnline ? "Online" : "Offline"}
+          </p>
+        </div>
+        <button className="icon-btn" onClick={onDetails} title="Details"><MoreHorizontal size={20} /></button>
+      </header>
+
+      <div ref={listRef} className="flex-1 overflow-y-auto px-4 py-5">
+        <div className="mx-auto max-w-4xl space-y-4">
+          {loadingMessages && Array.from({ length: 5 }).map((_, index) => <Skeleton key={index} className={`h-16 ${index % 2 ? "ml-auto w-2/3" : "w-1/2"}`} />)}
+          {list.length > 0 && <button className="mx-auto block rounded-full bg-white/70 px-3 py-1 text-xs font-bold text-slate-500 shadow-sm dark:bg-white/10 dark:text-slate-300" onClick={loadOlder}>Load older messages</button>}
+          <AnimatePresence initial={false}>
+            {list.map((message, index) => {
+              const prev = list[index - 1];
+              const showDate = !prev || formatDate(prev.createdAt) !== formatDate(message.createdAt);
+              return (
+                <div key={message._id} className="space-y-3">
+                  {showDate && <div className="text-center text-[11px] font-bold uppercase tracking-wide text-slate-400">{formatDate(message.createdAt)}</div>}
+                  <MessageBubble message={message} onReply={setReplyTo} onPreview={onPreview} />
+                </div>
+              );
+            })}
+          </AnimatePresence>
+          {typing[activeConversation._id] && <TypingDots />}
+          {list.at(-1)?.seenBy?.some((seenUser) => seenUser._id !== user._id) && (
+            <div className="flex justify-end">
+              <Avatar user={list.at(-1).seenBy.find((seenUser) => seenUser._id !== user._id)} size="h-6 w-6" />
+            </div>
+          )}
+        </div>
+      </div>
+
+      <form onSubmit={send} className="border-t border-white/60 p-4 dark:border-white/10">
+        {replyTo && (
+          <div className="mb-2 flex items-center justify-between rounded-2xl bg-white/70 px-3 py-2 text-sm dark:bg-white/10">
+            <span className="truncate text-slate-600 dark:text-slate-300">Replying to {replyTo.text || "attachment"}</span>
+            <button type="button" className="icon-btn h-8 w-8" onClick={() => setReplyTo(null)}><X size={15} /></button>
+          </div>
+        )}
+        {files.length > 0 && (
+          <div className="mb-2 flex flex-wrap gap-2">
+            {files.map((file) => <span key={file.name} className="rounded-full bg-teal-50 px-3 py-1 text-xs font-bold text-teal-700 dark:bg-teal-500/10 dark:text-teal-200">{file.name}</span>)}
+          </div>
+        )}
+        <div className="flex items-center gap-2 rounded-3xl bg-white/80 p-2 shadow-sm dark:bg-white/10">
+          <label className="icon-btn cursor-pointer" title="Attach image">
+            <Image size={20} />
+            <input type="file" accept="image/*" className="hidden" onChange={(e) => setFiles(Array.from(e.target.files || []))} />
+          </label>
+          <label className="icon-btn cursor-pointer" title="Attach file">
+            <FilePlus2 size={20} />
+            <input type="file" className="hidden" multiple onChange={(e) => setFiles(Array.from(e.target.files || []))} />
+          </label>
+          <button type="button" className="icon-btn" title="Voice placeholder"><Mic size={20} /></button>
+          <input className="min-w-0 flex-1 bg-transparent px-2 text-sm outline-none dark:text-white" placeholder="Write a message..." value={text} onChange={(e) => sendTyping(e.target.value)} />
+          <button type="button" className="icon-btn" title="Emoji" onClick={() => setText((value) => `${value} 😊`)}><Smile size={20} /></button>
+          <button className="btn-primary h-11 w-11 rounded-2xl p-0" title="Send"><Send size={18} /></button>
+        </div>
+      </form>
+    </section>
+  );
+};
+
+export default ChatWindow;

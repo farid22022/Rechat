@@ -1,0 +1,16 @@
+services:
+  - type: web
+    name: pulse-chat-api
+    runtime: node
+    rootDir: server
+    buildCommand: npm install
+    startCommand: npm start
+    envVars:
+      - key: NODE_VERSION
+        value: 22
+      - key: FIREBASE_PROJECT_ID
+        value: rchat-5eb33
+      - key: CLIENT_URL
+        value: https://rchat-5eb33.web.app,https://rchat-5eb33.firebaseapp.com
+      - key: UPLOAD_DIR
+        value: uploads
