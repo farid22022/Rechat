@@ -1,7 +1,10 @@
 import { useEffect } from "react";
 import { getSocket } from "../socket/socket";
+import { registerForegroundPushHandler } from "../services/pushNotifications";
 import { useAuthStore } from "../store/authStore";
 import { useChatStore } from "../store/chatStore";
+
+const hasPushConfig = Boolean(import.meta.env.VITE_FIREBASE_VAPID_KEY);
 
 export const useSocketEvents = () => {
   const token = useAuthStore((state) => state.token);
@@ -14,9 +17,14 @@ export const useSocketEvents = () => {
     if (!socket.connected) socket.connect();
     socket.emit("setup", { token });
 
+    let unsubscribeForegroundPush = () => {};
+    registerForegroundPushHandler(user._id).then((unsubscribe) => {
+      unsubscribeForegroundPush = unsubscribe || (() => {});
+    });
+
     const onMessage = (message) => {
       addMessage(message);
-      if (document.hidden && Notification.permission === "granted" && message.sender?._id !== user._id) {
+      if (!hasPushConfig && document.hidden && Notification.permission === "granted" && message.sender?._id !== user._id) {
         new Notification(message.sender?.name || "New message", { body: message.text || "Sent an attachment" });
       }
     };
@@ -43,6 +51,7 @@ export const useSocketEvents = () => {
       socket.off("conversation_updated", onConversation);
       socket.off("message_seen", onConversation);
       socket.off("user_status_changed", onConversation);
+      unsubscribeForegroundPush();
     };
   }, [addMessage, fetchConversations, setTyping, token, updateMessage, user]);
 };

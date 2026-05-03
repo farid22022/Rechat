@@ -18,6 +18,7 @@ import {
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import AppNav from "../components/layout/AppNav";
+import { removeRegisteredPushToken, requestAndRegisterPushToken } from "../services/pushNotifications";
 import { useAuthStore } from "../store/authStore";
 
 const colors = ["#14b8a6", "#0ea5e9", "#f97316", "#e11d48", "#7c3aed"];
@@ -49,6 +50,16 @@ export default function Settings() {
   }, [settings.theme]);
 
   const toggle = (key) => setSettings((value) => ({ ...value, [key]: !value[key] }));
+  const toggleNotifications = async () => {
+    const nextEnabled = !settings.notifications;
+    setSettings((value) => ({ ...value, notifications: nextEnabled }));
+    if (nextEnabled) {
+      const token = await requestAndRegisterPushToken().catch(() => null);
+      if (!token) setStatus("Push notifications need a Firebase VAPID key and browser permission.");
+    } else {
+      await removeRegisteredPushToken();
+    }
+  };
   const setOption = (key, value) => setSettings((current) => ({ ...current, [key]: value }));
   const save = async () => {
     await updateProfile({ settings });
@@ -73,7 +84,7 @@ export default function Settings() {
                 <span className="min-w-0"><span className="block truncate font-black">Appearance</span><span className="text-sm text-slate-500 dark:text-slate-400">{settings.theme === "dark" ? "Dark mode" : "Light mode"}</span></span>
               </span>
             </button>
-            <ToggleCard icon={Bell} title="Push notifications" value={settings.notifications} onClick={() => toggle("notifications")} />
+            <ToggleCard icon={Bell} title="Push notifications" value={settings.notifications} onClick={toggleNotifications} />
             <ToggleCard icon={MessageSquare} title="Message previews" value={settings.messagePreview} onClick={() => toggle("messagePreview")} />
             <ToggleCard icon={Sparkles} title="Sound effects" value={settings.sound} onClick={() => toggle("sound")} />
             <ToggleCard icon={Eye} title="Online status" value={settings.showOnlineStatus} onClick={() => toggle("showOnlineStatus")} />

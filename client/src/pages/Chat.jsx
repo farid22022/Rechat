@@ -18,7 +18,6 @@ export default function Chat() {
 
   useEffect(() => {
     fetchConversations();
-    if ("Notification" in window && Notification.permission === "default") Notification.requestPermission();
   }, [fetchConversations]);
 
   return (

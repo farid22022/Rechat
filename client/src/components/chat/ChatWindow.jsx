@@ -1,5 +1,5 @@
 import { AnimatePresence } from "framer-motion";
-import { ArrowLeft, FilePlus2, Image, Mic, MoreHorizontal, Send, Smile, X } from "lucide-react";
+import { ArrowLeft, FilePlus2, Image, Mic, MoreHorizontal, Send, Smile, Square, X } from "lucide-react";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { messageApi } from "../../api/messageApi";
 import { getSocket } from "../../socket/socket";
@@ -17,8 +17,17 @@ const ChatWindow = ({ onBack, onDetails, onPreview, mobileOpen }) => {
   const user = useAuthStore((state) => state.user);
   const { activeConversation, messages, loadingMessages, addMessage, fetchMessages, typing } = useChatStore();
   const listRef = useRef(null);
+  const recorderRef = useRef(null);
+  const streamRef = useRef(null);
+  const chunksRef = useRef([]);
+  const discardRecordingRef = useRef(false);
   const [text, setText] = useState("");
   const [files, setFiles] = useState([]);
+  const [audioFile, setAudioFile] = useState(null);
+  const [audioUrl, setAudioUrl] = useState("");
+  const [recording, setRecording] = useState(false);
+  const [recordingSeconds, setRecordingSeconds] = useState(0);
+  const [recordingError, setRecordingError] = useState("");
   const [replyTo, setReplyTo] = useState(null);
 
   const list = useMemo(() => (activeConversation ? messages[activeConversation._id] || [] : []), [activeConversation, messages]);
@@ -37,6 +46,17 @@ const ChatWindow = ({ onBack, onDetails, onPreview, mobileOpen }) => {
     return () => socket.emit("leave_conversation", activeConversation._id);
   }, [activeConversation]);
 
+  useEffect(() => {
+    if (!recording) return undefined;
+    const timer = setInterval(() => setRecordingSeconds((value) => value + 1), 1000);
+    return () => clearInterval(timer);
+  }, [recording]);
+
+  useEffect(() => () => {
+    if (audioUrl) URL.revokeObjectURL(audioUrl);
+    streamRef.current?.getTracks().forEach((track) => track.stop());
+  }, [audioUrl]);
+
   if (!activeConversation) {
     return <EmptyState title="Choose a conversation" body="Search for people, open a seeded chat, or create a group to start messaging." />;
   }
@@ -49,19 +69,76 @@ const ChatWindow = ({ onBack, onDetails, onPreview, mobileOpen }) => {
 
   const send = async (event) => {
     event.preventDefault();
-    if (!text.trim() && files.length === 0) return;
+    const outgoingFiles = audioFile ? [audioFile, ...files] : files;
+    if (!text.trim() && outgoingFiles.length === 0) return;
     const uploaded = await messageApi.create({
       conversationId: activeConversation._id,
       text,
-      files,
-      type: files[0]?.type?.startsWith("image/") ? "image" : files.length ? "file" : text.length <= 2 ? "emoji" : "text",
+      files: outgoingFiles,
+      type: audioFile ? "audio" : files[0]?.type?.startsWith("image/") ? "image" : files.length ? "file" : text.length <= 2 ? "emoji" : "text",
       replyTo: replyTo?._id
     });
     addMessage(uploaded);
     getSocket().emit("stop_typing", { conversationId: activeConversation._id });
     setText("");
     setFiles([]);
+    setAudioFile(null);
+    if (audioUrl) URL.revokeObjectURL(audioUrl);
+    setAudioUrl("");
     setReplyTo(null);
+  };
+
+  const startRecording = async () => {
+    setRecordingError("");
+    try {
+      const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+      const recorderOptions = MediaRecorder.isTypeSupported("audio/webm") ? { mimeType: "audio/webm" } : undefined;
+      const recorder = new MediaRecorder(stream, recorderOptions);
+      streamRef.current = stream;
+      recorderRef.current = recorder;
+      chunksRef.current = [];
+      discardRecordingRef.current = false;
+
+      recorder.ondataavailable = (event) => {
+        if (event.data.size > 0) chunksRef.current.push(event.data);
+      };
+      recorder.onstop = () => {
+        stream.getTracks().forEach((track) => track.stop());
+        streamRef.current = null;
+        setRecording(false);
+        if (discardRecordingRef.current || chunksRef.current.length === 0) return;
+
+        const blob = new Blob(chunksRef.current, { type: recorder.mimeType || "audio/webm" });
+        const file = new File([blob], `voice-${Date.now()}.webm`, { type: blob.type });
+        if (audioUrl) URL.revokeObjectURL(audioUrl);
+        setAudioFile(file);
+        setAudioUrl(URL.createObjectURL(blob));
+      };
+
+      setRecordingSeconds(0);
+      setRecording(true);
+      recorder.start();
+    } catch {
+      setRecordingError("Microphone permission is required to record voice messages.");
+    }
+  };
+
+  const stopRecording = () => {
+    discardRecordingRef.current = false;
+    recorderRef.current?.stop();
+  };
+
+  const cancelRecording = () => {
+    discardRecordingRef.current = true;
+    recorderRef.current?.stop();
+    setRecording(false);
+    setRecordingSeconds(0);
+  };
+
+  const clearAudio = () => {
+    setAudioFile(null);
+    if (audioUrl) URL.revokeObjectURL(audioUrl);
+    setAudioUrl("");
   };
 
   const loadOlder = () => {
@@ -119,6 +196,27 @@ const ChatWindow = ({ onBack, onDetails, onPreview, mobileOpen }) => {
             {files.map((file) => <span key={file.name} className="max-w-full truncate rounded-full bg-teal-50 px-3 py-1 text-xs font-bold text-teal-700 dark:bg-teal-500/10 dark:text-teal-200 sm:max-w-64">{file.name}</span>)}
           </div>
         )}
+        {(recording || audioUrl || recordingError) && (
+          <div className="mb-2 flex min-w-0 items-center gap-2 rounded-2xl bg-white/70 px-3 py-2 text-sm dark:bg-white/10">
+            {recording ? (
+              <>
+                <span className="h-2.5 w-2.5 shrink-0 animate-pulse rounded-full bg-rose-500" />
+                <span className="min-w-0 flex-1 font-bold text-slate-700 dark:text-slate-200">
+                  Recording {String(Math.floor(recordingSeconds / 60)).padStart(2, "0")}:{String(recordingSeconds % 60).padStart(2, "0")}
+                </span>
+                <button type="button" className="icon-btn h-10 w-10" onClick={stopRecording} aria-label="Stop recording"><Square size={15} /></button>
+                <button type="button" className="icon-btn h-10 w-10" onClick={cancelRecording} aria-label="Cancel recording"><X size={15} /></button>
+              </>
+            ) : audioUrl ? (
+              <>
+                <audio src={audioUrl} controls className="min-w-0 flex-1" />
+                <button type="button" className="icon-btn h-10 w-10" onClick={clearAudio} aria-label="Remove voice recording"><X size={15} /></button>
+              </>
+            ) : (
+              <span className="min-w-0 flex-1 truncate text-rose-600 dark:text-rose-300">{recordingError}</span>
+            )}
+          </div>
+        )}
         <div className="flex min-w-0 items-center gap-1 rounded-3xl bg-white/80 p-1.5 shadow-sm dark:bg-white/10 sm:gap-2 sm:p-2">
           <label className="icon-btn cursor-pointer" title="Attach image" aria-label="Attach image">
             <Image size={20} />
@@ -128,7 +226,7 @@ const ChatWindow = ({ onBack, onDetails, onPreview, mobileOpen }) => {
             <FilePlus2 size={20} />
             <input type="file" className="hidden" multiple onChange={(e) => setFiles(Array.from(e.target.files || []))} />
           </label>
-          <button type="button" className="icon-btn hidden sm:flex" title="Voice placeholder" aria-label="Voice message placeholder"><Mic size={20} /></button>
+          <button type="button" className={`icon-btn ${recording ? "bg-rose-500 text-white hover:bg-rose-500 hover:text-white" : ""}`} title="Record voice" aria-label="Record voice message" onClick={recording ? stopRecording : startRecording}><Mic size={20} /></button>
           <input className="min-w-0 flex-1 bg-transparent px-2 text-base outline-none dark:text-white sm:text-sm" placeholder="Write a message..." value={text} onChange={(e) => sendTyping(e.target.value)} />
           <button type="button" className="icon-btn" title="Emoji" aria-label="Add emoji" onClick={() => setText((value) => `${value} 😊`)}><Smile size={20} /></button>
           <button className="btn-primary h-11 w-11 shrink-0 rounded-2xl p-0" title="Send" aria-label="Send message"><Send size={18} /></button>

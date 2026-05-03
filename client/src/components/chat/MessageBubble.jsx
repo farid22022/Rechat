@@ -1,5 +1,5 @@
 import { motion } from "framer-motion";
-import { Copy, Download, Edit3, Forward, Reply, Trash2 } from "lucide-react";
+import { Copy, Download, Edit3, ExternalLink, Forward, Reply, Trash2 } from "lucide-react";
 import { useState } from "react";
 import { messageApi } from "../../api/messageApi";
 import { useAuthStore } from "../../store/authStore";
@@ -50,11 +50,35 @@ const MessageBubble = ({ message, onReply, onPreview }) => {
           ) : (
             <>
               {message.text && <p className="whitespace-pre-wrap break-words text-sm leading-6">{message.text}</p>}
+              {message.linkPreview?.url && (
+                <a
+                  href={message.linkPreview.url}
+                  target="_blank"
+                  rel="noreferrer"
+                  className={`mt-2 block max-w-full overflow-hidden rounded-2xl bg-black/10 text-left ring-1 ring-black/5 dark:ring-white/10 ${mine ? "text-white" : "text-slate-900 dark:text-white"}`}
+                >
+                  {message.linkPreview.image && (
+                    <img src={message.linkPreview.image} alt="" className="max-h-44 w-full object-cover" loading="lazy" />
+                  )}
+                  <span className="block min-w-0 p-3">
+                    <span className="flex min-w-0 items-center gap-2 text-[11px] font-bold uppercase tracking-wide opacity-70">
+                      <ExternalLink size={13} className="shrink-0" />
+                      <span className="truncate">{message.linkPreview.siteName || new URL(message.linkPreview.url).hostname}</span>
+                    </span>
+                    {message.linkPreview.title && <span className="mt-1 block line-clamp-2 text-sm font-black">{message.linkPreview.title}</span>}
+                    {message.linkPreview.description && <span className="mt-1 block line-clamp-2 text-xs leading-5 opacity-75">{message.linkPreview.description}</span>}
+                  </span>
+                </a>
+              )}
               {message.attachments?.map((file) =>
                 file.mimeType?.startsWith("image/") ? (
                   <button key={file.url} onClick={() => onPreview(file)} className="mt-2 block max-w-full overflow-hidden rounded-2xl">
                     <img src={file.url} alt={file.name} className="max-h-64 w-full max-w-full object-contain sm:max-h-80" />
                   </button>
+                ) : file.mimeType?.startsWith("audio/") ? (
+                  <div key={file.url} className="mt-2 max-w-full rounded-2xl bg-black/10 p-2">
+                    <audio src={file.url} controls className="w-full max-w-full" />
+                  </div>
                 ) : (
                   <a key={file.url} href={file.url} target="_blank" rel="noreferrer" className="mt-2 flex min-w-0 max-w-full items-center gap-2 rounded-2xl bg-black/10 px-3 py-2 text-sm">
                     <Download size={16} className="shrink-0" /> <span className="truncate">{file.name || "Download file"}</span>

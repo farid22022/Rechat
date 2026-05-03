@@ -1,6 +1,7 @@
 import { initializeApp } from "firebase/app";
 import { getAnalytics, isSupported } from "firebase/analytics";
 import { getAuth, GoogleAuthProvider } from "firebase/auth";
+import { getMessaging, isSupported as isMessagingSupported } from "firebase/messaging";
 
 const firebaseConfig = {
   apiKey: "AIzaSyDVn3oGEM-9gKtUXn9BmuPWbaw3pUZQcKU",
@@ -16,6 +17,13 @@ export const firebaseApp = initializeApp(firebaseConfig);
 export const firebaseAuth = getAuth(firebaseApp);
 export const googleProvider = new GoogleAuthProvider();
 googleProvider.setCustomParameters({ prompt: "select_account" });
+
+export const getFirebaseMessaging = async () => {
+  if (await isMessagingSupported()) {
+    return getMessaging(firebaseApp);
+  }
+  return null;
+};
 
 export const initializeAnalytics = async () => {
   if (await isSupported()) {

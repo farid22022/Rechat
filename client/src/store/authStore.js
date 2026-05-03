@@ -9,6 +9,7 @@ import {
 import { authApi } from "../api/authApi";
 import { userApi } from "../api/userApi";
 import { firebaseAuth, googleProvider } from "../config/firebase";
+import { removeRegisteredPushToken, requestAndRegisterPushToken } from "../services/pushNotifications";
 import { connectSocket, disconnectSocket } from "../socket/socket";
 
 const readableAuthError = (error) => {
@@ -36,6 +37,13 @@ const applyTheme = (user) => {
   document.documentElement.classList.toggle("dark", theme !== "light");
 };
 
+const registerPushIfAllowed = (user) => {
+  if (user?.settings?.notifications === false) return;
+  if ("Notification" in window && Notification.permission === "granted") {
+    requestAndRegisterPushToken().catch(() => {});
+  }
+};
+
 export const useAuthStore = create((set, get) => ({
   user: null,
   token: localStorage.getItem("pulse_token"),
@@ -50,6 +58,7 @@ export const useAuthStore = create((set, get) => ({
       localStorage.setItem("pulse_token", data.token);
       connectSocket(data.token);
       applyTheme(data.user);
+      registerPushIfAllowed(data.user);
       set({ user: data.user, token: data.token, loading: false, hydrated: true });
       return data.user;
     } catch (error) {
@@ -66,6 +75,7 @@ export const useAuthStore = create((set, get) => ({
       localStorage.setItem("pulse_token", data.token);
       connectSocket(data.token);
       applyTheme(data.user);
+      registerPushIfAllowed(data.user);
       set({ user: data.user, token: data.token, loading: false, hydrated: true });
       return data.user;
     } catch (error) {
@@ -81,6 +91,7 @@ export const useAuthStore = create((set, get) => ({
       localStorage.setItem("pulse_token", data.token);
       connectSocket(data.token);
       applyTheme(data.user);
+      registerPushIfAllowed(data.user);
       set({ user: data.user, token: data.token, loading: false, hydrated: true });
       return data.user;
     } catch (error) {
@@ -95,6 +106,7 @@ export const useAuthStore = create((set, get) => ({
       const user = await authApi.me();
       connectSocket(token);
       applyTheme(user);
+      registerPushIfAllowed(user);
       set({ user, loading: false, hydrated: true });
     } catch {
       localStorage.removeItem("pulse_token");
@@ -114,6 +126,7 @@ export const useAuthStore = create((set, get) => ({
     return user;
   },
   logout: async () => {
+    await removeRegisteredPushToken();
     localStorage.removeItem("pulse_token");
     await signOut(firebaseAuth).catch(() => {});
     disconnectSocket();
