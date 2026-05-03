@@ -87,3 +87,50 @@ export const updateAvatar = async (req, res, next) => {
     next(error);
   }
 };
+
+export const registerPushToken = async (req, res, next) => {
+  try {
+    const token = sanitizeText(req.body.token || "");
+    if (!token) {
+      const error = new Error("Push token is required");
+      error.statusCode = 400;
+      throw error;
+    }
+
+    await User.updateMany(
+      { "pushTokens.token": token, _id: { $ne: req.user._id } },
+      { $pull: { pushTokens: { token } } }
+    );
+
+    const user = await User.findById(req.user._id);
+    const existing = user.pushTokens.find((item) => item.token === token);
+    if (existing) {
+      existing.lastUsedAt = new Date();
+      existing.platform = req.body.platform || "web";
+      existing.userAgent = req.get("user-agent") || "";
+    } else {
+      user.pushTokens.push({
+        token,
+        platform: req.body.platform || "web",
+        userAgent: req.get("user-agent") || ""
+      });
+    }
+
+    await user.save();
+    res.json({ ok: true });
+  } catch (error) {
+    next(error);
+  }
+};
+
+export const removePushToken = async (req, res, next) => {
+  try {
+    const token = sanitizeText(req.body.token || "");
+    if (token) {
+      await User.findByIdAndUpdate(req.user._id, { $pull: { pushTokens: { token } } });
+    }
+    res.json({ ok: true });
+  } catch (error) {
+    next(error);
+  }
+};

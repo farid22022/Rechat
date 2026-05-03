@@ -58,7 +58,11 @@ const ChatWindow = ({ onBack, onDetails, onPreview, mobileOpen }) => {
   }, [audioUrl]);
 
   if (!activeConversation) {
-    return <EmptyState title="Choose a conversation" body="Search for people, open a seeded chat, or create a group to start messaging." />;
+    return (
+      <section className={`${mobileOpen ? "flex" : "hidden md:flex"} h-full min-h-0 min-w-0 flex-1 flex-col overflow-hidden bg-white/30 dark:bg-slate-950/20`}>
+        <EmptyState title="Choose a conversation" body="Search for people, open a seeded chat, or create a group to start messaging." />
+      </section>
+    );
   }
 
   const sendTyping = (value) => {

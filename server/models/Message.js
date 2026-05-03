@@ -18,6 +18,17 @@ const attachmentSchema = new mongoose.Schema(
   { _id: false }
 );
 
+const linkPreviewSchema = new mongoose.Schema(
+  {
+    url: String,
+    title: String,
+    description: String,
+    image: String,
+    siteName: String
+  },
+  { _id: false }
+);
+
 const messageSchema = new mongoose.Schema(
   {
     conversation: { type: mongoose.Schema.Types.ObjectId, ref: "Conversation", required: true },
@@ -29,6 +40,7 @@ const messageSchema = new mongoose.Schema(
     },
     text: { type: String, default: "" },
     attachments: [attachmentSchema],
+    linkPreview: { type: linkPreviewSchema, default: null },
     replyTo: { type: mongoose.Schema.Types.ObjectId, ref: "Message", default: null },
     reactions: [reactionSchema],
     seenBy: [{ type: mongoose.Schema.Types.ObjectId, ref: "User" }],

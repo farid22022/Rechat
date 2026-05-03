@@ -2,6 +2,8 @@ import Conversation from "../models/Conversation.js";
 import Message from "../models/Message.js";
 import { fileUrl } from "../middleware/uploadMiddleware.js";
 import { sanitizeText } from "../utils/validators.js";
+import { fetchLinkPreview } from "../utils/linkPreview.js";
+import { sendMessagePush } from "../utils/pushNotifications.js";
 import { ensureMember, populateConversation } from "./conversationController.js";
 
 const populateMessage = (query) =>
@@ -42,7 +44,9 @@ export const createMessage = async (req, res, next) => {
       size: file.size
     }));
     const text = sanitizeText(req.body.text || "");
-    const type = req.body.type || (attachments[0]?.mimeType?.startsWith("image/") ? "image" : attachments.length ? "file" : "text");
+    const firstMime = attachments[0]?.mimeType || "";
+    const type = req.body.type || (firstMime.startsWith("image/") ? "image" : firstMime.startsWith("audio/") ? "audio" : attachments.length ? "file" : "text");
+    const linkPreview = text ? await fetchLinkPreview(text) : null;
 
     if (!text && attachments.length === 0 && type !== "audio") {
       const error = new Error("Message text or attachment is required");
@@ -56,6 +60,7 @@ export const createMessage = async (req, res, next) => {
       type,
       text,
       attachments,
+      linkPreview,
       replyTo: req.body.replyTo || null,
       seenBy: [req.user._id],
       deliveredTo: conversation.members.filter((member) => !member._id.equals(req.user._id)).map((member) => member._id)
@@ -71,6 +76,9 @@ export const createMessage = async (req, res, next) => {
     const hydratedMessage = await populateMessage(Message.findById(message._id));
     req.app.get("io")?.to(String(conversation._id)).emit("message_received", hydratedMessage);
     req.app.get("io")?.to(String(conversation._id)).emit("conversation_updated", { conversationId: String(conversation._id) });
+    sendMessagePush({ conversation, message: hydratedMessage, sender: req.user }).catch((error) => {
+      console.warn("Push notification failed:", error.message);
+    });
     res.status(201).json(hydratedMessage);
   } catch (error) {
     next(error);
@@ -93,6 +101,7 @@ export const updateMessage = async (req, res, next) => {
     }
 
     message.text = sanitizeText(req.body.text || message.text);
+    message.linkPreview = message.text ? await fetchLinkPreview(message.text) : null;
     message.editedAt = new Date();
     await message.save();
 

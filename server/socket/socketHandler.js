@@ -4,6 +4,8 @@ import Conversation from "../models/Conversation.js";
 import Message from "../models/Message.js";
 import { markConversationSeen, populateMessage } from "../controllers/messageController.js";
 import { sanitizeText } from "../utils/validators.js";
+import { fetchLinkPreview } from "../utils/linkPreview.js";
+import { sendMessagePush } from "../utils/pushNotifications.js";
 
 const onlineUsers = new Map();
 
@@ -61,12 +63,14 @@ const registerSocketHandlers = (io) => {
           throw new Error("Conversation not found");
         }
 
+        const text = sanitizeText(payload.text || "");
         const message = await Message.create({
           conversation: conversation._id,
           sender: socket.userId,
           type: payload.type || "text",
-          text: sanitizeText(payload.text || ""),
+          text,
           attachments: payload.attachments || [],
+          linkPreview: text ? await fetchLinkPreview(text) : null,
           replyTo: payload.replyTo || null,
           seenBy: [socket.userId],
           deliveredTo: conversation.members.filter((member) => !member.equals(socket.userId))
@@ -82,6 +86,10 @@ const registerSocketHandlers = (io) => {
         const hydratedMessage = await populateMessage(Message.findById(message._id));
         io.to(String(conversation._id)).emit("message_received", hydratedMessage);
         io.to(String(conversation._id)).emit("conversation_updated", { conversationId: String(conversation._id) });
+        const sender = await User.findById(socket.userId).select("name username avatar");
+        sendMessagePush({ conversation, message: hydratedMessage, sender }).catch((error) => {
+          console.warn("Push notification failed:", error.message);
+        });
         ack?.({ ok: true, message: hydratedMessage });
       } catch (error) {
         ack?.({ ok: false, message: error.message });

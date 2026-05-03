@@ -545,3 +545,399 @@
 [info] 
 [info] Project Console: https://console.firebase.google.com/project/rchat-5eb33/overview
 [info] Hosting URL: https://rchat-5eb33.web.app
+[debug] [2026-05-03T17:25:51.350Z] ----------------------------------------------------------------------
+[debug] [2026-05-03T17:25:51.356Z] Command:       F:\nodejs\node.exe F:\nodejs\node_modules\firebase-tools\lib\bin\firebase.js deploy --only hosting --project rchat-5eb33
+[debug] [2026-05-03T17:25:51.357Z] CLI Version:   15.8.0
+[debug] [2026-05-03T17:25:51.358Z] Platform:      win32
+[debug] [2026-05-03T17:25:51.358Z] Node Version:  v22.22.0
+[debug] [2026-05-03T17:25:51.359Z] Time:          Sun May 03 2026 23:25:51 GMT+0600 (Bangladesh Standard Time)
+[debug] [2026-05-03T17:25:51.359Z] ----------------------------------------------------------------------
+[debug] 
+[debug] [2026-05-03T17:26:10.651Z] > command requires scopes: ["email","openid","https://www.googleapis.com/auth/cloudplatformprojects.readonly","https://www.googleapis.com/auth/firebase","https://www.googleapis.com/auth/cloud-platform"]
+[debug] [2026-05-03T17:26:10.653Z] > authorizing via signed-in user (mdfaridhossenrehad@gmail.com)
+[debug] [2026-05-03T17:26:10.654Z] [iam] checking project rchat-5eb33 for permissions ["firebase.projects.get","firebasehosting.sites.update"]
+[debug] [2026-05-03T17:26:10.657Z] Checked if tokens are valid: true, expires at: 1777831345889
+[debug] [2026-05-03T17:26:10.657Z] Checked if tokens are valid: true, expires at: 1777831345889
+[debug] [2026-05-03T17:26:10.660Z] >>> [apiv2][query] POST https://cloudresourcemanager.googleapis.com/v1/projects/rchat-5eb33:testIamPermissions [none]
+[debug] [2026-05-03T17:26:10.660Z] >>> [apiv2][(partial)header] POST https://cloudresourcemanager.googleapis.com/v1/projects/rchat-5eb33:testIamPermissions  x-goog-user-project=rchat-5eb33
+[debug] [2026-05-03T17:26:10.661Z] >>> [apiv2][body] POST https://cloudresourcemanager.googleapis.com/v1/projects/rchat-5eb33:testIamPermissions {"permissions":["firebase.projects.get","firebasehosting.sites.update"]}
+[debug] [2026-05-03T17:26:12.497Z] <<< [apiv2][status] POST https://cloudresourcemanager.googleapis.com/v1/projects/rchat-5eb33:testIamPermissions 200
+[debug] [2026-05-03T17:26:12.498Z] <<< [apiv2][body] POST https://cloudresourcemanager.googleapis.com/v1/projects/rchat-5eb33:testIamPermissions {"permissions":["firebase.projects.get","firebasehosting.sites.update"]}
+[debug] [2026-05-03T17:26:12.500Z] Checked if tokens are valid: true, expires at: 1777831345889
+[debug] [2026-05-03T17:26:12.500Z] Checked if tokens are valid: true, expires at: 1777831345889
+[debug] [2026-05-03T17:26:12.501Z] >>> [apiv2][query] GET https://firebase.googleapis.com/v1beta1/projects/rchat-5eb33 [none]
+[debug] [2026-05-03T17:26:13.311Z] <<< [apiv2][status] GET https://firebase.googleapis.com/v1beta1/projects/rchat-5eb33 200
+[debug] [2026-05-03T17:26:13.311Z] <<< [apiv2][body] GET https://firebase.googleapis.com/v1beta1/projects/rchat-5eb33 {"projectId":"rchat-5eb33","projectNumber":"1082222107078","displayName":"RChat","name":"projects/rchat-5eb33","resources":{"hostingSite":"rchat-5eb33"},"state":"ACTIVE","etag":"1_fb304a08-935d-4a1c-993f-cef9fae57438"}
+[info] 
+[info] === Deploying to 'rchat-5eb33'...
+[info] 
+[info] i  deploying hosting 
+[debug] [2026-05-03T17:26:13.322Z] Checked if tokens are valid: true, expires at: 1777831345889
+[debug] [2026-05-03T17:26:13.322Z] Checked if tokens are valid: true, expires at: 1777831345889
+[debug] [2026-05-03T17:26:13.323Z] >>> [apiv2][query] POST https://firebasehosting.googleapis.com/v1beta1/projects/-/sites/rchat-5eb33/versions [none]
+[debug] [2026-05-03T17:26:13.323Z] >>> [apiv2][body] POST https://firebasehosting.googleapis.com/v1beta1/projects/-/sites/rchat-5eb33/versions {"status":"CREATED","labels":{"deployment-tool":"cli-firebase"}}
+[debug] [2026-05-03T17:26:15.095Z] <<< [apiv2][status] POST https://firebasehosting.googleapis.com/v1beta1/projects/-/sites/rchat-5eb33/versions 200
+[debug] [2026-05-03T17:26:15.095Z] <<< [apiv2][body] POST https://firebasehosting.googleapis.com/v1beta1/projects/-/sites/rchat-5eb33/versions {"name":"projects/1082222107078/sites/rchat-5eb33/versions/dc7de5b17bcd33a8","status":"CREATED","config":{},"labels":{"deployment-tool":"cli-firebase"}}
+[info] i  hosting[rchat-5eb33]: beginning deploy... 
+[info] i  hosting[rchat-5eb33]: found 3 files in client/dist 
+[debug] [2026-05-03T17:26:15.156Z] [hosting] uploading with 200 concurrency
+[debug] [2026-05-03T17:26:15.218Z] Checked if tokens are valid: true, expires at: 1777831345889
+[debug] [2026-05-03T17:26:15.218Z] Checked if tokens are valid: true, expires at: 1777831345889
+[debug] [2026-05-03T17:26:15.220Z] [hosting] hash cache [Y2xpZW50XGRpc3Q] stored for 3 files
+[debug] [2026-05-03T17:26:15.220Z] [hosting][hash queue][FINAL] {"max":56,"min":7,"avg":23.666666666666668,"active":0,"complete":3,"success":3,"errored":0,"retried":0,"total":3,"elapsed":61}
+[debug] [2026-05-03T17:26:15.221Z] >>> [apiv2][query] POST https://firebasehosting.googleapis.com/v1beta1/projects/1082222107078/sites/rchat-5eb33/versions/dc7de5b17bcd33a8:populateFiles [none]
+[debug] [2026-05-03T17:26:15.222Z] >>> [apiv2][body] POST https://firebasehosting.googleapis.com/v1beta1/projects/1082222107078/sites/rchat-5eb33/versions/dc7de5b17bcd33a8:populateFiles {"files":{"/index.html":"19d31919842d6edc3411c441ea485457f981c416fe3eef6f069bcd55367fcaf0","/assets/index-mYtIPXVR.css":"afa11dcf6f2a1bc562f73ea0fe0cdbda3012f6096dee4a36786044f7de451341","/assets/index-Co70S3bF.js":"064161b99b543722ffd7dbc8ff6c4767982785213b0f26dd8a063ea61fd3dcfd"}}
+[debug] [2026-05-03T17:26:16.077Z] <<< [apiv2][status] POST https://firebasehosting.googleapis.com/v1beta1/projects/1082222107078/sites/rchat-5eb33/versions/dc7de5b17bcd33a8:populateFiles 200
+[debug] [2026-05-03T17:26:16.078Z] <<< [apiv2][body] POST https://firebasehosting.googleapis.com/v1beta1/projects/1082222107078/sites/rchat-5eb33/versions/dc7de5b17bcd33a8:populateFiles {"uploadRequiredHashes":["064161b99b543722ffd7dbc8ff6c4767982785213b0f26dd8a063ea61fd3dcfd","19d31919842d6edc3411c441ea485457f981c416fe3eef6f069bcd55367fcaf0","afa11dcf6f2a1bc562f73ea0fe0cdbda3012f6096dee4a36786044f7de451341"],"uploadUrl":"https://upload-firebasehosting.googleapis.com/upload/sites/rchat-5eb33/versions/dc7de5b17bcd33a8/files"}
+[debug] [2026-05-03T17:26:16.079Z] Checked if tokens are valid: true, expires at: 1777831345889
+[debug] [2026-05-03T17:26:16.079Z] Checked if tokens are valid: true, expires at: 1777831345889
+[debug] [2026-05-03T17:26:16.080Z] Checked if tokens are valid: true, expires at: 1777831345889
+[debug] [2026-05-03T17:26:16.080Z] Checked if tokens are valid: true, expires at: 1777831345889
+[debug] [2026-05-03T17:26:16.081Z] Checked if tokens are valid: true, expires at: 1777831345889
+[debug] [2026-05-03T17:26:16.081Z] Checked if tokens are valid: true, expires at: 1777831345889
+[debug] [2026-05-03T17:26:16.082Z] >>> [apiv2][query] POST https://upload-firebasehosting.googleapis.com/upload/sites/rchat-5eb33/versions/dc7de5b17bcd33a8/files/064161b99b543722ffd7dbc8ff6c4767982785213b0f26dd8a063ea61fd3dcfd [none]
+[debug] [2026-05-03T17:26:16.082Z] >>> [apiv2][body] POST https://upload-firebasehosting.googleapis.com/upload/sites/rchat-5eb33/versions/dc7de5b17bcd33a8/files/064161b99b543722ffd7dbc8ff6c4767982785213b0f26dd8a063ea61fd3dcfd [stream]
+[debug] [2026-05-03T17:26:16.085Z] >>> [apiv2][query] POST https://upload-firebasehosting.googleapis.com/upload/sites/rchat-5eb33/versions/dc7de5b17bcd33a8/files/19d31919842d6edc3411c441ea485457f981c416fe3eef6f069bcd55367fcaf0 [none]
+[debug] [2026-05-03T17:26:16.085Z] >>> [apiv2][body] POST https://upload-firebasehosting.googleapis.com/upload/sites/rchat-5eb33/versions/dc7de5b17bcd33a8/files/19d31919842d6edc3411c441ea485457f981c416fe3eef6f069bcd55367fcaf0 [stream]
+[debug] [2026-05-03T17:26:16.088Z] >>> [apiv2][query] POST https://upload-firebasehosting.googleapis.com/upload/sites/rchat-5eb33/versions/dc7de5b17bcd33a8/files/afa11dcf6f2a1bc562f73ea0fe0cdbda3012f6096dee4a36786044f7de451341 [none]
+[debug] [2026-05-03T17:26:16.088Z] >>> [apiv2][body] POST https://upload-firebasehosting.googleapis.com/upload/sites/rchat-5eb33/versions/dc7de5b17bcd33a8/files/afa11dcf6f2a1bc562f73ea0fe0cdbda3012f6096dee4a36786044f7de451341 [stream]
+[debug] [2026-05-03T17:26:16.091Z] [hosting][populate queue][FINAL] {"max":864,"min":864,"avg":864,"active":0,"complete":1,"success":1,"errored":0,"retried":0,"total":1,"elapsed":874}
+[debug] [2026-05-03T17:26:16.092Z] [hosting] uploads queued: 3
+[info] i  hosting: uploading new files [0/3] (0%) 
+[debug] [2026-05-03T17:26:17.842Z] <<< [apiv2][status] POST https://upload-firebasehosting.googleapis.com/upload/sites/rchat-5eb33/versions/dc7de5b17bcd33a8/files/afa11dcf6f2a1bc562f73ea0fe0cdbda3012f6096dee4a36786044f7de451341 200
+[debug] [2026-05-03T17:26:17.842Z] <<< [apiv2][body] POST https://upload-firebasehosting.googleapis.com/upload/sites/rchat-5eb33/versions/dc7de5b17bcd33a8/files/afa11dcf6f2a1bc562f73ea0fe0cdbda3012f6096dee4a36786044f7de451341 [stream]
+[debug] [2026-05-03T17:26:17.845Z] <<< [apiv2][status] POST https://upload-firebasehosting.googleapis.com/upload/sites/rchat-5eb33/versions/dc7de5b17bcd33a8/files/19d31919842d6edc3411c441ea485457f981c416fe3eef6f069bcd55367fcaf0 200
+[debug] [2026-05-03T17:26:17.846Z] <<< [apiv2][body] POST https://upload-firebasehosting.googleapis.com/upload/sites/rchat-5eb33/versions/dc7de5b17bcd33a8/files/19d31919842d6edc3411c441ea485457f981c416fe3eef6f069bcd55367fcaf0 [stream]
+[debug] [2026-05-03T17:26:18.149Z] <<< [apiv2][status] POST https://upload-firebasehosting.googleapis.com/upload/sites/rchat-5eb33/versions/dc7de5b17bcd33a8/files/064161b99b543722ffd7dbc8ff6c4767982785213b0f26dd8a063ea61fd3dcfd 200
+[debug] [2026-05-03T17:26:18.150Z] <<< [apiv2][body] POST https://upload-firebasehosting.googleapis.com/upload/sites/rchat-5eb33/versions/dc7de5b17bcd33a8/files/064161b99b543722ffd7dbc8ff6c4767982785213b0f26dd8a063ea61fd3dcfd [stream]
+[debug] [2026-05-03T17:26:18.150Z] [hosting][upload queue][FINAL] {"max":2072,"min":1762,"avg":1866.6666666666667,"active":0,"complete":3,"success":3,"errored":0,"retried":0,"total":3,"elapsed":2072}
+[info] i  hosting: upload complete 
+[info] +  hosting[rchat-5eb33]: file upload complete 
+[debug] [2026-05-03T17:26:18.151Z] [hosting] deploy completed after 3050ms
+[debug] [2026-05-03T17:26:18.151Z] [
+  {
+    "config": {
+      "public": "client/dist",
+      "ignore": [
+        "firebase.json",
+        "**/.*",
+        "**/node_modules/**"
+      ],
+      "rewrites": [
+        {
+          "source": "**",
+          "destination": "/index.html"
+        }
+      ],
+      "headers": [
+        {
+          "source": "**/*.@(js|css)",
+          "headers": [
+            {
+              "key": "Cache-Control",
+              "value": "public,max-age=31536000,immutable"
+            }
+          ]
+        },
+        {
+          "source": "index.html",
+          "headers": [
+            {
+              "key": "Cache-Control",
+              "value": "no-cache"
+            }
+          ]
+        }
+      ],
+      "site": "rchat-5eb33"
+    },
+    "version": "projects/1082222107078/sites/rchat-5eb33/versions/dc7de5b17bcd33a8"
+  }
+]
+[info] i  hosting[rchat-5eb33]: finalizing version... 
+[debug] [2026-05-03T17:26:18.156Z] Checked if tokens are valid: true, expires at: 1777831345889
+[debug] [2026-05-03T17:26:18.156Z] Checked if tokens are valid: true, expires at: 1777831345889
+[debug] [2026-05-03T17:26:18.158Z] >>> [apiv2][query] PATCH https://firebasehosting.googleapis.com/v1beta1/projects/-/sites/rchat-5eb33/versions/dc7de5b17bcd33a8 updateMask=status%2Cconfig
+[debug] [2026-05-03T17:26:18.158Z] >>> [apiv2][body] PATCH https://firebasehosting.googleapis.com/v1beta1/projects/-/sites/rchat-5eb33/versions/dc7de5b17bcd33a8 {"status":"FINALIZED","config":{"rewrites":[{"glob":"**","path":"/index.html"}],"headers":[{"glob":"**/*.@(js|css)","headers":{"Cache-Control":"public,max-age=31536000,immutable"}},{"glob":"index.html","headers":{"Cache-Control":"no-cache"}}]}}
+[debug] [2026-05-03T17:26:18.831Z] <<< [apiv2][status] PATCH https://firebasehosting.googleapis.com/v1beta1/projects/-/sites/rchat-5eb33/versions/dc7de5b17bcd33a8 200
+[debug] [2026-05-03T17:26:18.832Z] <<< [apiv2][body] PATCH https://firebasehosting.googleapis.com/v1beta1/projects/-/sites/rchat-5eb33/versions/dc7de5b17bcd33a8 {"name":"projects/1082222107078/sites/rchat-5eb33/versions/dc7de5b17bcd33a8","status":"FINALIZED","config":{"headers":[{"headers":{"Cache-Control":"public,max-age=31536000,immutable"},"glob":"**/*.@(js|css)"},{"headers":{"Cache-Control":"no-cache"},"glob":"index.html"}],"rewrites":[{"glob":"**","path":"/index.html"}]},"labels":{"deployment-tool":"cli-firebase"},"createTime":"2026-05-03T17:27:51.810741Z","createUser":{"email":"mdfaridhossenrehad@gmail.com"},"finalizeTime":"2026-05-03T17:27:56.176513Z","finalizeUser":{"email":"mdfaridhossenrehad@gmail.com"}}
+[debug] [2026-05-03T17:26:18.832Z] [hosting] finalized version for rchat-5eb33:[object Object]
+[info] +  hosting[rchat-5eb33]: version finalized 
+[info] i  hosting[rchat-5eb33]: releasing new version... 
+[debug] [2026-05-03T17:26:18.833Z] Checked if tokens are valid: true, expires at: 1777831345889
+[debug] [2026-05-03T17:26:18.833Z] Checked if tokens are valid: true, expires at: 1777831345889
+[debug] [2026-05-03T17:26:18.833Z] >>> [apiv2][query] POST https://firebasehosting.googleapis.com/v1beta1/projects/-/sites/rchat-5eb33/channels/live/releases versionName=projects%2F1082222107078%2Fsites%2Frchat-5eb33%2Fversions%2Fdc7de5b17bcd33a8
+[debug] [2026-05-03T17:26:18.833Z] >>> [apiv2][body] POST https://firebasehosting.googleapis.com/v1beta1/projects/-/sites/rchat-5eb33/channels/live/releases {}
+[debug] [2026-05-03T17:26:19.602Z] <<< [apiv2][status] POST https://firebasehosting.googleapis.com/v1beta1/projects/-/sites/rchat-5eb33/channels/live/releases 200
+[debug] [2026-05-03T17:26:19.602Z] <<< [apiv2][body] POST https://firebasehosting.googleapis.com/v1beta1/projects/-/sites/rchat-5eb33/channels/live/releases {"name":"projects/1082222107078/sites/rchat-5eb33/channels/live/releases/1777829276265000","version":{"name":"projects/1082222107078/sites/rchat-5eb33/versions/dc7de5b17bcd33a8","status":"FINALIZED","config":{"headers":[{"headers":{"Cache-Control":"public,max-age=31536000,immutable"},"glob":"**/*.@(js|css)"},{"headers":{"Cache-Control":"no-cache"},"glob":"index.html"}],"rewrites":[{"glob":"**","path":"/index.html"}]},"labels":{"deployment-tool":"cli-firebase"},"createTime":"2026-05-03T17:27:51.810741Z","createUser":{"email":"mdfaridhossenrehad@gmail.com","imageUrl":"https://lh3.googleusercontent.com/a-/ALV-UjWrzAe_jQk4cjcGbwVeJZ2JFpCHQcrGPgGuHc-sjqtlxmX4vIwObgRxTWtiON5dk4YahniFEpp2r2ohCa0LP1oIMVAKGQGBDcQ6bCZWjxB5WK7_P7BVbtkXywZBiImH4Mf7b_BRbilktBZZ4OmE02BQsoMdCsNhrjtfWONwwkKxx427TJeYQ7QxVcTq5i6i77IEWdNeJst-Nb654L6S6eNaPITu3hVco4ef1R6JxxvQ8342HeDYQVUx3tQxGeur0UDdwuUyXumGkkoylr4s6_9aEZ6kPFbvlakoix9z-GhxpJ15ffOk1X0uGAMibM-3JNYPTAdceliWV8MUwQkSF_OxbPSCR5vEGDm8tBcYhwptVuQCHUW0O7CxduOuviuitocTqwAmUqdr-VnS-KIMfCrRgzcgoC4yE0w8gbT0mmZcE9SA5GKKFSD4OIJEMoDLpYLz_q9fmQ26fq5VZFAlZC9h8GAXFkG4FdFOh75-fK3kc2XSXlf2Awrb-im8fATMuuNSPF85S6V3QvyRCR2YbBBfYnoWToIEnBx9gCWwcStrwH4RWy3LynLvbe53PWTjDfgxjJ_KUIT7u1b50q40LErZrByFdcqq0fELhHyPLGs2B7p7w9MqRPNUwdfo67RJtvjoOHhAtMXViO9cwcxM0oqTzRyJXHklvGSBnbFjccJPxtlvssjGlWcSpT5ToKvDGX2ebk69huU_ctZVITvJptL-cqVCjVU3d-NQCX05e9g58Wv3W_h90HRPkUKUDwamGBOTW-cs7ARzybNNHl0r4ORqvW5wg2xcGOd-1aQfmMCzzq-oSmwjivzbqI1P4seQYTTgy1XPcn4CENZzl-cByssNHJCG9GUu04K0Tk3RM_X3fyGpQ4Ydh_9SLkDNFXFQlzTrV0SbPBwFmeCCmWn8-29bcYQjg_94y-aS5IQu1g4yzLcEsEp5FXJ4Z1XLJ97UfCMNd49E5cwfPcyez2z3RGWv0-VFxNu3AWmXGbu0RwGo1eDJeb8sR8zhZtN43kiL7BOrzUUBNSzQWgZPc9NrH8t9qLQB8Yfus_T6jwiwDiMYd1fiAAbWHg0"},"finalizeTime":"2026-05-03T17:27:56.176513Z","finalizeUser":{"email":"mdfaridhossenrehad@gmail.com","imageUrl":"https://lh3.googleusercontent.com/a-/ALV-UjWrzAe_jQk4cjcGbwVeJZ2JFpCHQcrGPgGuHc-sjqtlxmX4vIwObgRxTWtiON5dk4YahniFEpp2r2ohCa0LP1oIMVAKGQGBDcQ6bCZWjxB5WK7_P7BVbtkXywZBiImH4Mf7b_BRbilktBZZ4OmE02BQsoMdCsNhrjtfWONwwkKxx427TJeYQ7QxVcTq5i6i77IEWdNeJst-Nb654L6S6eNaPITu3hVco4ef1R6JxxvQ8342HeDYQVUx3tQxGeur0UDdwuUyXumGkkoylr4s6_9aEZ6kPFbvlakoix9z-GhxpJ15ffOk1X0uGAMibM-3JNYPTAdceliWV8MUwQkSF_OxbPSCR5vEGDm8tBcYhwptVuQCHUW0O7CxduOuviuitocTqwAmUqdr-VnS-KIMfCrRgzcgoC4yE0w8gbT0mmZcE9SA5GKKFSD4OIJEMoDLpYLz_q9fmQ26fq5VZFAlZC9h8GAXFkG4FdFOh75-fK3kc2XSXlf2Awrb-im8fATMuuNSPF85S6V3QvyRCR2YbBBfYnoWToIEnBx9gCWwcStrwH4RWy3LynLvbe53PWTjDfgxjJ_KUIT7u1b50q40LErZrByFdcqq0fELhHyPLGs2B7p7w9MqRPNUwdfo67RJtvjoOHhAtMXViO9cwcxM0oqTzRyJXHklvGSBnbFjccJPxtlvssjGlWcSpT5ToKvDGX2ebk69huU_ctZVITvJptL-cqVCjVU3d-NQCX05e9g58Wv3W_h90HRPkUKUDwamGBOTW-cs7ARzybNNHl0r4ORqvW5wg2xcGOd-1aQfmMCzzq-oSmwjivzbqI1P4seQYTTgy1XPcn4CENZzl-cByssNHJCG9GUu04K0Tk3RM_X3fyGpQ4Ydh_9SLkDNFXFQlzTrV0SbPBwFmeCCmWn8-29bcYQjg_94y-aS5IQu1g4yzLcEsEp5FXJ4Z1XLJ97UfCMNd49E5cwfPcyez2z3RGWv0-VFxNu3AWmXGbu0RwGo1eDJeb8sR8zhZtN43kiL7BOrzUUBNSzQWgZPc9NrH8t9qLQB8Yfus_T6jwiwDiMYd1fiAAbWHg0"}},"type":"DEPLOY","releaseTime":"2026-05-03T17:27:56.265Z","releaseUser":{"email":"mdfaridhossenrehad@gmail.com","imageUrl":"https://lh3.googleusercontent.com/a-/ALV-UjWrzAe_jQk4cjcGbwVeJZ2JFpCHQcrGPgGuHc-sjqtlxmX4vIwObgRxTWtiON5dk4YahniFEpp2r2ohCa0LP1oIMVAKGQGBDcQ6bCZWjxB5WK7_P7BVbtkXywZBiImH4Mf7b_BRbilktBZZ4OmE02BQsoMdCsNhrjtfWONwwkKxx427TJeYQ7QxVcTq5i6i77IEWdNeJst-Nb654L6S6eNaPITu3hVco4ef1R6JxxvQ8342HeDYQVUx3tQxGeur0UDdwuUyXumGkkoylr4s6_9aEZ6kPFbvlakoix9z-GhxpJ15ffOk1X0uGAMibM-3JNYPTAdceliWV8MUwQkSF_OxbPSCR5vEGDm8tBcYhwptVuQCHUW0O7CxduOuviuitocTqwAmUqdr-VnS-KIMfCrRgzcgoC4yE0w8gbT0mmZcE9SA5GKKFSD4OIJEMoDLpYLz_q9fmQ26fq5VZFAlZC9h8GAXFkG4FdFOh75-fK3kc2XSXlf2Awrb-im8fATMuuNSPF85S6V3QvyRCR2YbBBfYnoWToIEnBx9gCWwcStrwH4RWy3LynLvbe53PWTjDfgxjJ_KUIT7u1b50q40LErZrByFdcqq0fELhHyPLGs2B7p7w9MqRPNUwdfo67RJtvjoOHhAtMXViO9cwcxM0oqTzRyJXHklvGSBnbFjccJPxtlvssjGlWcSpT5ToKvDGX2ebk69huU_ctZVITvJptL-cqVCjVU3d-NQCX05e9g58Wv3W_h90HRPkUKUDwamGBOTW-cs7ARzybNNHl0r4ORqvW5wg2xcGOd-1aQfmMCzzq-oSmwjivzbqI1P4seQYTTgy1XPcn4CENZzl-cByssNHJCG9GUu04K0Tk3RM_X3fyGpQ4Ydh_9SLkDNFXFQlzTrV0SbPBwFmeCCmWn8-29bcYQjg_94y-aS5IQu1g4yzLcEsEp5FXJ4Z1XLJ97UfCMNd49E5cwfPcyez2z3RGWv0-VFxNu3AWmXGbu0RwGo1eDJeb8sR8zhZtN43kiL7BOrzUUBNSzQWgZPc9NrH8t9qLQB8Yfus_T6jwiwDiMYd1fiAAbWHg0"}}
+[debug] [2026-05-03T17:26:19.603Z] [hosting] release: {"name":"projects/1082222107078/sites/rchat-5eb33/channels/live/releases/1777829276265000","version":{"name":"projects/1082222107078/sites/rchat-5eb33/versions/dc7de5b17bcd33a8","status":"FINALIZED","config":{"headers":[{"headers":{"Cache-Control":"public,max-age=31536000,immutable"},"glob":"**/*.@(js|css)"},{"headers":{"Cache-Control":"no-cache"},"glob":"index.html"}],"rewrites":[{"glob":"**","path":"/index.html"}]},"labels":{"deployment-tool":"cli-firebase"},"createTime":"2026-05-03T17:27:51.810741Z","createUser":{"email":"mdfaridhossenrehad@gmail.com","imageUrl":"https://lh3.googleusercontent.com/a-/ALV-UjWrzAe_jQk4cjcGbwVeJZ2JFpCHQcrGPgGuHc-sjqtlxmX4vIwObgRxTWtiON5dk4YahniFEpp2r2ohCa0LP1oIMVAKGQGBDcQ6bCZWjxB5WK7_P7BVbtkXywZBiImH4Mf7b_BRbilktBZZ4OmE02BQsoMdCsNhrjtfWONwwkKxx427TJeYQ7QxVcTq5i6i77IEWdNeJst-Nb654L6S6eNaPITu3hVco4ef1R6JxxvQ8342HeDYQVUx3tQxGeur0UDdwuUyXumGkkoylr4s6_9aEZ6kPFbvlakoix9z-GhxpJ15ffOk1X0uGAMibM-3JNYPTAdceliWV8MUwQkSF_OxbPSCR5vEGDm8tBcYhwptVuQCHUW0O7CxduOuviuitocTqwAmUqdr-VnS-KIMfCrRgzcgoC4yE0w8gbT0mmZcE9SA5GKKFSD4OIJEMoDLpYLz_q9fmQ26fq5VZFAlZC9h8GAXFkG4FdFOh75-fK3kc2XSXlf2Awrb-im8fATMuuNSPF85S6V3QvyRCR2YbBBfYnoWToIEnBx9gCWwcStrwH4RWy3LynLvbe53PWTjDfgxjJ_KUIT7u1b50q40LErZrByFdcqq0fELhHyPLGs2B7p7w9MqRPNUwdfo67RJtvjoOHhAtMXViO9cwcxM0oqTzRyJXHklvGSBnbFjccJPxtlvssjGlWcSpT5ToKvDGX2ebk69huU_ctZVITvJptL-cqVCjVU3d-NQCX05e9g58Wv3W_h90HRPkUKUDwamGBOTW-cs7ARzybNNHl0r4ORqvW5wg2xcGOd-1aQfmMCzzq-oSmwjivzbqI1P4seQYTTgy1XPcn4CENZzl-cByssNHJCG9GUu04K0Tk3RM_X3fyGpQ4Ydh_9SLkDNFXFQlzTrV0SbPBwFmeCCmWn8-29bcYQjg_94y-aS5IQu1g4yzLcEsEp5FXJ4Z1XLJ97UfCMNd49E5cwfPcyez2z3RGWv0-VFxNu3AWmXGbu0RwGo1eDJeb8sR8zhZtN43kiL7BOrzUUBNSzQWgZPc9NrH8t9qLQB8Yfus_T6jwiwDiMYd1fiAAbWHg0"},"finalizeTime":"2026-05-03T17:27:56.176513Z","finalizeUser":{"email":"mdfaridhossenrehad@gmail.com","imageUrl":"https://lh3.googleusercontent.com/a-/ALV-UjWrzAe_jQk4cjcGbwVeJZ2JFpCHQcrGPgGuHc-sjqtlxmX4vIwObgRxTWtiON5dk4YahniFEpp2r2ohCa0LP1oIMVAKGQGBDcQ6bCZWjxB5WK7_P7BVbtkXywZBiImH4Mf7b_BRbilktBZZ4OmE02BQsoMdCsNhrjtfWONwwkKxx427TJeYQ7QxVcTq5i6i77IEWdNeJst-Nb654L6S6eNaPITu3hVco4ef1R6JxxvQ8342HeDYQVUx3tQxGeur0UDdwuUyXumGkkoylr4s6_9aEZ6kPFbvlakoix9z-GhxpJ15ffOk1X0uGAMibM-3JNYPTAdceliWV8MUwQkSF_OxbPSCR5vEGDm8tBcYhwptVuQCHUW0O7CxduOuviuitocTqwAmUqdr-VnS-KIMfCrRgzcgoC4yE0w8gbT0mmZcE9SA5GKKFSD4OIJEMoDLpYLz_q9fmQ26fq5VZFAlZC9h8GAXFkG4FdFOh75-fK3kc2XSXlf2Awrb-im8fATMuuNSPF85S6V3QvyRCR2YbBBfYnoWToIEnBx9gCWwcStrwH4RWy3LynLvbe53PWTjDfgxjJ_KUIT7u1b50q40LErZrByFdcqq0fELhHyPLGs2B7p7w9MqRPNUwdfo67RJtvjoOHhAtMXViO9cwcxM0oqTzRyJXHklvGSBnbFjccJPxtlvssjGlWcSpT5ToKvDGX2ebk69huU_ctZVITvJptL-cqVCjVU3d-NQCX05e9g58Wv3W_h90HRPkUKUDwamGBOTW-cs7ARzybNNHl0r4ORqvW5wg2xcGOd-1aQfmMCzzq-oSmwjivzbqI1P4seQYTTgy1XPcn4CENZzl-cByssNHJCG9GUu04K0Tk3RM_X3fyGpQ4Ydh_9SLkDNFXFQlzTrV0SbPBwFmeCCmWn8-29bcYQjg_94y-aS5IQu1g4yzLcEsEp5FXJ4Z1XLJ97UfCMNd49E5cwfPcyez2z3RGWv0-VFxNu3AWmXGbu0RwGo1eDJeb8sR8zhZtN43kiL7BOrzUUBNSzQWgZPc9NrH8t9qLQB8Yfus_T6jwiwDiMYd1fiAAbWHg0"}},"type":"DEPLOY","releaseTime":"2026-05-03T17:27:56.265Z","releaseUser":{"email":"mdfaridhossenrehad@gmail.com","imageUrl":"https://lh3.googleusercontent.com/a-/ALV-UjWrzAe_jQk4cjcGbwVeJZ2JFpCHQcrGPgGuHc-sjqtlxmX4vIwObgRxTWtiON5dk4YahniFEpp2r2ohCa0LP1oIMVAKGQGBDcQ6bCZWjxB5WK7_P7BVbtkXywZBiImH4Mf7b_BRbilktBZZ4OmE02BQsoMdCsNhrjtfWONwwkKxx427TJeYQ7QxVcTq5i6i77IEWdNeJst-Nb654L6S6eNaPITu3hVco4ef1R6JxxvQ8342HeDYQVUx3tQxGeur0UDdwuUyXumGkkoylr4s6_9aEZ6kPFbvlakoix9z-GhxpJ15ffOk1X0uGAMibM-3JNYPTAdceliWV8MUwQkSF_OxbPSCR5vEGDm8tBcYhwptVuQCHUW0O7CxduOuviuitocTqwAmUqdr-VnS-KIMfCrRgzcgoC4yE0w8gbT0mmZcE9SA5GKKFSD4OIJEMoDLpYLz_q9fmQ26fq5VZFAlZC9h8GAXFkG4FdFOh75-fK3kc2XSXlf2Awrb-im8fATMuuNSPF85S6V3QvyRCR2YbBBfYnoWToIEnBx9gCWwcStrwH4RWy3LynLvbe53PWTjDfgxjJ_KUIT7u1b50q40LErZrByFdcqq0fELhHyPLGs2B7p7w9MqRPNUwdfo67RJtvjoOHhAtMXViO9cwcxM0oqTzRyJXHklvGSBnbFjccJPxtlvssjGlWcSpT5ToKvDGX2ebk69huU_ctZVITvJptL-cqVCjVU3d-NQCX05e9g58Wv3W_h90HRPkUKUDwamGBOTW-cs7ARzybNNHl0r4ORqvW5wg2xcGOd-1aQfmMCzzq-oSmwjivzbqI1P4seQYTTgy1XPcn4CENZzl-cByssNHJCG9GUu04K0Tk3RM_X3fyGpQ4Ydh_9SLkDNFXFQlzTrV0SbPBwFmeCCmWn8-29bcYQjg_94y-aS5IQu1g4yzLcEsEp5FXJ4Z1XLJ97UfCMNd49E5cwfPcyez2z3RGWv0-VFxNu3AWmXGbu0RwGo1eDJeb8sR8zhZtN43kiL7BOrzUUBNSzQWgZPc9NrH8t9qLQB8Yfus_T6jwiwDiMYd1fiAAbWHg0"}}
+[info] +  hosting[rchat-5eb33]: release complete 
+[info] 
+[info] +  Deploy complete! 
+[info] 
+[info] Project Console: https://console.firebase.google.com/project/rchat-5eb33/overview
+[info] Hosting URL: https://rchat-5eb33.web.app
+[debug] [2026-05-03T17:27:17.961Z] ----------------------------------------------------------------------
+[debug] [2026-05-03T17:27:17.968Z] Command:       F:\nodejs\node.exe F:\nodejs\node_modules\firebase-tools\lib\bin\firebase.js deploy --only hosting --project rchat-5eb33
+[debug] [2026-05-03T17:27:17.969Z] CLI Version:   15.8.0
+[debug] [2026-05-03T17:27:17.969Z] Platform:      win32
+[debug] [2026-05-03T17:27:17.969Z] Node Version:  v22.22.0
+[debug] [2026-05-03T17:27:17.970Z] Time:          Sun May 03 2026 23:27:17 GMT+0600 (Bangladesh Standard Time)
+[debug] [2026-05-03T17:27:17.970Z] ----------------------------------------------------------------------
+[debug] 
+[debug] [2026-05-03T17:27:21.770Z] > command requires scopes: ["email","openid","https://www.googleapis.com/auth/cloudplatformprojects.readonly","https://www.googleapis.com/auth/firebase","https://www.googleapis.com/auth/cloud-platform"]
+[debug] [2026-05-03T17:27:21.773Z] > authorizing via signed-in user (mdfaridhossenrehad@gmail.com)
+[debug] [2026-05-03T17:27:21.774Z] [iam] checking project rchat-5eb33 for permissions ["firebase.projects.get","firebasehosting.sites.update"]
+[debug] [2026-05-03T17:27:21.777Z] Checked if tokens are valid: true, expires at: 1777831345889
+[debug] [2026-05-03T17:27:21.778Z] Checked if tokens are valid: true, expires at: 1777831345889
+[debug] [2026-05-03T17:27:21.780Z] >>> [apiv2][query] POST https://cloudresourcemanager.googleapis.com/v1/projects/rchat-5eb33:testIamPermissions [none]
+[debug] [2026-05-03T17:27:21.781Z] >>> [apiv2][(partial)header] POST https://cloudresourcemanager.googleapis.com/v1/projects/rchat-5eb33:testIamPermissions  x-goog-user-project=rchat-5eb33
+[debug] [2026-05-03T17:27:21.781Z] >>> [apiv2][body] POST https://cloudresourcemanager.googleapis.com/v1/projects/rchat-5eb33:testIamPermissions {"permissions":["firebase.projects.get","firebasehosting.sites.update"]}
+[debug] [2026-05-03T17:27:23.198Z] <<< [apiv2][status] POST https://cloudresourcemanager.googleapis.com/v1/projects/rchat-5eb33:testIamPermissions 200
+[debug] [2026-05-03T17:27:23.198Z] <<< [apiv2][body] POST https://cloudresourcemanager.googleapis.com/v1/projects/rchat-5eb33:testIamPermissions {"permissions":["firebase.projects.get","firebasehosting.sites.update"]}
+[debug] [2026-05-03T17:27:23.199Z] Checked if tokens are valid: true, expires at: 1777831345889
+[debug] [2026-05-03T17:27:23.200Z] Checked if tokens are valid: true, expires at: 1777831345889
+[debug] [2026-05-03T17:27:23.200Z] >>> [apiv2][query] GET https://firebase.googleapis.com/v1beta1/projects/rchat-5eb33 [none]
+[debug] [2026-05-03T17:27:23.882Z] <<< [apiv2][status] GET https://firebase.googleapis.com/v1beta1/projects/rchat-5eb33 200
+[debug] [2026-05-03T17:27:23.882Z] <<< [apiv2][body] GET https://firebase.googleapis.com/v1beta1/projects/rchat-5eb33 {"projectId":"rchat-5eb33","projectNumber":"1082222107078","displayName":"RChat","name":"projects/rchat-5eb33","resources":{"hostingSite":"rchat-5eb33"},"state":"ACTIVE","etag":"1_fb304a08-935d-4a1c-993f-cef9fae57438"}
+[info] 
+[info] === Deploying to 'rchat-5eb33'...
+[info] 
+[info] i  deploying hosting 
+[debug] [2026-05-03T17:27:23.895Z] Checked if tokens are valid: true, expires at: 1777831345889
+[debug] [2026-05-03T17:27:23.895Z] Checked if tokens are valid: true, expires at: 1777831345889
+[debug] [2026-05-03T17:27:23.895Z] >>> [apiv2][query] POST https://firebasehosting.googleapis.com/v1beta1/projects/-/sites/rchat-5eb33/versions [none]
+[debug] [2026-05-03T17:27:23.895Z] >>> [apiv2][body] POST https://firebasehosting.googleapis.com/v1beta1/projects/-/sites/rchat-5eb33/versions {"status":"CREATED","labels":{"deployment-tool":"cli-firebase"}}
+[debug] [2026-05-03T17:27:25.003Z] <<< [apiv2][status] POST https://firebasehosting.googleapis.com/v1beta1/projects/-/sites/rchat-5eb33/versions 200
+[debug] [2026-05-03T17:27:25.004Z] <<< [apiv2][body] POST https://firebasehosting.googleapis.com/v1beta1/projects/-/sites/rchat-5eb33/versions {"name":"projects/1082222107078/sites/rchat-5eb33/versions/29ccc45efd0e9811","status":"CREATED","config":{},"labels":{"deployment-tool":"cli-firebase"}}
+[info] i  hosting[rchat-5eb33]: beginning deploy... 
+[info] i  hosting[rchat-5eb33]: found 3 files in client/dist 
+[debug] [2026-05-03T17:27:25.036Z] [hosting] uploading with 200 concurrency
+[debug] [2026-05-03T17:27:25.102Z] Checked if tokens are valid: true, expires at: 1777831345889
+[debug] [2026-05-03T17:27:25.102Z] Checked if tokens are valid: true, expires at: 1777831345889
+[debug] [2026-05-03T17:27:25.104Z] [hosting] hash cache [Y2xpZW50XGRpc3Q] stored for 3 files
+[debug] [2026-05-03T17:27:25.104Z] [hosting][hash queue][FINAL] {"max":59,"min":10,"avg":26.333333333333332,"active":0,"complete":3,"success":3,"errored":0,"retried":0,"total":3,"elapsed":65}
+[debug] [2026-05-03T17:27:25.105Z] >>> [apiv2][query] POST https://firebasehosting.googleapis.com/v1beta1/projects/1082222107078/sites/rchat-5eb33/versions/29ccc45efd0e9811:populateFiles [none]
+[debug] [2026-05-03T17:27:25.105Z] >>> [apiv2][body] POST https://firebasehosting.googleapis.com/v1beta1/projects/1082222107078/sites/rchat-5eb33/versions/29ccc45efd0e9811:populateFiles {"files":{"/index.html":"c90bbbcbb329735cb931904a908daeb31f0da3826a5526ca791918f41ae7dee0","/assets/index-mYtIPXVR.css":"afa11dcf6f2a1bc562f73ea0fe0cdbda3012f6096dee4a36786044f7de451341","/assets/index-BCIm8GiS.js":"f62843eb73e23627e22fec3469721a284125d38fc24c3510d42602306c04d9ac"}}
+[debug] [2026-05-03T17:27:25.937Z] <<< [apiv2][status] POST https://firebasehosting.googleapis.com/v1beta1/projects/1082222107078/sites/rchat-5eb33/versions/29ccc45efd0e9811:populateFiles 200
+[debug] [2026-05-03T17:27:25.938Z] <<< [apiv2][body] POST https://firebasehosting.googleapis.com/v1beta1/projects/1082222107078/sites/rchat-5eb33/versions/29ccc45efd0e9811:populateFiles {"uploadRequiredHashes":["f62843eb73e23627e22fec3469721a284125d38fc24c3510d42602306c04d9ac","c90bbbcbb329735cb931904a908daeb31f0da3826a5526ca791918f41ae7dee0"],"uploadUrl":"https://upload-firebasehosting.googleapis.com/upload/sites/rchat-5eb33/versions/29ccc45efd0e9811/files"}
+[debug] [2026-05-03T17:27:25.939Z] Checked if tokens are valid: true, expires at: 1777831345889
+[debug] [2026-05-03T17:27:25.939Z] Checked if tokens are valid: true, expires at: 1777831345889
+[debug] [2026-05-03T17:27:25.940Z] Checked if tokens are valid: true, expires at: 1777831345889
+[debug] [2026-05-03T17:27:25.941Z] Checked if tokens are valid: true, expires at: 1777831345889
+[debug] [2026-05-03T17:27:25.941Z] >>> [apiv2][query] POST https://upload-firebasehosting.googleapis.com/upload/sites/rchat-5eb33/versions/29ccc45efd0e9811/files/f62843eb73e23627e22fec3469721a284125d38fc24c3510d42602306c04d9ac [none]
+[debug] [2026-05-03T17:27:25.941Z] >>> [apiv2][body] POST https://upload-firebasehosting.googleapis.com/upload/sites/rchat-5eb33/versions/29ccc45efd0e9811/files/f62843eb73e23627e22fec3469721a284125d38fc24c3510d42602306c04d9ac [stream]
+[debug] [2026-05-03T17:27:25.944Z] >>> [apiv2][query] POST https://upload-firebasehosting.googleapis.com/upload/sites/rchat-5eb33/versions/29ccc45efd0e9811/files/c90bbbcbb329735cb931904a908daeb31f0da3826a5526ca791918f41ae7dee0 [none]
+[debug] [2026-05-03T17:27:25.944Z] >>> [apiv2][body] POST https://upload-firebasehosting.googleapis.com/upload/sites/rchat-5eb33/versions/29ccc45efd0e9811/files/c90bbbcbb329735cb931904a908daeb31f0da3826a5526ca791918f41ae7dee0 [stream]
+[debug] [2026-05-03T17:27:25.947Z] [hosting][populate queue][FINAL] {"max":840,"min":840,"avg":840,"active":0,"complete":1,"success":1,"errored":0,"retried":0,"total":1,"elapsed":846}
+[debug] [2026-05-03T17:27:25.948Z] [hosting] uploads queued: 2
+[info] i  hosting: uploading new files [0/2] (0%) 
+[debug] [2026-05-03T17:27:27.682Z] <<< [apiv2][status] POST https://upload-firebasehosting.googleapis.com/upload/sites/rchat-5eb33/versions/29ccc45efd0e9811/files/c90bbbcbb329735cb931904a908daeb31f0da3826a5526ca791918f41ae7dee0 200
+[debug] [2026-05-03T17:27:27.683Z] <<< [apiv2][body] POST https://upload-firebasehosting.googleapis.com/upload/sites/rchat-5eb33/versions/29ccc45efd0e9811/files/c90bbbcbb329735cb931904a908daeb31f0da3826a5526ca791918f41ae7dee0 [stream]
+[debug] [2026-05-03T17:27:27.796Z] <<< [apiv2][status] POST https://upload-firebasehosting.googleapis.com/upload/sites/rchat-5eb33/versions/29ccc45efd0e9811/files/f62843eb73e23627e22fec3469721a284125d38fc24c3510d42602306c04d9ac 200
+[debug] [2026-05-03T17:27:27.796Z] <<< [apiv2][body] POST https://upload-firebasehosting.googleapis.com/upload/sites/rchat-5eb33/versions/29ccc45efd0e9811/files/f62843eb73e23627e22fec3469721a284125d38fc24c3510d42602306c04d9ac [stream]
+[debug] [2026-05-03T17:27:27.796Z] [hosting][upload queue][FINAL] {"max":1858,"min":1743,"avg":1800.5,"active":0,"complete":2,"success":2,"errored":0,"retried":0,"total":2,"elapsed":1858}
+[info] i  hosting: upload complete 
+[info] +  hosting[rchat-5eb33]: file upload complete 
+[debug] [2026-05-03T17:27:27.797Z] [hosting] deploy completed after 2787ms
+[debug] [2026-05-03T17:27:27.797Z] [
+  {
+    "config": {
+      "public": "client/dist",
+      "ignore": [
+        "firebase.json",
+        "**/.*",
+        "**/node_modules/**"
+      ],
+      "rewrites": [
+        {
+          "source": "**",
+          "destination": "/index.html"
+        }
+      ],
+      "headers": [
+        {
+          "source": "**/*.@(js|css)",
+          "headers": [
+            {
+              "key": "Cache-Control",
+              "value": "public,max-age=31536000,immutable"
+            }
+          ]
+        },
+        {
+          "source": "index.html",
+          "headers": [
+            {
+              "key": "Cache-Control",
+              "value": "no-cache"
+            }
+          ]
+        }
+      ],
+      "site": "rchat-5eb33"
+    },
+    "version": "projects/1082222107078/sites/rchat-5eb33/versions/29ccc45efd0e9811"
+  }
+]
+[info] i  hosting[rchat-5eb33]: finalizing version... 
+[debug] [2026-05-03T17:27:27.801Z] Checked if tokens are valid: true, expires at: 1777831345889
+[debug] [2026-05-03T17:27:27.801Z] Checked if tokens are valid: true, expires at: 1777831345889
+[debug] [2026-05-03T17:27:27.802Z] >>> [apiv2][query] PATCH https://firebasehosting.googleapis.com/v1beta1/projects/-/sites/rchat-5eb33/versions/29ccc45efd0e9811 updateMask=status%2Cconfig
+[debug] [2026-05-03T17:27:27.802Z] >>> [apiv2][body] PATCH https://firebasehosting.googleapis.com/v1beta1/projects/-/sites/rchat-5eb33/versions/29ccc45efd0e9811 {"status":"FINALIZED","config":{"rewrites":[{"glob":"**","path":"/index.html"}],"headers":[{"glob":"**/*.@(js|css)","headers":{"Cache-Control":"public,max-age=31536000,immutable"}},{"glob":"index.html","headers":{"Cache-Control":"no-cache"}}]}}
+[debug] [2026-05-03T17:27:28.640Z] <<< [apiv2][status] PATCH https://firebasehosting.googleapis.com/v1beta1/projects/-/sites/rchat-5eb33/versions/29ccc45efd0e9811 200
+[debug] [2026-05-03T17:27:28.641Z] <<< [apiv2][body] PATCH https://firebasehosting.googleapis.com/v1beta1/projects/-/sites/rchat-5eb33/versions/29ccc45efd0e9811 {"name":"projects/1082222107078/sites/rchat-5eb33/versions/29ccc45efd0e9811","status":"FINALIZED","config":{"headers":[{"headers":{"Cache-Control":"public,max-age=31536000,immutable"},"glob":"**/*.@(js|css)"},{"headers":{"Cache-Control":"no-cache"},"glob":"index.html"}],"rewrites":[{"glob":"**","path":"/index.html"}]},"labels":{"deployment-tool":"cli-firebase"},"createTime":"2026-05-03T17:29:01.947388Z","createUser":{"email":"mdfaridhossenrehad@gmail.com"},"finalizeTime":"2026-05-03T17:29:05.961691Z","finalizeUser":{"email":"mdfaridhossenrehad@gmail.com"}}
+[debug] [2026-05-03T17:27:28.641Z] [hosting] finalized version for rchat-5eb33:[object Object]
+[info] +  hosting[rchat-5eb33]: version finalized 
+[info] i  hosting[rchat-5eb33]: releasing new version... 
+[debug] [2026-05-03T17:27:28.642Z] Checked if tokens are valid: true, expires at: 1777831345889
+[debug] [2026-05-03T17:27:28.642Z] Checked if tokens are valid: true, expires at: 1777831345889
+[debug] [2026-05-03T17:27:28.642Z] >>> [apiv2][query] POST https://firebasehosting.googleapis.com/v1beta1/projects/-/sites/rchat-5eb33/channels/live/releases versionName=projects%2F1082222107078%2Fsites%2Frchat-5eb33%2Fversions%2F29ccc45efd0e9811
+[debug] [2026-05-03T17:27:28.642Z] >>> [apiv2][body] POST https://firebasehosting.googleapis.com/v1beta1/projects/-/sites/rchat-5eb33/channels/live/releases {}
+[debug] [2026-05-03T17:27:29.412Z] <<< [apiv2][status] POST https://firebasehosting.googleapis.com/v1beta1/projects/-/sites/rchat-5eb33/channels/live/releases 200
+[debug] [2026-05-03T17:27:29.413Z] <<< [apiv2][body] POST https://firebasehosting.googleapis.com/v1beta1/projects/-/sites/rchat-5eb33/channels/live/releases {"name":"projects/1082222107078/sites/rchat-5eb33/channels/live/releases/1777829346065000","version":{"name":"projects/1082222107078/sites/rchat-5eb33/versions/29ccc45efd0e9811","status":"FINALIZED","config":{"headers":[{"headers":{"Cache-Control":"public,max-age=31536000,immutable"},"glob":"**/*.@(js|css)"},{"headers":{"Cache-Control":"no-cache"},"glob":"index.html"}],"rewrites":[{"glob":"**","path":"/index.html"}]},"labels":{"deployment-tool":"cli-firebase"},"createTime":"2026-05-03T17:29:01.947388Z","createUser":{"email":"mdfaridhossenrehad@gmail.com","imageUrl":"https://lh3.googleusercontent.com/a-/ALV-UjWcLi8-R1njAIntj8lFCIHXc654fr12PgL6yRFGVnB1sGGa2qWJ_u1hnmchOYpS90vm9AjhXS1IWCxlJFiYSd1IVlf5LcJQRCiUKsa9waXPcFgjMVuX3MOk0pIoOpAobBdOmG674RCLGgBqXRyr63kS_6rmVPOvNBLW-EpuzD3BZsv1dRd5Amxt4atFnV8rgbgX9ps_D-lxOBSLt3CMSVo2wtl0t4_ggzqoTwk_axhLOD5adOx-6c9vEw0GZKxolHUacC1Yem4-jBfsgHInTeHBtXx5o-8jijFrDsO65x146pyIvLwoyVpUL7R0btWMbygfi-dIgULwIdMrR0ZTP69avTsl0MH378z0l8Zo7cP9smQ_liueZ4X1npqHR4y3_r1LSudUs1qeb1-uDjxxt7YfGZJoXUkCR6WyfElirhbGd6DfRMeM7TJ5FzVehQDQawVkcQ0DYX7EoNNOT--3p0YrILPszTKIF4Bq8a7MI7Z8tpnSze02kiueq37hxLt2iIH2ZYWu2tBHbc_FOPr2xPtmkPzNPNNVgNarB0syY7EL5uj43z1lUkJedoqPYnZqzYZj17HU9Yt1rllzCuSUNJ1f-aCEPDE7wPtsNniWozaFjZteq74KMlXxOKejfzz37Z9sFbSu4GqXkVRf2BvWsdSXl6hbRGRbv-v1JdentYoGMg9du0P7addb1a8WzSQvyV459P6DeiyWzrVGZDJkGeDt4y0wrY7oVrTIb23QGsW0PFpvddfiSNW1nSDtEQTPE5uDGMzBOj8ahBsuWygu7Gie9Sf0EXT6onoEtCa0huZdafhV-VBo0tzz9T8Lra1P9LD1g6JabNLal-wtxyrvP0248KGu0Ah5BVrbskGGvkWeeIsAxO5OcvPV5bXyWtVLOyUXsaO6nQJ_em21Y7DGm-3H7nHn9-xKj8RxugrX3MzkPM4M_XyABAwv_MSgi_RnN4HSt-ynkfhfrNRpFDy9BqoAtMSzokec53Hxu5qbTJ2bdHtTXmlX-u7lCKFCBWD8SB-u4h4mU0eojFQpvADwUtALXrBVQBxmOruRnZQyDTKRjzt8W1GrGpM"},"finalizeTime":"2026-05-03T17:29:05.961691Z","finalizeUser":{"email":"mdfaridhossenrehad@gmail.com","imageUrl":"https://lh3.googleusercontent.com/a-/ALV-UjWcLi8-R1njAIntj8lFCIHXc654fr12PgL6yRFGVnB1sGGa2qWJ_u1hnmchOYpS90vm9AjhXS1IWCxlJFiYSd1IVlf5LcJQRCiUKsa9waXPcFgjMVuX3MOk0pIoOpAobBdOmG674RCLGgBqXRyr63kS_6rmVPOvNBLW-EpuzD3BZsv1dRd5Amxt4atFnV8rgbgX9ps_D-lxOBSLt3CMSVo2wtl0t4_ggzqoTwk_axhLOD5adOx-6c9vEw0GZKxolHUacC1Yem4-jBfsgHInTeHBtXx5o-8jijFrDsO65x146pyIvLwoyVpUL7R0btWMbygfi-dIgULwIdMrR0ZTP69avTsl0MH378z0l8Zo7cP9smQ_liueZ4X1npqHR4y3_r1LSudUs1qeb1-uDjxxt7YfGZJoXUkCR6WyfElirhbGd6DfRMeM7TJ5FzVehQDQawVkcQ0DYX7EoNNOT--3p0YrILPszTKIF4Bq8a7MI7Z8tpnSze02kiueq37hxLt2iIH2ZYWu2tBHbc_FOPr2xPtmkPzNPNNVgNarB0syY7EL5uj43z1lUkJedoqPYnZqzYZj17HU9Yt1rllzCuSUNJ1f-aCEPDE7wPtsNniWozaFjZteq74KMlXxOKejfzz37Z9sFbSu4GqXkVRf2BvWsdSXl6hbRGRbv-v1JdentYoGMg9du0P7addb1a8WzSQvyV459P6DeiyWzrVGZDJkGeDt4y0wrY7oVrTIb23QGsW0PFpvddfiSNW1nSDtEQTPE5uDGMzBOj8ahBsuWygu7Gie9Sf0EXT6onoEtCa0huZdafhV-VBo0tzz9T8Lra1P9LD1g6JabNLal-wtxyrvP0248KGu0Ah5BVrbskGGvkWeeIsAxO5OcvPV5bXyWtVLOyUXsaO6nQJ_em21Y7DGm-3H7nHn9-xKj8RxugrX3MzkPM4M_XyABAwv_MSgi_RnN4HSt-ynkfhfrNRpFDy9BqoAtMSzokec53Hxu5qbTJ2bdHtTXmlX-u7lCKFCBWD8SB-u4h4mU0eojFQpvADwUtALXrBVQBxmOruRnZQyDTKRjzt8W1GrGpM"}},"type":"DEPLOY","releaseTime":"2026-05-03T17:29:06.065Z","releaseUser":{"email":"mdfaridhossenrehad@gmail.com","imageUrl":"https://lh3.googleusercontent.com/a-/ALV-UjWcLi8-R1njAIntj8lFCIHXc654fr12PgL6yRFGVnB1sGGa2qWJ_u1hnmchOYpS90vm9AjhXS1IWCxlJFiYSd1IVlf5LcJQRCiUKsa9waXPcFgjMVuX3MOk0pIoOpAobBdOmG674RCLGgBqXRyr63kS_6rmVPOvNBLW-EpuzD3BZsv1dRd5Amxt4atFnV8rgbgX9ps_D-lxOBSLt3CMSVo2wtl0t4_ggzqoTwk_axhLOD5adOx-6c9vEw0GZKxolHUacC1Yem4-jBfsgHInTeHBtXx5o-8jijFrDsO65x146pyIvLwoyVpUL7R0btWMbygfi-dIgULwIdMrR0ZTP69avTsl0MH378z0l8Zo7cP9smQ_liueZ4X1npqHR4y3_r1LSudUs1qeb1-uDjxxt7YfGZJoXUkCR6WyfElirhbGd6DfRMeM7TJ5FzVehQDQawVkcQ0DYX7EoNNOT--3p0YrILPszTKIF4Bq8a7MI7Z8tpnSze02kiueq37hxLt2iIH2ZYWu2tBHbc_FOPr2xPtmkPzNPNNVgNarB0syY7EL5uj43z1lUkJedoqPYnZqzYZj17HU9Yt1rllzCuSUNJ1f-aCEPDE7wPtsNniWozaFjZteq74KMlXxOKejfzz37Z9sFbSu4GqXkVRf2BvWsdSXl6hbRGRbv-v1JdentYoGMg9du0P7addb1a8WzSQvyV459P6DeiyWzrVGZDJkGeDt4y0wrY7oVrTIb23QGsW0PFpvddfiSNW1nSDtEQTPE5uDGMzBOj8ahBsuWygu7Gie9Sf0EXT6onoEtCa0huZdafhV-VBo0tzz9T8Lra1P9LD1g6JabNLal-wtxyrvP0248KGu0Ah5BVrbskGGvkWeeIsAxO5OcvPV5bXyWtVLOyUXsaO6nQJ_em21Y7DGm-3H7nHn9-xKj8RxugrX3MzkPM4M_XyABAwv_MSgi_RnN4HSt-ynkfhfrNRpFDy9BqoAtMSzokec53Hxu5qbTJ2bdHtTXmlX-u7lCKFCBWD8SB-u4h4mU0eojFQpvADwUtALXrBVQBxmOruRnZQyDTKRjzt8W1GrGpM"}}
+[debug] [2026-05-03T17:27:29.413Z] [hosting] release: {"name":"projects/1082222107078/sites/rchat-5eb33/channels/live/releases/1777829346065000","version":{"name":"projects/1082222107078/sites/rchat-5eb33/versions/29ccc45efd0e9811","status":"FINALIZED","config":{"headers":[{"headers":{"Cache-Control":"public,max-age=31536000,immutable"},"glob":"**/*.@(js|css)"},{"headers":{"Cache-Control":"no-cache"},"glob":"index.html"}],"rewrites":[{"glob":"**","path":"/index.html"}]},"labels":{"deployment-tool":"cli-firebase"},"createTime":"2026-05-03T17:29:01.947388Z","createUser":{"email":"mdfaridhossenrehad@gmail.com","imageUrl":"https://lh3.googleusercontent.com/a-/ALV-UjWcLi8-R1njAIntj8lFCIHXc654fr12PgL6yRFGVnB1sGGa2qWJ_u1hnmchOYpS90vm9AjhXS1IWCxlJFiYSd1IVlf5LcJQRCiUKsa9waXPcFgjMVuX3MOk0pIoOpAobBdOmG674RCLGgBqXRyr63kS_6rmVPOvNBLW-EpuzD3BZsv1dRd5Amxt4atFnV8rgbgX9ps_D-lxOBSLt3CMSVo2wtl0t4_ggzqoTwk_axhLOD5adOx-6c9vEw0GZKxolHUacC1Yem4-jBfsgHInTeHBtXx5o-8jijFrDsO65x146pyIvLwoyVpUL7R0btWMbygfi-dIgULwIdMrR0ZTP69avTsl0MH378z0l8Zo7cP9smQ_liueZ4X1npqHR4y3_r1LSudUs1qeb1-uDjxxt7YfGZJoXUkCR6WyfElirhbGd6DfRMeM7TJ5FzVehQDQawVkcQ0DYX7EoNNOT--3p0YrILPszTKIF4Bq8a7MI7Z8tpnSze02kiueq37hxLt2iIH2ZYWu2tBHbc_FOPr2xPtmkPzNPNNVgNarB0syY7EL5uj43z1lUkJedoqPYnZqzYZj17HU9Yt1rllzCuSUNJ1f-aCEPDE7wPtsNniWozaFjZteq74KMlXxOKejfzz37Z9sFbSu4GqXkVRf2BvWsdSXl6hbRGRbv-v1JdentYoGMg9du0P7addb1a8WzSQvyV459P6DeiyWzrVGZDJkGeDt4y0wrY7oVrTIb23QGsW0PFpvddfiSNW1nSDtEQTPE5uDGMzBOj8ahBsuWygu7Gie9Sf0EXT6onoEtCa0huZdafhV-VBo0tzz9T8Lra1P9LD1g6JabNLal-wtxyrvP0248KGu0Ah5BVrbskGGvkWeeIsAxO5OcvPV5bXyWtVLOyUXsaO6nQJ_em21Y7DGm-3H7nHn9-xKj8RxugrX3MzkPM4M_XyABAwv_MSgi_RnN4HSt-ynkfhfrNRpFDy9BqoAtMSzokec53Hxu5qbTJ2bdHtTXmlX-u7lCKFCBWD8SB-u4h4mU0eojFQpvADwUtALXrBVQBxmOruRnZQyDTKRjzt8W1GrGpM"},"finalizeTime":"2026-05-03T17:29:05.961691Z","finalizeUser":{"email":"mdfaridhossenrehad@gmail.com","imageUrl":"https://lh3.googleusercontent.com/a-/ALV-UjWcLi8-R1njAIntj8lFCIHXc654fr12PgL6yRFGVnB1sGGa2qWJ_u1hnmchOYpS90vm9AjhXS1IWCxlJFiYSd1IVlf5LcJQRCiUKsa9waXPcFgjMVuX3MOk0pIoOpAobBdOmG674RCLGgBqXRyr63kS_6rmVPOvNBLW-EpuzD3BZsv1dRd5Amxt4atFnV8rgbgX9ps_D-lxOBSLt3CMSVo2wtl0t4_ggzqoTwk_axhLOD5adOx-6c9vEw0GZKxolHUacC1Yem4-jBfsgHInTeHBtXx5o-8jijFrDsO65x146pyIvLwoyVpUL7R0btWMbygfi-dIgULwIdMrR0ZTP69avTsl0MH378z0l8Zo7cP9smQ_liueZ4X1npqHR4y3_r1LSudUs1qeb1-uDjxxt7YfGZJoXUkCR6WyfElirhbGd6DfRMeM7TJ5FzVehQDQawVkcQ0DYX7EoNNOT--3p0YrILPszTKIF4Bq8a7MI7Z8tpnSze02kiueq37hxLt2iIH2ZYWu2tBHbc_FOPr2xPtmkPzNPNNVgNarB0syY7EL5uj43z1lUkJedoqPYnZqzYZj17HU9Yt1rllzCuSUNJ1f-aCEPDE7wPtsNniWozaFjZteq74KMlXxOKejfzz37Z9sFbSu4GqXkVRf2BvWsdSXl6hbRGRbv-v1JdentYoGMg9du0P7addb1a8WzSQvyV459P6DeiyWzrVGZDJkGeDt4y0wrY7oVrTIb23QGsW0PFpvddfiSNW1nSDtEQTPE5uDGMzBOj8ahBsuWygu7Gie9Sf0EXT6onoEtCa0huZdafhV-VBo0tzz9T8Lra1P9LD1g6JabNLal-wtxyrvP0248KGu0Ah5BVrbskGGvkWeeIsAxO5OcvPV5bXyWtVLOyUXsaO6nQJ_em21Y7DGm-3H7nHn9-xKj8RxugrX3MzkPM4M_XyABAwv_MSgi_RnN4HSt-ynkfhfrNRpFDy9BqoAtMSzokec53Hxu5qbTJ2bdHtTXmlX-u7lCKFCBWD8SB-u4h4mU0eojFQpvADwUtALXrBVQBxmOruRnZQyDTKRjzt8W1GrGpM"}},"type":"DEPLOY","releaseTime":"2026-05-03T17:29:06.065Z","releaseUser":{"email":"mdfaridhossenrehad@gmail.com","imageUrl":"https://lh3.googleusercontent.com/a-/ALV-UjWcLi8-R1njAIntj8lFCIHXc654fr12PgL6yRFGVnB1sGGa2qWJ_u1hnmchOYpS90vm9AjhXS1IWCxlJFiYSd1IVlf5LcJQRCiUKsa9waXPcFgjMVuX3MOk0pIoOpAobBdOmG674RCLGgBqXRyr63kS_6rmVPOvNBLW-EpuzD3BZsv1dRd5Amxt4atFnV8rgbgX9ps_D-lxOBSLt3CMSVo2wtl0t4_ggzqoTwk_axhLOD5adOx-6c9vEw0GZKxolHUacC1Yem4-jBfsgHInTeHBtXx5o-8jijFrDsO65x146pyIvLwoyVpUL7R0btWMbygfi-dIgULwIdMrR0ZTP69avTsl0MH378z0l8Zo7cP9smQ_liueZ4X1npqHR4y3_r1LSudUs1qeb1-uDjxxt7YfGZJoXUkCR6WyfElirhbGd6DfRMeM7TJ5FzVehQDQawVkcQ0DYX7EoNNOT--3p0YrILPszTKIF4Bq8a7MI7Z8tpnSze02kiueq37hxLt2iIH2ZYWu2tBHbc_FOPr2xPtmkPzNPNNVgNarB0syY7EL5uj43z1lUkJedoqPYnZqzYZj17HU9Yt1rllzCuSUNJ1f-aCEPDE7wPtsNniWozaFjZteq74KMlXxOKejfzz37Z9sFbSu4GqXkVRf2BvWsdSXl6hbRGRbv-v1JdentYoGMg9du0P7addb1a8WzSQvyV459P6DeiyWzrVGZDJkGeDt4y0wrY7oVrTIb23QGsW0PFpvddfiSNW1nSDtEQTPE5uDGMzBOj8ahBsuWygu7Gie9Sf0EXT6onoEtCa0huZdafhV-VBo0tzz9T8Lra1P9LD1g6JabNLal-wtxyrvP0248KGu0Ah5BVrbskGGvkWeeIsAxO5OcvPV5bXyWtVLOyUXsaO6nQJ_em21Y7DGm-3H7nHn9-xKj8RxugrX3MzkPM4M_XyABAwv_MSgi_RnN4HSt-ynkfhfrNRpFDy9BqoAtMSzokec53Hxu5qbTJ2bdHtTXmlX-u7lCKFCBWD8SB-u4h4mU0eojFQpvADwUtALXrBVQBxmOruRnZQyDTKRjzt8W1GrGpM"}}
+[info] +  hosting[rchat-5eb33]: release complete 
+[info] 
+[info] +  Deploy complete! 
+[info] 
+[info] Project Console: https://console.firebase.google.com/project/rchat-5eb33/overview
+[info] Hosting URL: https://rchat-5eb33.web.app
+[debug] [2026-05-03T18:17:17.366Z] ----------------------------------------------------------------------
+[debug] [2026-05-03T18:17:17.388Z] Command:       F:\nodejs\node.exe F:\nodejs\node_modules\firebase-tools\lib\bin\firebase.js deploy --only hosting --project rchat-5eb33
+[debug] [2026-05-03T18:17:17.391Z] CLI Version:   15.8.0
+[debug] [2026-05-03T18:17:17.392Z] Platform:      win32
+[debug] [2026-05-03T18:17:17.394Z] Node Version:  v22.22.0
+[debug] [2026-05-03T18:17:17.396Z] Time:          Mon May 04 2026 00:17:17 GMT+0600 (Bangladesh Standard Time)
+[debug] [2026-05-03T18:17:17.397Z] ----------------------------------------------------------------------
+[debug] 
+[debug] [2026-05-03T18:17:58.133Z] > command requires scopes: ["email","openid","https://www.googleapis.com/auth/cloudplatformprojects.readonly","https://www.googleapis.com/auth/firebase","https://www.googleapis.com/auth/cloud-platform"]
+[debug] [2026-05-03T18:17:58.135Z] > authorizing via signed-in user (mdfaridhossenrehad@gmail.com)
+[debug] [2026-05-03T18:17:58.136Z] [iam] checking project rchat-5eb33 for permissions ["firebase.projects.get","firebasehosting.sites.update"]
+[debug] [2026-05-03T18:17:58.139Z] Checked if tokens are valid: true, expires at: 1777834567002
+[debug] [2026-05-03T18:17:58.140Z] Checked if tokens are valid: true, expires at: 1777834567002
+[debug] [2026-05-03T18:17:58.143Z] >>> [apiv2][query] POST https://cloudresourcemanager.googleapis.com/v1/projects/rchat-5eb33:testIamPermissions [none]
+[debug] [2026-05-03T18:17:58.143Z] >>> [apiv2][(partial)header] POST https://cloudresourcemanager.googleapis.com/v1/projects/rchat-5eb33:testIamPermissions  x-goog-user-project=rchat-5eb33
+[debug] [2026-05-03T18:17:58.144Z] >>> [apiv2][body] POST https://cloudresourcemanager.googleapis.com/v1/projects/rchat-5eb33:testIamPermissions {"permissions":["firebase.projects.get","firebasehosting.sites.update"]}
+[debug] [2026-05-03T18:18:00.356Z] <<< [apiv2][status] POST https://cloudresourcemanager.googleapis.com/v1/projects/rchat-5eb33:testIamPermissions 200
+[debug] [2026-05-03T18:18:00.357Z] <<< [apiv2][body] POST https://cloudresourcemanager.googleapis.com/v1/projects/rchat-5eb33:testIamPermissions {"permissions":["firebase.projects.get","firebasehosting.sites.update"]}
+[debug] [2026-05-03T18:18:00.359Z] Checked if tokens are valid: true, expires at: 1777834567002
+[debug] [2026-05-03T18:18:00.359Z] Checked if tokens are valid: true, expires at: 1777834567002
+[debug] [2026-05-03T18:18:00.360Z] >>> [apiv2][query] GET https://firebase.googleapis.com/v1beta1/projects/rchat-5eb33 [none]
+[debug] [2026-05-03T18:18:01.342Z] <<< [apiv2][status] GET https://firebase.googleapis.com/v1beta1/projects/rchat-5eb33 200
+[debug] [2026-05-03T18:18:01.343Z] <<< [apiv2][body] GET https://firebase.googleapis.com/v1beta1/projects/rchat-5eb33 {"projectId":"rchat-5eb33","projectNumber":"1082222107078","displayName":"RChat","name":"projects/rchat-5eb33","resources":{"hostingSite":"rchat-5eb33"},"state":"ACTIVE","etag":"1_fb304a08-935d-4a1c-993f-cef9fae57438"}
+[info] 
+[info] === Deploying to 'rchat-5eb33'...
+[info] 
+[info] i  deploying hosting 
+[debug] [2026-05-03T18:18:01.354Z] Checked if tokens are valid: true, expires at: 1777834567002
+[debug] [2026-05-03T18:18:01.355Z] Checked if tokens are valid: true, expires at: 1777834567002
+[debug] [2026-05-03T18:18:01.355Z] >>> [apiv2][query] POST https://firebasehosting.googleapis.com/v1beta1/projects/-/sites/rchat-5eb33/versions [none]
+[debug] [2026-05-03T18:18:01.355Z] >>> [apiv2][body] POST https://firebasehosting.googleapis.com/v1beta1/projects/-/sites/rchat-5eb33/versions {"status":"CREATED","labels":{"deployment-tool":"cli-firebase"}}
+[debug] [2026-05-03T18:18:03.166Z] <<< [apiv2][status] POST https://firebasehosting.googleapis.com/v1beta1/projects/-/sites/rchat-5eb33/versions 200
+[debug] [2026-05-03T18:18:03.167Z] <<< [apiv2][body] POST https://firebasehosting.googleapis.com/v1beta1/projects/-/sites/rchat-5eb33/versions {"name":"projects/1082222107078/sites/rchat-5eb33/versions/7e1f50c189ad7113","status":"CREATED","config":{},"labels":{"deployment-tool":"cli-firebase"}}
+[info] i  hosting[rchat-5eb33]: beginning deploy... 
+[info] i  hosting[rchat-5eb33]: found 4 files in client/dist 
+[debug] [2026-05-03T18:18:03.225Z] [hosting] uploading with 200 concurrency
+[debug] [2026-05-03T18:18:03.474Z] Checked if tokens are valid: true, expires at: 1777834567002
+[debug] [2026-05-03T18:18:03.474Z] Checked if tokens are valid: true, expires at: 1777834567002
+[debug] [2026-05-03T18:18:03.476Z] [hosting] hash cache [Y2xpZW50XGRpc3Q] stored for 4 files
+[debug] [2026-05-03T18:18:03.476Z] [hosting][hash queue][FINAL] {"max":235,"min":7,"avg":76.5,"active":0,"complete":4,"success":4,"errored":0,"retried":0,"total":4,"elapsed":241}
+[debug] [2026-05-03T18:18:03.477Z] >>> [apiv2][query] POST https://firebasehosting.googleapis.com/v1beta1/projects/1082222107078/sites/rchat-5eb33/versions/7e1f50c189ad7113:populateFiles [none]
+[debug] [2026-05-03T18:18:03.477Z] >>> [apiv2][body] POST https://firebasehosting.googleapis.com/v1beta1/projects/1082222107078/sites/rchat-5eb33/versions/7e1f50c189ad7113:populateFiles {"files":{"/index.html":"9102a79606718176bfaa3493e3949a51503d045170ff75b3140fcf62f6d4485b","/assets/index-DCNwYNi5.css":"870f37761f9bfd100f2f58500a2a29bfe75bc3531d280f46185e2380aa1cfe2b","/assets/index-Bl3b47Zl.js":"0910fe20e4496d284bd93c557b6d187050693723722c2c1ed96a135ceea87a13","/firebase-messaging-sw.js":"967832cbb5e54863010ce80eecffe52d2ea603ed271e592ac32d2518ddf5f68f"}}
+[debug] [2026-05-03T18:18:04.295Z] <<< [apiv2][status] POST https://firebasehosting.googleapis.com/v1beta1/projects/1082222107078/sites/rchat-5eb33/versions/7e1f50c189ad7113:populateFiles 200
+[debug] [2026-05-03T18:18:04.295Z] <<< [apiv2][body] POST https://firebasehosting.googleapis.com/v1beta1/projects/1082222107078/sites/rchat-5eb33/versions/7e1f50c189ad7113:populateFiles {"uploadRequiredHashes":["9102a79606718176bfaa3493e3949a51503d045170ff75b3140fcf62f6d4485b","870f37761f9bfd100f2f58500a2a29bfe75bc3531d280f46185e2380aa1cfe2b","0910fe20e4496d284bd93c557b6d187050693723722c2c1ed96a135ceea87a13","967832cbb5e54863010ce80eecffe52d2ea603ed271e592ac32d2518ddf5f68f"],"uploadUrl":"https://upload-firebasehosting.googleapis.com/upload/sites/rchat-5eb33/versions/7e1f50c189ad7113/files"}
+[debug] [2026-05-03T18:18:04.297Z] Checked if tokens are valid: true, expires at: 1777834567002
+[debug] [2026-05-03T18:18:04.297Z] Checked if tokens are valid: true, expires at: 1777834567002
+[debug] [2026-05-03T18:18:04.298Z] Checked if tokens are valid: true, expires at: 1777834567002
+[debug] [2026-05-03T18:18:04.298Z] Checked if tokens are valid: true, expires at: 1777834567002
+[debug] [2026-05-03T18:18:04.299Z] Checked if tokens are valid: true, expires at: 1777834567002
+[debug] [2026-05-03T18:18:04.299Z] Checked if tokens are valid: true, expires at: 1777834567002
+[debug] [2026-05-03T18:18:04.299Z] Checked if tokens are valid: true, expires at: 1777834567002
+[debug] [2026-05-03T18:18:04.300Z] Checked if tokens are valid: true, expires at: 1777834567002
+[debug] [2026-05-03T18:18:04.300Z] >>> [apiv2][query] POST https://upload-firebasehosting.googleapis.com/upload/sites/rchat-5eb33/versions/7e1f50c189ad7113/files/9102a79606718176bfaa3493e3949a51503d045170ff75b3140fcf62f6d4485b [none]
+[debug] [2026-05-03T18:18:04.300Z] >>> [apiv2][body] POST https://upload-firebasehosting.googleapis.com/upload/sites/rchat-5eb33/versions/7e1f50c189ad7113/files/9102a79606718176bfaa3493e3949a51503d045170ff75b3140fcf62f6d4485b [stream]
+[debug] [2026-05-03T18:18:04.303Z] >>> [apiv2][query] POST https://upload-firebasehosting.googleapis.com/upload/sites/rchat-5eb33/versions/7e1f50c189ad7113/files/870f37761f9bfd100f2f58500a2a29bfe75bc3531d280f46185e2380aa1cfe2b [none]
+[debug] [2026-05-03T18:18:04.303Z] >>> [apiv2][body] POST https://upload-firebasehosting.googleapis.com/upload/sites/rchat-5eb33/versions/7e1f50c189ad7113/files/870f37761f9bfd100f2f58500a2a29bfe75bc3531d280f46185e2380aa1cfe2b [stream]
+[debug] [2026-05-03T18:18:04.306Z] >>> [apiv2][query] POST https://upload-firebasehosting.googleapis.com/upload/sites/rchat-5eb33/versions/7e1f50c189ad7113/files/0910fe20e4496d284bd93c557b6d187050693723722c2c1ed96a135ceea87a13 [none]
+[debug] [2026-05-03T18:18:04.306Z] >>> [apiv2][body] POST https://upload-firebasehosting.googleapis.com/upload/sites/rchat-5eb33/versions/7e1f50c189ad7113/files/0910fe20e4496d284bd93c557b6d187050693723722c2c1ed96a135ceea87a13 [stream]
+[debug] [2026-05-03T18:18:04.309Z] >>> [apiv2][query] POST https://upload-firebasehosting.googleapis.com/upload/sites/rchat-5eb33/versions/7e1f50c189ad7113/files/967832cbb5e54863010ce80eecffe52d2ea603ed271e592ac32d2518ddf5f68f [none]
+[debug] [2026-05-03T18:18:04.309Z] >>> [apiv2][body] POST https://upload-firebasehosting.googleapis.com/upload/sites/rchat-5eb33/versions/7e1f50c189ad7113/files/967832cbb5e54863010ce80eecffe52d2ea603ed271e592ac32d2518ddf5f68f [stream]
+[debug] [2026-05-03T18:18:04.312Z] [hosting][populate queue][FINAL] {"max":826,"min":826,"avg":826,"active":0,"complete":1,"success":1,"errored":0,"retried":0,"total":1,"elapsed":838}
+[debug] [2026-05-03T18:18:04.313Z] [hosting] uploads queued: 4
+[info] i  hosting: uploading new files [0/4] (0%) 
+[debug] [2026-05-03T18:18:06.010Z] <<< [apiv2][status] POST https://upload-firebasehosting.googleapis.com/upload/sites/rchat-5eb33/versions/7e1f50c189ad7113/files/967832cbb5e54863010ce80eecffe52d2ea603ed271e592ac32d2518ddf5f68f 200
+[debug] [2026-05-03T18:18:06.010Z] <<< [apiv2][body] POST https://upload-firebasehosting.googleapis.com/upload/sites/rchat-5eb33/versions/7e1f50c189ad7113/files/967832cbb5e54863010ce80eecffe52d2ea603ed271e592ac32d2518ddf5f68f [stream]
+[debug] [2026-05-03T18:18:06.063Z] <<< [apiv2][status] POST https://upload-firebasehosting.googleapis.com/upload/sites/rchat-5eb33/versions/7e1f50c189ad7113/files/870f37761f9bfd100f2f58500a2a29bfe75bc3531d280f46185e2380aa1cfe2b 200
+[debug] [2026-05-03T18:18:06.064Z] <<< [apiv2][body] POST https://upload-firebasehosting.googleapis.com/upload/sites/rchat-5eb33/versions/7e1f50c189ad7113/files/870f37761f9bfd100f2f58500a2a29bfe75bc3531d280f46185e2380aa1cfe2b [stream]
+[debug] [2026-05-03T18:18:06.125Z] <<< [apiv2][status] POST https://upload-firebasehosting.googleapis.com/upload/sites/rchat-5eb33/versions/7e1f50c189ad7113/files/9102a79606718176bfaa3493e3949a51503d045170ff75b3140fcf62f6d4485b 200
+[debug] [2026-05-03T18:18:06.125Z] <<< [apiv2][body] POST https://upload-firebasehosting.googleapis.com/upload/sites/rchat-5eb33/versions/7e1f50c189ad7113/files/9102a79606718176bfaa3493e3949a51503d045170ff75b3140fcf62f6d4485b [stream]
+[debug] [2026-05-03T18:18:06.571Z] <<< [apiv2][status] POST https://upload-firebasehosting.googleapis.com/upload/sites/rchat-5eb33/versions/7e1f50c189ad7113/files/0910fe20e4496d284bd93c557b6d187050693723722c2c1ed96a135ceea87a13 200
+[debug] [2026-05-03T18:18:06.572Z] <<< [apiv2][body] POST https://upload-firebasehosting.googleapis.com/upload/sites/rchat-5eb33/versions/7e1f50c189ad7113/files/0910fe20e4496d284bd93c557b6d187050693723722c2c1ed96a135ceea87a13 [stream]
+[debug] [2026-05-03T18:18:06.572Z] [hosting][upload queue][FINAL] {"max":2274,"min":1711,"avg":1895.25,"active":0,"complete":4,"success":4,"errored":0,"retried":0,"total":4,"elapsed":2276}
+[info] i  hosting: upload complete 
+[info] +  hosting[rchat-5eb33]: file upload complete 
+[debug] [2026-05-03T18:18:06.574Z] [hosting] deploy completed after 3401ms
+[debug] [2026-05-03T18:18:06.574Z] [
+  {
+    "config": {
+      "public": "client/dist",
+      "ignore": [
+        "firebase.json",
+        "**/.*",
+        "**/node_modules/**"
+      ],
+      "rewrites": [
+        {
+          "source": "**",
+          "destination": "/index.html"
+        }
+      ],
+      "headers": [
+        {
+          "source": "**/*.@(js|css)",
+          "headers": [
+            {
+              "key": "Cache-Control",
+              "value": "public,max-age=31536000,immutable"
+            }
+          ]
+        },
+        {
+          "source": "index.html",
+          "headers": [
+            {
+              "key": "Cache-Control",
+              "value": "no-cache"
+            }
+          ]
+        }
+      ],
+      "site": "rchat-5eb33"
+    },
+    "version": "projects/1082222107078/sites/rchat-5eb33/versions/7e1f50c189ad7113"
+  }
+]
+[info] i  hosting[rchat-5eb33]: finalizing version... 
+[debug] [2026-05-03T18:18:06.578Z] Checked if tokens are valid: true, expires at: 1777834567002
+[debug] [2026-05-03T18:18:06.578Z] Checked if tokens are valid: true, expires at: 1777834567002
+[debug] [2026-05-03T18:18:06.579Z] >>> [apiv2][query] PATCH https://firebasehosting.googleapis.com/v1beta1/projects/-/sites/rchat-5eb33/versions/7e1f50c189ad7113 updateMask=status%2Cconfig
+[debug] [2026-05-03T18:18:06.579Z] >>> [apiv2][body] PATCH https://firebasehosting.googleapis.com/v1beta1/projects/-/sites/rchat-5eb33/versions/7e1f50c189ad7113 {"status":"FINALIZED","config":{"rewrites":[{"glob":"**","path":"/index.html"}],"headers":[{"glob":"**/*.@(js|css)","headers":{"Cache-Control":"public,max-age=31536000,immutable"}},{"glob":"index.html","headers":{"Cache-Control":"no-cache"}}]}}
+[debug] [2026-05-03T18:18:07.900Z] <<< [apiv2][status] PATCH https://firebasehosting.googleapis.com/v1beta1/projects/-/sites/rchat-5eb33/versions/7e1f50c189ad7113 200
+[debug] [2026-05-03T18:18:07.900Z] <<< [apiv2][body] PATCH https://firebasehosting.googleapis.com/v1beta1/projects/-/sites/rchat-5eb33/versions/7e1f50c189ad7113 {"name":"projects/1082222107078/sites/rchat-5eb33/versions/7e1f50c189ad7113","status":"FINALIZED","config":{"headers":[{"headers":{"Cache-Control":"public,max-age=31536000,immutable"},"glob":"**/*.@(js|css)"},{"headers":{"Cache-Control":"no-cache"},"glob":"index.html"}],"rewrites":[{"glob":"**","path":"/index.html"}]},"labels":{"deployment-tool":"cli-firebase"},"createTime":"2026-05-03T18:19:40.049885Z","createUser":{"email":"mdfaridhossenrehad@gmail.com"},"finalizeTime":"2026-05-03T18:19:45.104299Z","finalizeUser":{"email":"mdfaridhossenrehad@gmail.com"}}
+[debug] [2026-05-03T18:18:07.901Z] [hosting] finalized version for rchat-5eb33:[object Object]
+[info] +  hosting[rchat-5eb33]: version finalized 
+[info] i  hosting[rchat-5eb33]: releasing new version... 
+[debug] [2026-05-03T18:18:07.902Z] Checked if tokens are valid: true, expires at: 1777834567002
+[debug] [2026-05-03T18:18:07.902Z] Checked if tokens are valid: true, expires at: 1777834567002
+[debug] [2026-05-03T18:18:07.902Z] >>> [apiv2][query] POST https://firebasehosting.googleapis.com/v1beta1/projects/-/sites/rchat-5eb33/channels/live/releases versionName=projects%2F1082222107078%2Fsites%2Frchat-5eb33%2Fversions%2F7e1f50c189ad7113
+[debug] [2026-05-03T18:18:07.903Z] >>> [apiv2][body] POST https://firebasehosting.googleapis.com/v1beta1/projects/-/sites/rchat-5eb33/channels/live/releases {}
+[debug] [2026-05-03T18:18:09.026Z] <<< [apiv2][status] POST https://firebasehosting.googleapis.com/v1beta1/projects/-/sites/rchat-5eb33/channels/live/releases 200
+[debug] [2026-05-03T18:18:09.026Z] <<< [apiv2][body] POST https://firebasehosting.googleapis.com/v1beta1/projects/-/sites/rchat-5eb33/channels/live/releases {"name":"projects/1082222107078/sites/rchat-5eb33/channels/live/releases/1777832385740000","version":{"name":"projects/1082222107078/sites/rchat-5eb33/versions/7e1f50c189ad7113","status":"FINALIZED","config":{"headers":[{"headers":{"Cache-Control":"public,max-age=31536000,immutable"},"glob":"**/*.@(js|css)"},{"headers":{"Cache-Control":"no-cache"},"glob":"index.html"}],"rewrites":[{"glob":"**","path":"/index.html"}]},"labels":{"deployment-tool":"cli-firebase"},"createTime":"2026-05-03T18:19:40.049885Z","createUser":{"email":"mdfaridhossenrehad@gmail.com","imageUrl":"https://lh3.googleusercontent.com/a-/ALV-UjWS0jDNMXsUh2pMhoqlTURy7MQl7ukU5Eq5ToY1rkHPMSLgCwGqTLSVZb1EtfVSFMA1RsvibvwhiWowECoOkL0iRLYY-EJRphYsY9PvZrp7lpfE46wppCprxtMrpYT0xEMAu8rSiT3SNsENVuiNUNKeFx6vdg0Jr3IF3S3J33-CAa6Z7HgLN2lc4LnW48G01yjo2x1UzY7ifkhYz_W6EKkkSPk3odDD79-EtjloJkUqWQMNZUPEjDDYsTunGYjtoxadmmh7zIFD-sIIdaEyk3v5-JduvMsSp7SJE4XWRHnkzklypZyZd1Qs2r-pZoOtmRbIK7yolUIl4bpc_Aylcq3rSllhUfi0VGTuPcA-HE2YOvvkiSKA6AcJ0aVAQuWE0M0T_3jGJ2zreDSJ62ZFjhGh-QgksSjd8WAYbHT-m-EFOpV8WNKy5R9E6Qxwi9zx6xfD6t8pUOKIsO4Q-WlmzDa6g4NYSZtffebBB9WFoe-7F9EFgbSHd5qhJsHoitqA12FZeodq9UNfjvrQkVB8EPHopw36ntYQ9vQUGFiuDN7SH_jPBJvsRHQDtDTRWaz6v6TOK4IwpT2Bo2JR3m2nzNP-Ohav0AMDN4C-GUl5KVj2fSkmj4PIiFYNErknmZsOgidlVWf_cP7MqZGIb2XIU2j8xG1Nr9g-5H8cWMVilD4oHFPP6DbL5MzAuwhs9o2LQ6g6Xg1hM9fZNaEBVzmN2jhY3JTgVX_2b80zyeUBtYM_N4rLdr5TfCMeJHluZnYvUiWGKE95FK1MM9AOTmxiIS4LmALLzAY51OmaHkRVbChuP8U1iACz-nPm7JBSlsBMdhqipEstWv7M1m4DjPLdkOBcgCIMmc_YWbXf7oDmEfZQcNX1O98bQAZHWsp6CNe2zOPfgiFO6UF7f5GdwuZu65Bge6zjkrK0v5OAqAFc6UAoG6L5aAOmE1YHeJXkc53O1ropchsjiM5pUbULRqFQkNMFIiDonCayaNuwwOXM68FwIF_ge8Ex9Hj9yK-gWELnhQ6IF4yFnhXN72zZ8c7B0Krm0BTn4eDCDFeIKEDcJCvnS6lK2o0POWk"},"finalizeTime":"2026-05-03T18:19:45.104299Z","finalizeUser":{"email":"mdfaridhossenrehad@gmail.com","imageUrl":"https://lh3.googleusercontent.com/a-/ALV-UjWS0jDNMXsUh2pMhoqlTURy7MQl7ukU5Eq5ToY1rkHPMSLgCwGqTLSVZb1EtfVSFMA1RsvibvwhiWowECoOkL0iRLYY-EJRphYsY9PvZrp7lpfE46wppCprxtMrpYT0xEMAu8rSiT3SNsENVuiNUNKeFx6vdg0Jr3IF3S3J33-CAa6Z7HgLN2lc4LnW48G01yjo2x1UzY7ifkhYz_W6EKkkSPk3odDD79-EtjloJkUqWQMNZUPEjDDYsTunGYjtoxadmmh7zIFD-sIIdaEyk3v5-JduvMsSp7SJE4XWRHnkzklypZyZd1Qs2r-pZoOtmRbIK7yolUIl4bpc_Aylcq3rSllhUfi0VGTuPcA-HE2YOvvkiSKA6AcJ0aVAQuWE0M0T_3jGJ2zreDSJ62ZFjhGh-QgksSjd8WAYbHT-m-EFOpV8WNKy5R9E6Qxwi9zx6xfD6t8pUOKIsO4Q-WlmzDa6g4NYSZtffebBB9WFoe-7F9EFgbSHd5qhJsHoitqA12FZeodq9UNfjvrQkVB8EPHopw36ntYQ9vQUGFiuDN7SH_jPBJvsRHQDtDTRWaz6v6TOK4IwpT2Bo2JR3m2nzNP-Ohav0AMDN4C-GUl5KVj2fSkmj4PIiFYNErknmZsOgidlVWf_cP7MqZGIb2XIU2j8xG1Nr9g-5H8cWMVilD4oHFPP6DbL5MzAuwhs9o2LQ6g6Xg1hM9fZNaEBVzmN2jhY3JTgVX_2b80zyeUBtYM_N4rLdr5TfCMeJHluZnYvUiWGKE95FK1MM9AOTmxiIS4LmALLzAY51OmaHkRVbChuP8U1iACz-nPm7JBSlsBMdhqipEstWv7M1m4DjPLdkOBcgCIMmc_YWbXf7oDmEfZQcNX1O98bQAZHWsp6CNe2zOPfgiFO6UF7f5GdwuZu65Bge6zjkrK0v5OAqAFc6UAoG6L5aAOmE1YHeJXkc53O1ropchsjiM5pUbULRqFQkNMFIiDonCayaNuwwOXM68FwIF_ge8Ex9Hj9yK-gWELnhQ6IF4yFnhXN72zZ8c7B0Krm0BTn4eDCDFeIKEDcJCvnS6lK2o0POWk"}},"type":"DEPLOY","releaseTime":"2026-05-03T18:19:45.740Z","releaseUser":{"email":"mdfaridhossenrehad@gmail.com","imageUrl":"https://lh3.googleusercontent.com/a-/ALV-UjWS0jDNMXsUh2pMhoqlTURy7MQl7ukU5Eq5ToY1rkHPMSLgCwGqTLSVZb1EtfVSFMA1RsvibvwhiWowECoOkL0iRLYY-EJRphYsY9PvZrp7lpfE46wppCprxtMrpYT0xEMAu8rSiT3SNsENVuiNUNKeFx6vdg0Jr3IF3S3J33-CAa6Z7HgLN2lc4LnW48G01yjo2x1UzY7ifkhYz_W6EKkkSPk3odDD79-EtjloJkUqWQMNZUPEjDDYsTunGYjtoxadmmh7zIFD-sIIdaEyk3v5-JduvMsSp7SJE4XWRHnkzklypZyZd1Qs2r-pZoOtmRbIK7yolUIl4bpc_Aylcq3rSllhUfi0VGTuPcA-HE2YOvvkiSKA6AcJ0aVAQuWE0M0T_3jGJ2zreDSJ62ZFjhGh-QgksSjd8WAYbHT-m-EFOpV8WNKy5R9E6Qxwi9zx6xfD6t8pUOKIsO4Q-WlmzDa6g4NYSZtffebBB9WFoe-7F9EFgbSHd5qhJsHoitqA12FZeodq9UNfjvrQkVB8EPHopw36ntYQ9vQUGFiuDN7SH_jPBJvsRHQDtDTRWaz6v6TOK4IwpT2Bo2JR3m2nzNP-Ohav0AMDN4C-GUl5KVj2fSkmj4PIiFYNErknmZsOgidlVWf_cP7MqZGIb2XIU2j8xG1Nr9g-5H8cWMVilD4oHFPP6DbL5MzAuwhs9o2LQ6g6Xg1hM9fZNaEBVzmN2jhY3JTgVX_2b80zyeUBtYM_N4rLdr5TfCMeJHluZnYvUiWGKE95FK1MM9AOTmxiIS4LmALLzAY51OmaHkRVbChuP8U1iACz-nPm7JBSlsBMdhqipEstWv7M1m4DjPLdkOBcgCIMmc_YWbXf7oDmEfZQcNX1O98bQAZHWsp6CNe2zOPfgiFO6UF7f5GdwuZu65Bge6zjkrK0v5OAqAFc6UAoG6L5aAOmE1YHeJXkc53O1ropchsjiM5pUbULRqFQkNMFIiDonCayaNuwwOXM68FwIF_ge8Ex9Hj9yK-gWELnhQ6IF4yFnhXN72zZ8c7B0Krm0BTn4eDCDFeIKEDcJCvnS6lK2o0POWk"}}
+[debug] [2026-05-03T18:18:09.517Z] [hosting] release: {"name":"projects/1082222107078/sites/rchat-5eb33/channels/live/releases/1777832385740000","version":{"name":"projects/1082222107078/sites/rchat-5eb33/versions/7e1f50c189ad7113","status":"FINALIZED","config":{"headers":[{"headers":{"Cache-Control":"public,max-age=31536000,immutable"},"glob":"**/*.@(js|css)"},{"headers":{"Cache-Control":"no-cache"},"glob":"index.html"}],"rewrites":[{"glob":"**","path":"/index.html"}]},"labels":{"deployment-tool":"cli-firebase"},"createTime":"2026-05-03T18:19:40.049885Z","createUser":{"email":"mdfaridhossenrehad@gmail.com","imageUrl":"https://lh3.googleusercontent.com/a-/ALV-UjWS0jDNMXsUh2pMhoqlTURy7MQl7ukU5Eq5ToY1rkHPMSLgCwGqTLSVZb1EtfVSFMA1RsvibvwhiWowECoOkL0iRLYY-EJRphYsY9PvZrp7lpfE46wppCprxtMrpYT0xEMAu8rSiT3SNsENVuiNUNKeFx6vdg0Jr3IF3S3J33-CAa6Z7HgLN2lc4LnW48G01yjo2x1UzY7ifkhYz_W6EKkkSPk3odDD79-EtjloJkUqWQMNZUPEjDDYsTunGYjtoxadmmh7zIFD-sIIdaEyk3v5-JduvMsSp7SJE4XWRHnkzklypZyZd1Qs2r-pZoOtmRbIK7yolUIl4bpc_Aylcq3rSllhUfi0VGTuPcA-HE2YOvvkiSKA6AcJ0aVAQuWE0M0T_3jGJ2zreDSJ62ZFjhGh-QgksSjd8WAYbHT-m-EFOpV8WNKy5R9E6Qxwi9zx6xfD6t8pUOKIsO4Q-WlmzDa6g4NYSZtffebBB9WFoe-7F9EFgbSHd5qhJsHoitqA12FZeodq9UNfjvrQkVB8EPHopw36ntYQ9vQUGFiuDN7SH_jPBJvsRHQDtDTRWaz6v6TOK4IwpT2Bo2JR3m2nzNP-Ohav0AMDN4C-GUl5KVj2fSkmj4PIiFYNErknmZsOgidlVWf_cP7MqZGIb2XIU2j8xG1Nr9g-5H8cWMVilD4oHFPP6DbL5MzAuwhs9o2LQ6g6Xg1hM9fZNaEBVzmN2jhY3JTgVX_2b80zyeUBtYM_N4rLdr5TfCMeJHluZnYvUiWGKE95FK1MM9AOTmxiIS4LmALLzAY51OmaHkRVbChuP8U1iACz-nPm7JBSlsBMdhqipEstWv7M1m4DjPLdkOBcgCIMmc_YWbXf7oDmEfZQcNX1O98bQAZHWsp6CNe2zOPfgiFO6UF7f5GdwuZu65Bge6zjkrK0v5OAqAFc6UAoG6L5aAOmE1YHeJXkc53O1ropchsjiM5pUbULRqFQkNMFIiDonCayaNuwwOXM68FwIF_ge8Ex9Hj9yK-gWELnhQ6IF4yFnhXN72zZ8c7B0Krm0BTn4eDCDFeIKEDcJCvnS6lK2o0POWk"},"finalizeTime":"2026-05-03T18:19:45.104299Z","finalizeUser":{"email":"mdfaridhossenrehad@gmail.com","imageUrl":"https://lh3.googleusercontent.com/a-/ALV-UjWS0jDNMXsUh2pMhoqlTURy7MQl7ukU5Eq5ToY1rkHPMSLgCwGqTLSVZb1EtfVSFMA1RsvibvwhiWowECoOkL0iRLYY-EJRphYsY9PvZrp7lpfE46wppCprxtMrpYT0xEMAu8rSiT3SNsENVuiNUNKeFx6vdg0Jr3IF3S3J33-CAa6Z7HgLN2lc4LnW48G01yjo2x1UzY7ifkhYz_W6EKkkSPk3odDD79-EtjloJkUqWQMNZUPEjDDYsTunGYjtoxadmmh7zIFD-sIIdaEyk3v5-JduvMsSp7SJE4XWRHnkzklypZyZd1Qs2r-pZoOtmRbIK7yolUIl4bpc_Aylcq3rSllhUfi0VGTuPcA-HE2YOvvkiSKA6AcJ0aVAQuWE0M0T_3jGJ2zreDSJ62ZFjhGh-QgksSjd8WAYbHT-m-EFOpV8WNKy5R9E6Qxwi9zx6xfD6t8pUOKIsO4Q-WlmzDa6g4NYSZtffebBB9WFoe-7F9EFgbSHd5qhJsHoitqA12FZeodq9UNfjvrQkVB8EPHopw36ntYQ9vQUGFiuDN7SH_jPBJvsRHQDtDTRWaz6v6TOK4IwpT2Bo2JR3m2nzNP-Ohav0AMDN4C-GUl5KVj2fSkmj4PIiFYNErknmZsOgidlVWf_cP7MqZGIb2XIU2j8xG1Nr9g-5H8cWMVilD4oHFPP6DbL5MzAuwhs9o2LQ6g6Xg1hM9fZNaEBVzmN2jhY3JTgVX_2b80zyeUBtYM_N4rLdr5TfCMeJHluZnYvUiWGKE95FK1MM9AOTmxiIS4LmALLzAY51OmaHkRVbChuP8U1iACz-nPm7JBSlsBMdhqipEstWv7M1m4DjPLdkOBcgCIMmc_YWbXf7oDmEfZQcNX1O98bQAZHWsp6CNe2zOPfgiFO6UF7f5GdwuZu65Bge6zjkrK0v5OAqAFc6UAoG6L5aAOmE1YHeJXkc53O1ropchsjiM5pUbULRqFQkNMFIiDonCayaNuwwOXM68FwIF_ge8Ex9Hj9yK-gWELnhQ6IF4yFnhXN72zZ8c7B0Krm0BTn4eDCDFeIKEDcJCvnS6lK2o0POWk"}},"type":"DEPLOY","releaseTime":"2026-05-03T18:19:45.740Z","releaseUser":{"email":"mdfaridhossenrehad@gmail.com","imageUrl":"https://lh3.googleusercontent.com/a-/ALV-UjWS0jDNMXsUh2pMhoqlTURy7MQl7ukU5Eq5ToY1rkHPMSLgCwGqTLSVZb1EtfVSFMA1RsvibvwhiWowECoOkL0iRLYY-EJRphYsY9PvZrp7lpfE46wppCprxtMrpYT0xEMAu8rSiT3SNsENVuiNUNKeFx6vdg0Jr3IF3S3J33-CAa6Z7HgLN2lc4LnW48G01yjo2x1UzY7ifkhYz_W6EKkkSPk3odDD79-EtjloJkUqWQMNZUPEjDDYsTunGYjtoxadmmh7zIFD-sIIdaEyk3v5-JduvMsSp7SJE4XWRHnkzklypZyZd1Qs2r-pZoOtmRbIK7yolUIl4bpc_Aylcq3rSllhUfi0VGTuPcA-HE2YOvvkiSKA6AcJ0aVAQuWE0M0T_3jGJ2zreDSJ62ZFjhGh-QgksSjd8WAYbHT-m-EFOpV8WNKy5R9E6Qxwi9zx6xfD6t8pUOKIsO4Q-WlmzDa6g4NYSZtffebBB9WFoe-7F9EFgbSHd5qhJsHoitqA12FZeodq9UNfjvrQkVB8EPHopw36ntYQ9vQUGFiuDN7SH_jPBJvsRHQDtDTRWaz6v6TOK4IwpT2Bo2JR3m2nzNP-Ohav0AMDN4C-GUl5KVj2fSkmj4PIiFYNErknmZsOgidlVWf_cP7MqZGIb2XIU2j8xG1Nr9g-5H8cWMVilD4oHFPP6DbL5MzAuwhs9o2LQ6g6Xg1hM9fZNaEBVzmN2jhY3JTgVX_2b80zyeUBtYM_N4rLdr5TfCMeJHluZnYvUiWGKE95FK1MM9AOTmxiIS4LmALLzAY51OmaHkRVbChuP8U1iACz-nPm7JBSlsBMdhqipEstWv7M1m4DjPLdkOBcgCIMmc_YWbXf7oDmEfZQcNX1O98bQAZHWsp6CNe2zOPfgiFO6UF7f5GdwuZu65Bge6zjkrK0v5OAqAFc6UAoG6L5aAOmE1YHeJXkc53O1ropchsjiM5pUbULRqFQkNMFIiDonCayaNuwwOXM68FwIF_ge8Ex9Hj9yK-gWELnhQ6IF4yFnhXN72zZ8c7B0Krm0BTn4eDCDFeIKEDcJCvnS6lK2o0POWk"}}
+[info] +  hosting[rchat-5eb33]: release complete 
+[info] 
+[info] +  Deploy complete! 
+[info] 
+[info] Project Console: https://console.firebase.google.com/project/rchat-5eb33/overview
+[info] Hosting URL: https://rchat-5eb33.web.app

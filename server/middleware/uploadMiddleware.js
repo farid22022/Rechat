@@ -22,6 +22,13 @@ const allowed = new Set([
   "text/plain",
   "audio/mpeg",
   "audio/wav",
+  "audio/webm",
+  "audio/ogg",
+  "audio/mp4",
+  "video/mp4",
+  "video/webm",
+  "application/msword",
+  "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
   "application/zip"
 ]);
 

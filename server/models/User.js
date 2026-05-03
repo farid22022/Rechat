@@ -1,6 +1,17 @@
 import mongoose from "mongoose";
 import bcrypt from "bcryptjs";
 
+const pushTokenSchema = new mongoose.Schema(
+  {
+    token: { type: String, required: true },
+    platform: { type: String, default: "web" },
+    userAgent: { type: String, default: "" },
+    createdAt: { type: Date, default: Date.now },
+    lastUsedAt: { type: Date, default: Date.now }
+  },
+  { _id: false }
+);
+
 const userSchema = new mongoose.Schema(
   {
     name: { type: String, required: true, trim: true, maxlength: 80 },
@@ -13,6 +24,7 @@ const userSchema = new mongoose.Schema(
     bio: { type: String, default: "", maxlength: 240 },
     isOnline: { type: Boolean, default: false },
     lastActive: { type: Date, default: Date.now },
+    pushTokens: [pushTokenSchema],
     blockedUsers: [{ type: mongoose.Schema.Types.ObjectId, ref: "User" }],
     settings: {
       showOnlineStatus: { type: Boolean, default: true },
