@@ -24,10 +24,10 @@ export default function Profile() {
   };
 
   return (
-    <main className="min-h-screen p-0 text-slate-950 dark:text-white md:p-4">
-      <div className="glass min-h-screen overflow-hidden rounded-none md:flex md:min-h-[calc(100vh-2rem)] md:rounded-[2rem]">
+    <main className="min-h-dvh overflow-x-hidden p-0 text-slate-950 dark:text-white md:p-3 xl:p-4">
+      <div className="glass min-h-dvh overflow-hidden rounded-none md:flex md:min-h-[calc(100dvh-1.5rem)] md:rounded-[2rem] xl:min-h-[calc(100dvh-2rem)]">
         <AppNav />
-        <section className="mx-auto w-full max-w-3xl p-5 md:p-10">
+        <section className="mx-auto min-w-0 w-full max-w-3xl p-4 pb-[calc(1rem+env(safe-area-inset-bottom))] sm:p-6 md:p-10">
           <Link to="/chat" className="text-sm font-bold text-teal-600 dark:text-teal-300">Back to chats</Link>
           <div className="mt-8 flex flex-col gap-6 sm:flex-row sm:items-end">
             <div className="relative w-fit">
@@ -37,10 +37,10 @@ export default function Profile() {
                 <input type="file" accept="image/*" className="hidden" onChange={avatar} />
               </label>
             </div>
-            <div>
+            <div className="min-w-0">
               <p className="flex items-center gap-2 text-sm font-bold uppercase tracking-wide text-slate-500"><UserRound size={16} /> Profile</p>
-              <h1 className="mt-2 text-4xl font-black">{user.name}</h1>
-              <p className="mt-2 text-slate-500 dark:text-slate-400">@{user.username}</p>
+              <h1 className="mt-2 break-words text-3xl font-black sm:text-4xl">{user.name}</h1>
+              <p className="mt-2 truncate text-slate-500 dark:text-slate-400">@{user.username}</p>
             </div>
           </div>
 
@@ -62,7 +62,7 @@ export default function Profile() {
               <span className="mb-2 block text-sm font-bold">New password</span>
               <input className="input" type="password" minLength={6} placeholder="Leave blank to keep current password" value={form.password} onChange={(e) => setForm({ ...form, password: e.target.value })} />
             </label>
-            <button className="btn-primary w-fit"><Save size={18} /> Save profile</button>
+            <button className="btn-primary w-full sm:w-fit"><Save size={18} /> Save profile</button>
           </form>
         </section>
       </div>

@@ -8,14 +8,14 @@ const linkClass = ({ isActive }) => `icon-btn ${isActive ? "bg-teal-500 text-whi
 const AppNav = () => {
   const { user, logout } = useAuthStore();
   return (
-    <nav className="flex h-16 items-center justify-between border-b border-white/60 px-4 dark:border-white/10 md:h-full md:w-20 md:flex-col md:border-b-0 md:border-r md:py-5">
+    <nav className="flex h-16 shrink-0 items-center justify-between border-b border-white/60 px-3 dark:border-white/10 sm:px-4 md:h-full md:w-20 md:flex-col md:border-b-0 md:border-r md:py-5">
       <Avatar user={user} size="h-11 w-11" online />
       <div className="flex gap-2 md:flex-col">
-        <NavLink className={linkClass} to="/chat" title="Chats"><MessageCircle size={20} /></NavLink>
-        <NavLink className={linkClass} to="/profile" title="Profile"><UserRound size={20} /></NavLink>
-        <NavLink className={linkClass} to="/settings" title="Settings"><Settings size={20} /></NavLink>
+        <NavLink className={linkClass} to="/chat" title="Chats" aria-label="Chats"><MessageCircle size={20} /></NavLink>
+        <NavLink className={linkClass} to="/profile" title="Profile" aria-label="Profile"><UserRound size={20} /></NavLink>
+        <NavLink className={linkClass} to="/settings" title="Settings" aria-label="Settings"><Settings size={20} /></NavLink>
       </div>
-      <button className="icon-btn" onClick={logout} title="Logout"><LogOut size={20} /></button>
+      <button className="icon-btn" onClick={logout} title="Logout" aria-label="Logout"><LogOut size={20} /></button>
     </nav>
   );
 };

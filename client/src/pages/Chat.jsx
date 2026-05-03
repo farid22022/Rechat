@@ -22,14 +22,16 @@ export default function Chat() {
   }, [fetchConversations]);
 
   return (
-    <main className="h-screen overflow-hidden p-0 text-slate-950 dark:text-white md:p-4">
-      <div className="glass flex h-full overflow-hidden rounded-none md:rounded-[2rem]">
-        <AppNav />
-        <div className={`${activeConversation ? "hidden md:block" : "block"} h-full w-full md:w-[22rem] lg:w-[25rem]`}>
+    <main className="h-dvh overflow-hidden p-0 text-slate-950 dark:text-white md:p-3 xl:p-4">
+      <div className="glass mx-auto flex h-full max-w-[1800px] flex-col overflow-hidden rounded-none md:flex-row md:rounded-[2rem]">
+        <div className={`${activeConversation ? "hidden md:block" : "block"} shrink-0`}>
+          <AppNav />
+        </div>
+        <div className={`${activeConversation ? "hidden md:block" : "block"} min-h-0 w-full flex-1 md:w-[20rem] md:max-w-[23rem] md:flex-none lg:w-[22rem] xl:w-[24rem]`}>
           <ConversationList onOpenGroup={() => setGroupOpen(true)} />
         </div>
         <ChatWindow mobileOpen={Boolean(activeConversation)} onBack={() => useChatStore.setState({ activeConversation: null })} onDetails={() => setDetailsOpen(true)} onPreview={setPreview} />
-        <DetailsPanel open={detailsOpen} onClose={() => setDetailsOpen(false)} />
+        <DetailsPanel open={detailsOpen} onClose={() => setDetailsOpen(false)} onPreview={setPreview} />
       </div>
       <CreateGroupModal open={groupOpen} onClose={() => setGroupOpen(false)} />
       <ImagePreviewModal file={preview} onClose={() => setPreview(null)} />

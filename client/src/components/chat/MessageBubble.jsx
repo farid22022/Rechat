@@ -35,29 +35,29 @@ const MessageBubble = ({ message, onReply, onPreview }) => {
   };
 
   return (
-    <motion.div initial={{ opacity: 0, y: 12, scale: 0.98 }} animate={{ opacity: 1, y: 0, scale: 1 }} className={`group flex gap-2 ${mine ? "justify-end" : "justify-start"}`}>
-      {!mine && <Avatar user={message.sender} size="h-9 w-9" />}
-      <div className={`relative max-w-[76%] ${mine ? "items-end" : "items-start"} flex flex-col`}>
+    <motion.div initial={{ opacity: 0, y: 12, scale: 0.98 }} animate={{ opacity: 1, y: 0, scale: 1 }} className={`group flex min-w-0 gap-2 ${mine ? "justify-end" : "justify-start"}`}>
+      {!mine && <Avatar user={message.sender} size="h-8 w-8 sm:h-9 sm:w-9" />}
+      <div className={`relative flex max-w-[82%] flex-col sm:max-w-[74%] lg:max-w-[62%] xl:max-w-[58%] ${mine ? "items-end" : "items-start"}`}>
         {message.replyTo && <div className="mb-1 max-w-full truncate rounded-2xl bg-slate-100 px-3 py-1 text-xs text-slate-500 dark:bg-white/10 dark:text-slate-300">Replying to {message.replyTo.text || "attachment"}</div>}
-        <div onMouseEnter={() => setActions(true)} onMouseLeave={() => setActions(false)} className={`rounded-[1.45rem] px-4 py-3 shadow-sm ${mine ? "rounded-br-md bg-teal-500 text-white" : "rounded-bl-md bg-white text-slate-900 dark:bg-white/10 dark:text-white"}`}>
+        <div onClick={() => setActions(true)} onMouseEnter={() => setActions(true)} onMouseLeave={() => setActions(false)} className={`max-w-full rounded-[1.45rem] px-3 py-2.5 shadow-sm sm:px-4 sm:py-3 ${mine ? "rounded-br-md bg-teal-500 text-white" : "rounded-bl-md bg-white text-slate-900 dark:bg-white/10 dark:text-white"}`}>
           {message.deletedForEveryone ? (
             <p className="text-sm italic opacity-70">This message was deleted</p>
           ) : editing ? (
-            <div className="flex gap-2">
-              <input className="min-w-0 rounded-xl px-3 py-2 text-sm text-slate-900" value={text} onChange={(e) => setText(e.target.value)} />
-              <button className="text-xs font-bold" onClick={saveEdit}>Save</button>
+            <div className="flex min-w-0 flex-col gap-2 sm:flex-row">
+              <input className="min-w-0 rounded-xl px-3 py-2 text-base text-slate-900 sm:text-sm" value={text} onChange={(e) => setText(e.target.value)} />
+              <button className="min-h-10 text-xs font-bold sm:min-h-0" onClick={saveEdit}>Save</button>
             </div>
           ) : (
             <>
               {message.text && <p className="whitespace-pre-wrap break-words text-sm leading-6">{message.text}</p>}
               {message.attachments?.map((file) =>
                 file.mimeType?.startsWith("image/") ? (
-                  <button key={file.url} onClick={() => onPreview(file)} className="mt-2 block overflow-hidden rounded-2xl">
-                    <img src={file.url} alt={file.name} className="max-h-80 object-cover" />
+                  <button key={file.url} onClick={() => onPreview(file)} className="mt-2 block max-w-full overflow-hidden rounded-2xl">
+                    <img src={file.url} alt={file.name} className="max-h-64 w-full max-w-full object-contain sm:max-h-80" />
                   </button>
                 ) : (
-                  <a key={file.url} href={file.url} target="_blank" rel="noreferrer" className="mt-2 flex items-center gap-2 rounded-2xl bg-black/10 px-3 py-2 text-sm">
-                    <Download size={16} /> {file.name || "Download file"}
+                  <a key={file.url} href={file.url} target="_blank" rel="noreferrer" className="mt-2 flex min-w-0 max-w-full items-center gap-2 rounded-2xl bg-black/10 px-3 py-2 text-sm">
+                    <Download size={16} className="shrink-0" /> <span className="truncate">{file.name || "Download file"}</span>
                   </a>
                 )
               )}
@@ -71,14 +71,14 @@ const MessageBubble = ({ message, onReply, onPreview }) => {
           </button>
         )}
         {actions && !message.deletedForEveryone && (
-          <div className={`absolute top-1/2 flex -translate-y-1/2 gap-1 ${mine ? "right-full mr-2" : "left-full ml-2"}`}>
-            <button className="icon-btn h-8 w-8 bg-white dark:bg-slate-900" title="React" onClick={() => setPicker(!picker)}>+</button>
-            <button className="icon-btn h-8 w-8 bg-white dark:bg-slate-900" title="Reply" onClick={() => onReply(message)}><Reply size={14} /></button>
-            <button className="icon-btn h-8 w-8 bg-white dark:bg-slate-900" title="Copy" onClick={() => navigator.clipboard?.writeText(message.text || "")}><Copy size={14} /></button>
-            <button className="icon-btn h-8 w-8 bg-white dark:bg-slate-900" title="Forward"><Forward size={14} /></button>
-            {mine && <button className="icon-btn h-8 w-8 bg-white dark:bg-slate-900" title="Edit" onClick={() => setEditing(true)}><Edit3 size={14} /></button>}
-            <button className="icon-btn h-8 w-8 bg-white dark:bg-slate-900" title="Delete for me" onClick={() => remove(false)}><Trash2 size={14} /></button>
-            {mine && <button className="icon-btn h-8 w-8 bg-white dark:bg-slate-900" title="Delete for everyone" onClick={() => remove(true)}><Trash2 size={14} /></button>}
+          <div className={`mt-1 flex max-w-full flex-wrap gap-1 sm:absolute sm:top-1/2 sm:mt-0 sm:-translate-y-1/2 ${mine ? "justify-end sm:right-full sm:mr-2" : "justify-start sm:left-full sm:ml-2"}`}>
+            <button className="icon-btn h-10 w-10 bg-white dark:bg-slate-900 sm:h-8 sm:w-8" title="React" aria-label="React" onClick={() => setPicker(!picker)}>+</button>
+            <button className="icon-btn h-10 w-10 bg-white dark:bg-slate-900 sm:h-8 sm:w-8" title="Reply" aria-label="Reply" onClick={() => onReply(message)}><Reply size={14} /></button>
+            <button className="icon-btn h-10 w-10 bg-white dark:bg-slate-900 sm:h-8 sm:w-8" title="Copy" aria-label="Copy message text" onClick={() => navigator.clipboard?.writeText(message.text || "")}><Copy size={14} /></button>
+            <button className="icon-btn h-10 w-10 bg-white dark:bg-slate-900 sm:h-8 sm:w-8" title="Forward" aria-label="Forward"><Forward size={14} /></button>
+            {mine && <button className="icon-btn h-10 w-10 bg-white dark:bg-slate-900 sm:h-8 sm:w-8" title="Edit" aria-label="Edit message" onClick={() => setEditing(true)}><Edit3 size={14} /></button>}
+            <button className="icon-btn h-10 w-10 bg-white dark:bg-slate-900 sm:h-8 sm:w-8" title="Delete for me" aria-label="Delete for me" onClick={() => remove(false)}><Trash2 size={14} /></button>
+            {mine && <button className="icon-btn h-10 w-10 bg-white dark:bg-slate-900 sm:h-8 sm:w-8" title="Delete for everyone" aria-label="Delete for everyone" onClick={() => remove(true)}><Trash2 size={14} /></button>}
           </div>
         )}
         {picker && <ReactionPicker onPick={react} />}

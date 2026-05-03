@@ -25,15 +25,15 @@ const languages = ["English", "Bangla", "Hindi", "Spanish", "Arabic"];
 const wallpapers = ["soft", "crisp", "midnight", "mint", "rose"];
 
 const ToggleCard = ({ icon: Icon, title, value, onClick }) => (
-  <button className="flex items-center justify-between rounded-3xl bg-white/65 p-5 text-left shadow-sm transition hover:-translate-y-0.5 hover:bg-white dark:bg-white/5 dark:hover:bg-white/10" onClick={onClick}>
-    <span className="flex items-center gap-3">
-      <span className="flex h-11 w-11 items-center justify-center rounded-2xl bg-teal-500/10 text-teal-600 dark:text-teal-200"><Icon size={19} /></span>
-      <span>
-        <span className="block font-black">{title}</span>
+  <button className="flex min-w-0 items-center justify-between gap-3 rounded-3xl bg-white/65 p-4 text-left shadow-sm transition hover:-translate-y-0.5 hover:bg-white dark:bg-white/5 dark:hover:bg-white/10 sm:p-5" onClick={onClick}>
+    <span className="flex min-w-0 items-center gap-3">
+      <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-teal-500/10 text-teal-600 dark:text-teal-200"><Icon size={19} /></span>
+      <span className="min-w-0">
+        <span className="block truncate font-black">{title}</span>
         <span className="text-sm text-slate-500 dark:text-slate-400">{value ? "Enabled" : "Disabled"}</span>
       </span>
     </span>
-    <span className={`flex h-7 w-12 items-center rounded-full p-1 transition ${value ? "bg-teal-500" : "bg-slate-300 dark:bg-slate-700"}`}>
+    <span className={`flex h-7 w-12 shrink-0 items-center rounded-full p-1 transition ${value ? "bg-teal-500" : "bg-slate-300 dark:bg-slate-700"}`}>
       <span className={`h-5 w-5 rounded-full bg-white transition ${value ? "translate-x-5" : ""}`} />
     </span>
   </button>
@@ -56,21 +56,21 @@ export default function Settings() {
   };
 
   return (
-    <main className="min-h-screen p-0 text-slate-950 dark:text-white md:p-4">
-      <div className="glass min-h-screen overflow-hidden rounded-none md:flex md:min-h-[calc(100vh-2rem)] md:rounded-[2rem]">
+    <main className="min-h-dvh overflow-x-hidden p-0 text-slate-950 dark:text-white md:p-3 xl:p-4">
+      <div className="glass min-h-dvh overflow-hidden rounded-none md:flex md:min-h-[calc(100dvh-1.5rem)] md:rounded-[2rem] xl:min-h-[calc(100dvh-2rem)]">
         <AppNav />
-        <section className="mx-auto w-full max-w-4xl p-5 md:p-10">
+        <section className="mx-auto min-w-0 w-full max-w-5xl p-4 pb-[calc(1rem+env(safe-area-inset-bottom))] sm:p-6 md:p-10">
           <Link to="/chat" className="text-sm font-bold text-teal-600 dark:text-teal-300">Back to chats</Link>
           <div className="mt-8">
             <p className="flex items-center gap-2 text-sm font-bold uppercase tracking-wide text-slate-500"><ShieldCheck size={16} /> Settings</p>
-            <h1 className="mt-2 text-4xl font-black">Control your chat experience</h1>
+            <h1 className="mt-2 break-words text-3xl font-black sm:text-4xl">Control your chat experience</h1>
           </div>
           {status && <div className="mt-6 rounded-2xl bg-emerald-50 px-4 py-3 text-sm font-bold text-emerald-700 dark:bg-emerald-500/10 dark:text-emerald-200">{status}</div>}
-          <div className="mt-8 grid gap-4 md:grid-cols-2">
-            <button className="flex items-center justify-between rounded-3xl bg-white/65 p-5 text-left shadow-sm transition hover:-translate-y-0.5 hover:bg-white dark:bg-white/5 dark:hover:bg-white/10" onClick={() => setOption("theme", settings.theme === "dark" ? "light" : "dark")}>
-              <span className="flex items-center gap-3">
-                <span className="flex h-11 w-11 items-center justify-center rounded-2xl bg-teal-500/10 text-teal-600 dark:text-teal-200">{settings.theme === "dark" ? <Moon size={19} /> : <Sun size={19} />}</span>
-                <span><span className="block font-black">Appearance</span><span className="text-sm text-slate-500 dark:text-slate-400">{settings.theme === "dark" ? "Dark mode" : "Light mode"}</span></span>
+          <div className="mt-8 grid gap-3 sm:grid-cols-2 md:gap-4">
+            <button className="flex min-w-0 items-center justify-between gap-3 rounded-3xl bg-white/65 p-4 text-left shadow-sm transition hover:-translate-y-0.5 hover:bg-white dark:bg-white/5 dark:hover:bg-white/10 sm:p-5" onClick={() => setOption("theme", settings.theme === "dark" ? "light" : "dark")}>
+              <span className="flex min-w-0 items-center gap-3">
+                <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-teal-500/10 text-teal-600 dark:text-teal-200">{settings.theme === "dark" ? <Moon size={19} /> : <Sun size={19} />}</span>
+                <span className="min-w-0"><span className="block truncate font-black">Appearance</span><span className="text-sm text-slate-500 dark:text-slate-400">{settings.theme === "dark" ? "Dark mode" : "Light mode"}</span></span>
               </span>
             </button>
             <ToggleCard icon={Bell} title="Push notifications" value={settings.notifications} onClick={() => toggle("notifications")} />
@@ -83,22 +83,22 @@ export default function Settings() {
             <ToggleCard icon={Keyboard} title="Enter to send" value={settings.enterToSend} onClick={() => toggle("enterToSend")} />
             <ToggleCard icon={MessageSquare} title="Message requests" value={settings.messageRequests} onClick={() => toggle("messageRequests")} />
           </div>
-          <div className="mt-6 rounded-3xl bg-white/65 p-5 shadow-sm dark:bg-white/5">
+          <div className="mt-6 rounded-3xl bg-white/65 p-4 shadow-sm dark:bg-white/5 sm:p-5">
             <h2 className="mb-4 flex items-center gap-2 font-black"><Palette size={18} /> Theme color</h2>
-            <div className="flex gap-3">
+            <div className="flex flex-wrap gap-3">
               {colors.map((color) => (
                 <button key={color} className={`h-11 w-11 rounded-2xl ring-offset-2 transition hover:scale-105 ${settings.themeColor === color ? "ring-4 ring-teal-200" : ""}`} style={{ backgroundColor: color }} onClick={() => setOption("themeColor", color)} title={color} />
               ))}
             </div>
           </div>
           <div className="mt-6 grid gap-4 md:grid-cols-3">
-            <label className="rounded-3xl bg-white/65 p-5 shadow-sm dark:bg-white/5">
+            <label className="min-w-0 rounded-3xl bg-white/65 p-4 shadow-sm dark:bg-white/5 sm:p-5">
               <span className="mb-3 flex items-center gap-2 font-black"><Languages size={18} /> Language</span>
               <select className="input" value={settings.language || "English"} onChange={(e) => setOption("language", e.target.value)}>
                 {languages.map((language) => <option key={language}>{language}</option>)}
               </select>
             </label>
-            <label className="rounded-3xl bg-white/65 p-5 shadow-sm dark:bg-white/5">
+            <label className="min-w-0 rounded-3xl bg-white/65 p-4 shadow-sm dark:bg-white/5 sm:p-5">
               <span className="mb-3 flex items-center gap-2 font-black"><Type size={18} /> Text size</span>
               <select className="input" value={settings.fontScale || "medium"} onChange={(e) => setOption("fontScale", e.target.value)}>
                 <option value="small">Small</option>
@@ -106,16 +106,16 @@ export default function Settings() {
                 <option value="large">Large</option>
               </select>
             </label>
-            <label className="rounded-3xl bg-white/65 p-5 shadow-sm dark:bg-white/5">
+            <label className="min-w-0 rounded-3xl bg-white/65 p-4 shadow-sm dark:bg-white/5 sm:p-5">
               <span className="mb-3 flex items-center gap-2 font-black"><Palette size={18} /> Wallpaper</span>
               <select className="input capitalize" value={settings.chatWallpaper || "soft"} onChange={(e) => setOption("chatWallpaper", e.target.value)}>
                 {wallpapers.map((wallpaper) => <option key={wallpaper} value={wallpaper}>{wallpaper}</option>)}
               </select>
             </label>
           </div>
-          <div className="mt-8 flex flex-wrap gap-3">
-            <button className="btn-primary" onClick={save}><Save size={18} /> Save settings</button>
-            <button className="btn-ghost text-rose-600 dark:text-rose-300" onClick={logout}><LogOut size={18} /> Logout</button>
+          <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+            <button className="btn-primary w-full sm:w-fit" onClick={save}><Save size={18} /> Save settings</button>
+            <button className="btn-ghost w-full text-rose-600 dark:text-rose-300 sm:w-fit" onClick={logout}><LogOut size={18} /> Logout</button>
           </div>
         </section>
       </div>

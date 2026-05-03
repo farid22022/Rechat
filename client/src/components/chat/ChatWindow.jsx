@@ -69,9 +69,9 @@ const ChatWindow = ({ onBack, onDetails, onPreview, mobileOpen }) => {
   };
 
   return (
-    <section className={`${mobileOpen ? "flex" : "hidden md:flex"} h-full min-w-0 flex-1 flex-col bg-white/30 dark:bg-slate-950/20`}>
-      <header className="flex h-20 items-center gap-3 border-b border-white/60 px-4 dark:border-white/10">
-        <button className="icon-btn md:hidden" onClick={onBack} title="Back"><ArrowLeft size={20} /></button>
+    <section className={`${mobileOpen ? "flex" : "hidden md:flex"} h-full min-h-0 min-w-0 flex-1 flex-col overflow-hidden bg-white/30 dark:bg-slate-950/20`}>
+      <header className="flex h-16 shrink-0 items-center gap-3 border-b border-white/60 px-3 dark:border-white/10 sm:h-20 sm:px-4">
+        <button className="icon-btn md:hidden" onClick={onBack} title="Back" aria-label="Back to conversations"><ArrowLeft size={20} /></button>
         <Avatar user={avatarUser} online={activeConversation.type === "private" && avatarUser?.isOnline} />
         <div className="min-w-0 flex-1">
           <h2 className="truncate text-base font-black text-slate-950 dark:text-white">{title}</h2>
@@ -79,13 +79,13 @@ const ChatWindow = ({ onBack, onDetails, onPreview, mobileOpen }) => {
             {activeConversation.type === "group" ? `${activeConversation.members.length} members` : avatarUser?.isOnline ? "Online" : "Offline"}
           </p>
         </div>
-        <button className="icon-btn" onClick={onDetails} title="Details"><MoreHorizontal size={20} /></button>
+        <button className="icon-btn" onClick={onDetails} title="Details" aria-label="Open conversation details"><MoreHorizontal size={20} /></button>
       </header>
 
-      <div ref={listRef} className="flex-1 overflow-y-auto px-4 py-5">
-        <div className="mx-auto max-w-4xl space-y-4">
-          {loadingMessages && Array.from({ length: 5 }).map((_, index) => <Skeleton key={index} className={`h-16 ${index % 2 ? "ml-auto w-2/3" : "w-1/2"}`} />)}
-          {list.length > 0 && <button className="mx-auto block rounded-full bg-white/70 px-3 py-1 text-xs font-bold text-slate-500 shadow-sm dark:bg-white/10 dark:text-slate-300" onClick={loadOlder}>Load older messages</button>}
+      <div ref={listRef} className="min-h-0 flex-1 overflow-y-auto overflow-x-hidden px-3 py-4 sm:px-4 sm:py-5">
+        <div className="mx-auto w-full max-w-4xl space-y-3 sm:space-y-4">
+          {loadingMessages && Array.from({ length: 5 }).map((_, index) => <Skeleton key={index} className={`h-16 max-w-full ${index % 2 ? "ml-auto w-2/3" : "w-1/2"}`} />)}
+          {list.length > 0 && <button className="mx-auto block min-h-11 rounded-full bg-white/70 px-4 py-2 text-xs font-bold text-slate-500 shadow-sm dark:bg-white/10 dark:text-slate-300 sm:min-h-0 sm:px-3 sm:py-1" onClick={loadOlder}>Load older messages</button>}
           <AnimatePresence initial={false}>
             {list.map((message, index) => {
               const prev = list[index - 1];
@@ -107,31 +107,31 @@ const ChatWindow = ({ onBack, onDetails, onPreview, mobileOpen }) => {
         </div>
       </div>
 
-      <form onSubmit={send} className="border-t border-white/60 p-4 dark:border-white/10">
+      <form onSubmit={send} className="shrink-0 border-t border-white/60 p-2 pb-[calc(0.5rem+env(safe-area-inset-bottom))] dark:border-white/10 sm:p-4">
         {replyTo && (
-          <div className="mb-2 flex items-center justify-between rounded-2xl bg-white/70 px-3 py-2 text-sm dark:bg-white/10">
+          <div className="mb-2 flex min-w-0 items-center justify-between gap-2 rounded-2xl bg-white/70 px-3 py-2 text-sm dark:bg-white/10">
             <span className="truncate text-slate-600 dark:text-slate-300">Replying to {replyTo.text || "attachment"}</span>
-            <button type="button" className="icon-btn h-8 w-8" onClick={() => setReplyTo(null)}><X size={15} /></button>
+            <button type="button" className="icon-btn h-10 w-10 shrink-0 sm:h-8 sm:w-8" onClick={() => setReplyTo(null)} aria-label="Cancel reply"><X size={15} /></button>
           </div>
         )}
         {files.length > 0 && (
-          <div className="mb-2 flex flex-wrap gap-2">
-            {files.map((file) => <span key={file.name} className="rounded-full bg-teal-50 px-3 py-1 text-xs font-bold text-teal-700 dark:bg-teal-500/10 dark:text-teal-200">{file.name}</span>)}
+          <div className="mb-2 flex max-w-full flex-wrap gap-2 overflow-hidden">
+            {files.map((file) => <span key={file.name} className="max-w-full truncate rounded-full bg-teal-50 px-3 py-1 text-xs font-bold text-teal-700 dark:bg-teal-500/10 dark:text-teal-200 sm:max-w-64">{file.name}</span>)}
           </div>
         )}
-        <div className="flex items-center gap-2 rounded-3xl bg-white/80 p-2 shadow-sm dark:bg-white/10">
-          <label className="icon-btn cursor-pointer" title="Attach image">
+        <div className="flex min-w-0 items-center gap-1 rounded-3xl bg-white/80 p-1.5 shadow-sm dark:bg-white/10 sm:gap-2 sm:p-2">
+          <label className="icon-btn cursor-pointer" title="Attach image" aria-label="Attach image">
             <Image size={20} />
             <input type="file" accept="image/*" className="hidden" onChange={(e) => setFiles(Array.from(e.target.files || []))} />
           </label>
-          <label className="icon-btn cursor-pointer" title="Attach file">
+          <label className="icon-btn cursor-pointer" title="Attach file" aria-label="Attach file">
             <FilePlus2 size={20} />
             <input type="file" className="hidden" multiple onChange={(e) => setFiles(Array.from(e.target.files || []))} />
           </label>
-          <button type="button" className="icon-btn" title="Voice placeholder"><Mic size={20} /></button>
-          <input className="min-w-0 flex-1 bg-transparent px-2 text-sm outline-none dark:text-white" placeholder="Write a message..." value={text} onChange={(e) => sendTyping(e.target.value)} />
-          <button type="button" className="icon-btn" title="Emoji" onClick={() => setText((value) => `${value} 😊`)}><Smile size={20} /></button>
-          <button className="btn-primary h-11 w-11 rounded-2xl p-0" title="Send"><Send size={18} /></button>
+          <button type="button" className="icon-btn hidden sm:flex" title="Voice placeholder" aria-label="Voice message placeholder"><Mic size={20} /></button>
+          <input className="min-w-0 flex-1 bg-transparent px-2 text-base outline-none dark:text-white sm:text-sm" placeholder="Write a message..." value={text} onChange={(e) => sendTyping(e.target.value)} />
+          <button type="button" className="icon-btn" title="Emoji" aria-label="Add emoji" onClick={() => setText((value) => `${value} 😊`)}><Smile size={20} /></button>
+          <button className="btn-primary h-11 w-11 shrink-0 rounded-2xl p-0" title="Send" aria-label="Send message"><Send size={18} /></button>
         </div>
       </form>
     </section>

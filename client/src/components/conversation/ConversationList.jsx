@@ -41,14 +41,14 @@ const ConversationList = ({ onOpenGroup }) => {
   };
 
   return (
-    <aside className="flex h-full flex-col border-r border-white/60 bg-white/50 dark:border-white/10 dark:bg-slate-950/35">
-      <div className="space-y-4 p-4">
+    <aside className="flex h-full min-h-0 min-w-0 flex-col overflow-hidden border-r border-white/60 bg-white/50 dark:border-white/10 dark:bg-slate-950/35">
+      <div className="space-y-3 p-3 sm:space-y-4 sm:p-4">
         <div className="flex items-center justify-between">
           <div>
             <h1 className="text-2xl font-black text-slate-950 dark:text-white">Chats</h1>
             <p className="text-xs font-medium text-slate-500 dark:text-slate-400">Private and group rooms</p>
           </div>
-          <button className="icon-btn" onClick={onOpenGroup} title="Create group"><Plus size={20} /></button>
+          <button className="icon-btn" onClick={onOpenGroup} title="Create group" aria-label="Create group"><Plus size={20} /></button>
         </div>
         <label className="relative block">
           <Search className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" size={18} />
@@ -57,13 +57,13 @@ const ConversationList = ({ onOpenGroup }) => {
       </div>
 
       {results.length > 0 && (
-        <div className="mx-4 mb-3 rounded-3xl border border-teal-100 bg-teal-50/80 p-2 dark:border-teal-500/20 dark:bg-teal-500/10">
+        <div className="mx-3 mb-3 max-h-[42dvh] overflow-y-auto rounded-3xl border border-teal-100 bg-teal-50/80 p-2 dark:border-teal-500/20 dark:bg-teal-500/10 sm:mx-4">
           {results.map((result) => (
-            <button key={result._id} onClick={() => startPrivate(result._id)} className="flex w-full items-center gap-3 rounded-2xl p-2 text-left hover:bg-white/70 dark:hover:bg-white/10">
+            <button key={result._id} onClick={() => startPrivate(result._id)} className="flex min-w-0 w-full items-center gap-3 rounded-2xl p-2 text-left hover:bg-white/70 dark:hover:bg-white/10">
               <Avatar user={result} online={result.isOnline} />
-              <span>
-                <span className="block text-sm font-bold text-slate-900 dark:text-white">{result.name}</span>
-                <span className="text-xs text-slate-500">@{result.username}</span>
+              <span className="min-w-0 flex-1">
+                <span className="block truncate text-sm font-bold text-slate-900 dark:text-white">{result.name}</span>
+                <span className="block truncate text-xs text-slate-500">@{result.username}</span>
               </span>
             </button>
           ))}
@@ -71,7 +71,7 @@ const ConversationList = ({ onOpenGroup }) => {
         </div>
       )}
 
-      <div className="flex-1 overflow-y-auto px-3 pb-4">
+      <div className="min-h-0 flex-1 overflow-y-auto overflow-x-hidden px-2 pb-[calc(1rem+env(safe-area-inset-bottom))] sm:px-3">
         {loadingConversations && Array.from({ length: 6 }).map((_, index) => <Skeleton key={index} className="mb-3 h-20" />)}
         {!loadingConversations && filtered.map((conversation) => {
           const state = ownState(conversation, user._id);
@@ -83,7 +83,7 @@ const ConversationList = ({ onOpenGroup }) => {
               layout
               whileHover={{ x: 3 }}
               onClick={() => selectConversation(conversation)}
-              className={`mb-2 flex w-full items-center gap-3 rounded-3xl p-3 text-left transition ${active ? "bg-teal-500 text-white shadow-lg shadow-teal-500/25" : "hover:bg-white/75 dark:hover:bg-white/10"}`}
+              className={`mb-2 flex w-full min-w-0 items-center gap-2 rounded-3xl p-3 text-left transition sm:gap-3 ${active ? "bg-teal-500 text-white shadow-lg shadow-teal-500/25" : "hover:bg-white/75 dark:hover:bg-white/10"}`}
             >
               <Avatar user={avatarUser} online={conversation.type === "private" && avatarUser?.isOnline} />
               <span className="min-w-0 flex-1">
@@ -95,7 +95,7 @@ const ConversationList = ({ onOpenGroup }) => {
                   {conversation.lastMessage?.deletedForEveryone ? "Message deleted" : conversation.lastMessage?.text || conversation.lastMessage?.attachments?.[0]?.name || "No messages yet"}
                 </span>
               </span>
-              <span className="flex flex-col items-end gap-1">
+              <span className="flex shrink-0 flex-col items-end gap-1">
                 <span className={`text-[11px] ${active ? "text-white/75" : "text-slate-400"}`}>{formatTime(conversation.updatedAt)}</span>
                 <span className="flex items-center gap-1">
                   {state?.pinned && <Pin size={12} />}
