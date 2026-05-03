@@ -3,7 +3,7 @@ import { NavLink } from "react-router-dom";
 import Avatar from "../shared/Avatar";
 import { useAuthStore } from "../../store/authStore";
 
-const linkClass = ({ isActive }) => `icon-btn ${isActive ? "bg-teal-500 text-white hover:bg-teal-500 hover:text-white" : ""}`;
+const linkClass = ({ isActive }) => `icon-btn ${isActive ? "theme-accent-bg text-white hover:text-white" : ""}`;
 
 const AppNav = () => {
   const { user, logout } = useAuthStore();

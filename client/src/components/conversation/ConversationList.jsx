@@ -83,7 +83,7 @@ const ConversationList = ({ onOpenGroup }) => {
               layout
               whileHover={{ x: 3 }}
               onClick={() => selectConversation(conversation)}
-              className={`mb-2 flex w-full min-w-0 items-center gap-2 rounded-3xl p-3 text-left transition sm:gap-3 ${active ? "bg-teal-500 text-white shadow-lg shadow-teal-500/25" : "hover:bg-white/75 dark:hover:bg-white/10"}`}
+              className={`mb-2 flex w-full min-w-0 items-center gap-2 rounded-3xl p-3 text-left transition sm:gap-3 ${active ? "theme-accent-bg text-white shadow-lg" : "hover:bg-white/75 dark:hover:bg-white/10"}`}
             >
               <Avatar user={avatarUser} online={conversation.type === "private" && avatarUser?.isOnline} />
               <span className="min-w-0 flex-1">

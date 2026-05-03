@@ -13,6 +13,8 @@ import Skeleton from "../shared/Skeleton";
 import MessageBubble from "./MessageBubble";
 import TypingDots from "./TypingDots";
 
+const quickEmojis = ["😊", "😂", "❤️", "👍", "🔥", "🎉", "😍", "🙏", "💯", "👏", "😮", "😢", "🤔", "😎", "✨", "✅"];
+
 const ChatWindow = ({ onBack, onDetails, onPreview, mobileOpen }) => {
   const user = useAuthStore((state) => state.user);
   const { activeConversation, messages, loadingMessages, addMessage, fetchMessages, typing } = useChatStore();
@@ -28,6 +30,7 @@ const ChatWindow = ({ onBack, onDetails, onPreview, mobileOpen }) => {
   const [recording, setRecording] = useState(false);
   const [recordingSeconds, setRecordingSeconds] = useState(0);
   const [recordingError, setRecordingError] = useState("");
+  const [showEmojiTray, setShowEmojiTray] = useState(false);
   const [replyTo, setReplyTo] = useState(null);
 
   const list = useMemo(() => (activeConversation ? messages[activeConversation._id] || [] : []), [activeConversation, messages]);
@@ -89,6 +92,7 @@ const ChatWindow = ({ onBack, onDetails, onPreview, mobileOpen }) => {
     setAudioFile(null);
     if (audioUrl) URL.revokeObjectURL(audioUrl);
     setAudioUrl("");
+    setShowEmojiTray(false);
     setReplyTo(null);
   };
 
@@ -221,6 +225,21 @@ const ChatWindow = ({ onBack, onDetails, onPreview, mobileOpen }) => {
             )}
           </div>
         )}
+        {showEmojiTray && (
+          <div className="mb-2 grid max-h-32 grid-cols-8 gap-1 overflow-y-auto rounded-2xl bg-white/70 p-2 dark:bg-white/10 sm:flex sm:flex-wrap">
+            {quickEmojis.map((emoji) => (
+              <button
+                key={emoji}
+                type="button"
+                className="flex h-10 w-10 items-center justify-center rounded-xl text-xl transition hover:bg-white/80 dark:hover:bg-white/10"
+                onClick={() => setText((value) => `${value}${emoji}`)}
+                aria-label={`Add ${emoji}`}
+              >
+                {emoji}
+              </button>
+            ))}
+          </div>
+        )}
         <div className="flex min-w-0 items-center gap-1 rounded-3xl bg-white/80 p-1.5 shadow-sm dark:bg-white/10 sm:gap-2 sm:p-2">
           <label className="icon-btn cursor-pointer" title="Attach image" aria-label="Attach image">
             <Image size={20} />
@@ -232,7 +251,7 @@ const ChatWindow = ({ onBack, onDetails, onPreview, mobileOpen }) => {
           </label>
           <button type="button" className={`icon-btn ${recording ? "bg-rose-500 text-white hover:bg-rose-500 hover:text-white" : ""}`} title="Record voice" aria-label="Record voice message" onClick={recording ? stopRecording : startRecording}><Mic size={20} /></button>
           <input className="min-w-0 flex-1 bg-transparent px-2 text-base outline-none dark:text-white sm:text-sm" placeholder="Write a message..." value={text} onChange={(e) => sendTyping(e.target.value)} />
-          <button type="button" className="icon-btn" title="Emoji" aria-label="Add emoji" onClick={() => setText((value) => `${value} 😊`)}><Smile size={20} /></button>
+          <button type="button" className="icon-btn" title="Emoji" aria-label="Open emoji picker" onClick={() => setShowEmojiTray((value) => !value)}><Smile size={20} /></button>
           <button className="btn-primary h-11 w-11 shrink-0 rounded-2xl p-0" title="Send" aria-label="Send message"><Send size={18} /></button>
         </div>
       </form>

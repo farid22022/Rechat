@@ -11,6 +11,7 @@ import { userApi } from "../api/userApi";
 import { firebaseAuth, googleProvider } from "../config/firebase";
 import { removeRegisteredPushToken, requestAndRegisterPushToken } from "../services/pushNotifications";
 import { connectSocket, disconnectSocket } from "../socket/socket";
+import { applyClientTheme } from "../utils/theme";
 
 const readableAuthError = (error) => {
   const code = error.code || "";
@@ -30,11 +31,6 @@ const finishFirebaseSession = async (firebaseUser, profile = {}) => {
     name: profile.name || firebaseUser.displayName,
     username: profile.username
   });
-};
-
-const applyTheme = (user) => {
-  const theme = user?.settings?.theme || "dark";
-  document.documentElement.classList.toggle("dark", theme !== "light");
 };
 
 const registerPushIfAllowed = (user) => {
@@ -57,7 +53,7 @@ export const useAuthStore = create((set, get) => ({
       const data = await finishFirebaseSession(credential.user);
       localStorage.setItem("pulse_token", data.token);
       connectSocket(data.token);
-      applyTheme(data.user);
+      applyClientTheme(data.user?.settings);
       registerPushIfAllowed(data.user);
       set({ user: data.user, token: data.token, loading: false, hydrated: true });
       return data.user;
@@ -74,7 +70,7 @@ export const useAuthStore = create((set, get) => ({
       const data = await finishFirebaseSession(credential.user, payload);
       localStorage.setItem("pulse_token", data.token);
       connectSocket(data.token);
-      applyTheme(data.user);
+      applyClientTheme(data.user?.settings);
       registerPushIfAllowed(data.user);
       set({ user: data.user, token: data.token, loading: false, hydrated: true });
       return data.user;
@@ -90,7 +86,7 @@ export const useAuthStore = create((set, get) => ({
       const data = await finishFirebaseSession(credential.user);
       localStorage.setItem("pulse_token", data.token);
       connectSocket(data.token);
-      applyTheme(data.user);
+      applyClientTheme(data.user?.settings);
       registerPushIfAllowed(data.user);
       set({ user: data.user, token: data.token, loading: false, hydrated: true });
       return data.user;
@@ -105,7 +101,7 @@ export const useAuthStore = create((set, get) => ({
     try {
       const user = await authApi.me();
       connectSocket(token);
-      applyTheme(user);
+      applyClientTheme(user?.settings);
       registerPushIfAllowed(user);
       set({ user, loading: false, hydrated: true });
     } catch {
@@ -116,7 +112,7 @@ export const useAuthStore = create((set, get) => ({
   },
   updateProfile: async (payload) => {
     const user = await userApi.updateProfile(payload);
-    applyTheme(user);
+    applyClientTheme(user?.settings);
     set({ user });
     return user;
   },
@@ -130,7 +126,7 @@ export const useAuthStore = create((set, get) => ({
     localStorage.removeItem("pulse_token");
     await signOut(firebaseAuth).catch(() => {});
     disconnectSocket();
-    applyTheme(null);
+    applyClientTheme();
     set({ user: null, token: null });
   }
 }));

@@ -4,8 +4,9 @@ import { BrowserRouter } from "react-router-dom";
 import App from "./App.jsx";
 import "./styles.css";
 import { initializeAnalytics } from "./config/firebase";
+import { applyStoredTheme } from "./utils/theme";
 
-document.documentElement.classList.add("dark");
+applyStoredTheme();
 initializeAnalytics();
 
 ReactDOM.createRoot(document.getElementById("root")).render(

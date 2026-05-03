@@ -20,6 +20,7 @@ import { Link } from "react-router-dom";
 import AppNav from "../components/layout/AppNav";
 import { removeRegisteredPushToken, requestAndRegisterPushToken } from "../services/pushNotifications";
 import { useAuthStore } from "../store/authStore";
+import { applyClientTheme } from "../utils/theme";
 
 const colors = ["#14b8a6", "#0ea5e9", "#f97316", "#e11d48", "#7c3aed"];
 const languages = ["English", "Bangla", "Hindi", "Spanish", "Arabic"];
@@ -46,8 +47,12 @@ export default function Settings() {
   const [status, setStatus] = useState("");
 
   useEffect(() => {
-    document.documentElement.classList.toggle("dark", settings.theme === "dark");
-  }, [settings.theme]);
+    applyClientTheme(settings);
+  }, [settings]);
+
+  useEffect(() => {
+    setSettings(user.settings || {});
+  }, [user.settings]);
 
   const toggle = (key) => setSettings((value) => ({ ...value, [key]: !value[key] }));
   const toggleNotifications = async () => {
@@ -98,7 +103,14 @@ export default function Settings() {
             <h2 className="mb-4 flex items-center gap-2 font-black"><Palette size={18} /> Theme color</h2>
             <div className="flex flex-wrap gap-3">
               {colors.map((color) => (
-                <button key={color} className={`h-11 w-11 rounded-2xl ring-offset-2 transition hover:scale-105 ${settings.themeColor === color ? "ring-4 ring-teal-200" : ""}`} style={{ backgroundColor: color }} onClick={() => setOption("themeColor", color)} title={color} />
+                <button
+                  key={color}
+                  className="h-11 w-11 rounded-2xl ring-offset-2 transition hover:scale-105"
+                  style={{ backgroundColor: color, boxShadow: settings.themeColor === color ? `0 0 0 4px ${color}44` : "none" }}
+                  onClick={() => setOption("themeColor", color)}
+                  title={color}
+                  aria-label={`Use theme color ${color}`}
+                />
               ))}
             </div>
           </div>
