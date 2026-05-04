@@ -5,6 +5,7 @@ import Message from "../models/Message.js";
 import { markConversationSeen, populateMessage } from "../controllers/messageController.js";
 import { sanitizeText } from "../utils/validators.js";
 import { fetchLinkPreview } from "../utils/linkPreview.js";
+import { createMessageNotifications } from "../utils/notifications.js";
 import { sendMessagePush } from "../utils/pushNotifications.js";
 
 const onlineUsers = new Map();
@@ -87,6 +88,9 @@ const registerSocketHandlers = (io) => {
         io.to(String(conversation._id)).emit("message_received", hydratedMessage);
         io.to(String(conversation._id)).emit("conversation_updated", { conversationId: String(conversation._id) });
         const sender = await User.findById(socket.userId).select("name username avatar");
+        createMessageNotifications({ conversation, message: hydratedMessage, sender, io }).catch((error) => {
+          console.warn("In-app notification failed:", error.message);
+        });
         sendMessagePush({ conversation, message: hydratedMessage, sender }).catch((error) => {
           console.warn("Push notification failed:", error.message);
         });

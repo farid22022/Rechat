@@ -9,8 +9,9 @@ import { conversationAvatarUser, conversationTitle, ownState } from "../../utils
 import { formatTime } from "../../utils/format";
 import Avatar from "../shared/Avatar";
 import Skeleton from "../shared/Skeleton";
+import StoryRail from "../stories/StoryRail";
 
-const ConversationList = ({ onOpenGroup }) => {
+const ConversationList = ({ onOpenGroup, onOpenStory }) => {
   const user = useAuthStore((state) => state.user);
   const { conversations, activeConversation, selectConversation, loadingConversations, upsertConversation } = useChatStore();
   const [query, setQuery] = useState("");
@@ -55,6 +56,8 @@ const ConversationList = ({ onOpenGroup }) => {
           <input className="input pl-10" placeholder="Search chats or people" value={query} onChange={(e) => searchPeople(e.target.value)} />
         </label>
       </div>
+
+      <StoryRail onCreate={onOpenStory} />
 
       {results.length > 0 && (
         <div className="mx-3 mb-3 max-h-[42dvh] overflow-y-auto rounded-3xl border border-teal-100 bg-teal-50/80 p-2 dark:border-teal-500/20 dark:bg-teal-500/10 sm:mx-4">

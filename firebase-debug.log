@@ -1073,3 +1073,493 @@
 [info] 
 [info] Project Console: https://console.firebase.google.com/project/rchat-5eb33/overview
 [info] Hosting URL: https://rchat-5eb33.web.app
+[debug] [2026-05-04T00:24:43.270Z] ----------------------------------------------------------------------
+[debug] [2026-05-04T00:24:43.277Z] Command:       F:\nodejs\node.exe F:\nodejs\node_modules\firebase-tools\lib\bin\firebase.js deploy --only hosting --project rchat-5eb33
+[debug] [2026-05-04T00:24:43.278Z] CLI Version:   15.8.0
+[debug] [2026-05-04T00:24:43.278Z] Platform:      win32
+[debug] [2026-05-04T00:24:43.278Z] Node Version:  v22.22.0
+[debug] [2026-05-04T00:24:43.279Z] Time:          Mon May 04 2026 06:24:43 GMT+0600 (Bangladesh Standard Time)
+[debug] [2026-05-04T00:24:43.279Z] ----------------------------------------------------------------------
+[debug] 
+[debug] [2026-05-04T00:25:43.129Z] > command requires scopes: ["email","openid","https://www.googleapis.com/auth/cloudplatformprojects.readonly","https://www.googleapis.com/auth/firebase","https://www.googleapis.com/auth/cloud-platform"]
+[debug] [2026-05-04T00:25:43.133Z] > authorizing via signed-in user (mdfaridhossenrehad@gmail.com)
+[debug] [2026-05-04T00:25:43.135Z] [iam] checking project rchat-5eb33 for permissions ["firebase.projects.get","firebasehosting.sites.update"]
+[debug] [2026-05-04T00:25:43.140Z] Checked if tokens are valid: false, expires at: 1777834567002
+[debug] [2026-05-04T00:25:43.142Z] Checked if tokens are valid: false, expires at: 1777834567002
+[debug] [2026-05-04T00:25:43.145Z] > refreshing access token with scopes: []
+[debug] [2026-05-04T00:25:43.155Z] >>> [apiv2][query] POST https://www.googleapis.com/oauth2/v3/token [none]
+[debug] [2026-05-04T00:25:43.155Z] >>> [apiv2][body] POST https://www.googleapis.com/oauth2/v3/token [omitted]
+[debug] [2026-05-04T00:23:07.810Z] ----------------------------------------------------------------------
+[debug] [2026-05-04T00:23:07.818Z] Command:       F:\nodejs\node.exe F:\nodejs\node_modules\firebase-tools\lib\bin\firebase.js deploy --only hosting --project rchat-5eb33
+[debug] [2026-05-04T00:23:07.819Z] CLI Version:   15.8.0
+[debug] [2026-05-04T00:23:07.819Z] Platform:      win32
+[debug] [2026-05-04T00:23:07.819Z] Node Version:  v22.22.0
+[debug] [2026-05-04T00:23:07.844Z] Time:          Mon May 04 2026 06:23:07 GMT+0600 (Bangladesh Standard Time)
+[debug] [2026-05-04T00:23:07.845Z] ----------------------------------------------------------------------
+[debug] 
+[debug] [2026-05-04T00:25:43.177Z] > command requires scopes: ["email","openid","https://www.googleapis.com/auth/cloudplatformprojects.readonly","https://www.googleapis.com/auth/firebase","https://www.googleapis.com/auth/cloud-platform"]
+[debug] [2026-05-04T00:25:43.204Z] > authorizing via signed-in user (mdfaridhossenrehad@gmail.com)
+[debug] [2026-05-04T00:25:43.223Z] [iam] checking project rchat-5eb33 for permissions ["firebase.projects.get","firebasehosting.sites.update"]
+[debug] [2026-05-04T00:25:43.229Z] Checked if tokens are valid: false, expires at: 1777834567002
+[debug] [2026-05-04T00:25:43.229Z] Checked if tokens are valid: false, expires at: 1777834567002
+[debug] [2026-05-04T00:25:43.230Z] > refreshing access token with scopes: []
+[debug] [2026-05-04T00:25:43.236Z] >>> [apiv2][query] POST https://www.googleapis.com/oauth2/v3/token [none]
+[debug] [2026-05-04T00:25:43.237Z] >>> [apiv2][body] POST https://www.googleapis.com/oauth2/v3/token [omitted]
+[debug] [2026-05-04T00:25:43.525Z] Error: EPIPE: broken pipe, write
+    at Socket._write (node:internal/net:63:18)
+    at writeOrBuffer (node:internal/streams/writable:572:12)
+    at _write (node:internal/streams/writable:501:10)
+    at Writable.write (node:internal/streams/writable:510:10)
+    at Console.log (D:\src\nvm\v22.22.0\node_modules\firebase-tools\node_modules\winston\lib\winston\transports\console.js:87:23)
+    at Console._write (D:\src\nvm\v22.22.0\node_modules\firebase-tools\node_modules\winston-transport\modern.js:103:17)
+    at doWrite (D:\src\nvm\v22.22.0\node_modules\firebase-tools\node_modules\winston-transport\node_modules\readable-stream\lib\_stream_writable.js:390:139)
+    at writeOrBuffer (D:\src\nvm\v22.22.0\node_modules\firebase-tools\node_modules\winston-transport\node_modules\readable-stream\lib\_stream_writable.js:381:5)
+    at Writable.write (D:\src\nvm\v22.22.0\node_modules\firebase-tools\node_modules\winston-transport\node_modules\readable-stream\lib\_stream_writable.js:302:11)
+    at DerivedLogger.ondata (D:\src\nvm\v22.22.0\node_modules\firebase-tools\node_modules\winston\node_modules\readable-stream\lib\_stream_readable.js:629:20)
+[error] 
+[error] Error: An unexpected error has occurred.
+[debug] [2026-05-04T00:25:43.544Z] Error: EPIPE: broken pipe, write
+    at Socket._write (node:internal/net:63:18)
+    at writeOrBuffer (node:internal/streams/writable:572:12)
+    at _write (node:internal/streams/writable:501:10)
+    at Writable.write (node:internal/streams/writable:510:10)
+    at Console.log (D:\src\nvm\v22.22.0\node_modules\firebase-tools\node_modules\winston\lib\winston\transports\console.js:87:23)
+    at Console._write (D:\src\nvm\v22.22.0\node_modules\firebase-tools\node_modules\winston-transport\modern.js:103:17)
+    at doWrite (D:\src\nvm\v22.22.0\node_modules\firebase-tools\node_modules\winston-transport\node_modules\readable-stream\lib\_stream_writable.js:390:139)
+    at writeOrBuffer (D:\src\nvm\v22.22.0\node_modules\firebase-tools\node_modules\winston-transport\node_modules\readable-stream\lib\_stream_writable.js:381:5)
+    at Writable.write (D:\src\nvm\v22.22.0\node_modules\firebase-tools\node_modules\winston-transport\node_modules\readable-stream\lib\_stream_writable.js:302:11)
+    at DerivedLogger.ondata (D:\src\nvm\v22.22.0\node_modules\firebase-tools\node_modules\winston\node_modules\readable-stream\lib\_stream_readable.js:629:20)
+[error] 
+[error] Error: An unexpected error has occurred.
+[debug] [2026-05-04T00:25:43.547Z] Error: EPIPE: broken pipe, write
+    at Socket._write (node:internal/net:63:18)
+    at writeOrBuffer (node:internal/streams/writable:572:12)
+    at _write (node:internal/streams/writable:501:10)
+    at Writable.write (node:internal/streams/writable:510:10)
+    at Console.log (D:\src\nvm\v22.22.0\node_modules\firebase-tools\node_modules\winston\lib\winston\transports\console.js:87:23)
+    at Console._write (D:\src\nvm\v22.22.0\node_modules\firebase-tools\node_modules\winston-transport\modern.js:103:17)
+    at doWrite (D:\src\nvm\v22.22.0\node_modules\firebase-tools\node_modules\winston-transport\node_modules\readable-stream\lib\_stream_writable.js:390:139)
+    at writeOrBuffer (D:\src\nvm\v22.22.0\node_modules\firebase-tools\node_modules\winston-transport\node_modules\readable-stream\lib\_stream_writable.js:381:5)
+    at Writable.write (D:\src\nvm\v22.22.0\node_modules\firebase-tools\node_modules\winston-transport\node_modules\readable-stream\lib\_stream_writable.js:302:11)
+    at DerivedLogger.ondata (D:\src\nvm\v22.22.0\node_modules\firebase-tools\node_modules\winston\node_modules\readable-stream\lib\_stream_readable.js:629:20)
+[error] 
+[error] Error: An unexpected error has occurred.
+[debug] [2026-05-04T00:25:43.553Z] Error: EPIPE: broken pipe, write
+    at Socket._write (node:internal/net:63:18)
+    at writeOrBuffer (node:internal/streams/writable:572:12)
+    at _write (node:internal/streams/writable:501:10)
+    at Writable.write (node:internal/streams/writable:510:10)
+    at Console.log (D:\src\nvm\v22.22.0\node_modules\firebase-tools\node_modules\winston\lib\winston\transports\console.js:87:23)
+    at Console._write (D:\src\nvm\v22.22.0\node_modules\firebase-tools\node_modules\winston-transport\modern.js:103:17)
+    at doWrite (D:\src\nvm\v22.22.0\node_modules\firebase-tools\node_modules\winston-transport\node_modules\readable-stream\lib\_stream_writable.js:390:139)
+    at writeOrBuffer (D:\src\nvm\v22.22.0\node_modules\firebase-tools\node_modules\winston-transport\node_modules\readable-stream\lib\_stream_writable.js:381:5)
+    at Writable.write (D:\src\nvm\v22.22.0\node_modules\firebase-tools\node_modules\winston-transport\node_modules\readable-stream\lib\_stream_writable.js:302:11)
+    at DerivedLogger.ondata (D:\src\nvm\v22.22.0\node_modules\firebase-tools\node_modules\winston\node_modules\readable-stream\lib\_stream_readable.js:629:20)
+[error] 
+[error] Error: An unexpected error has occurred.
+[debug] [2026-05-04T00:25:43.554Z] Error: EPIPE: broken pipe, write
+    at Socket._write (node:internal/net:63:18)
+    at writeOrBuffer (node:internal/streams/writable:572:12)
+    at _write (node:internal/streams/writable:501:10)
+    at Writable.write (node:internal/streams/writable:510:10)
+    at Console.log (D:\src\nvm\v22.22.0\node_modules\firebase-tools\node_modules\winston\lib\winston\transports\console.js:87:23)
+    at Console._write (D:\src\nvm\v22.22.0\node_modules\firebase-tools\node_modules\winston-transport\modern.js:103:17)
+    at doWrite (D:\src\nvm\v22.22.0\node_modules\firebase-tools\node_modules\winston-transport\node_modules\readable-stream\lib\_stream_writable.js:390:139)
+    at writeOrBuffer (D:\src\nvm\v22.22.0\node_modules\firebase-tools\node_modules\winston-transport\node_modules\readable-stream\lib\_stream_writable.js:381:5)
+    at Writable.write (D:\src\nvm\v22.22.0\node_modules\firebase-tools\node_modules\winston-transport\node_modules\readable-stream\lib\_stream_writable.js:302:11)
+    at DerivedLogger.ondata (D:\src\nvm\v22.22.0\node_modules\firebase-tools\node_modules\winston\node_modules\readable-stream\lib\_stream_readable.js:629:20)
+[error] 
+[error] Error: An unexpected error has occurred.
+[debug] [2026-05-04T00:25:43.555Z] Error: EPIPE: broken pipe, write
+    at Socket._write (node:internal/net:63:18)
+    at writeOrBuffer (node:internal/streams/writable:572:12)
+    at _write (node:internal/streams/writable:501:10)
+    at Writable.write (node:internal/streams/writable:510:10)
+    at Console.log (D:\src\nvm\v22.22.0\node_modules\firebase-tools\node_modules\winston\lib\winston\transports\console.js:87:23)
+    at Console._write (D:\src\nvm\v22.22.0\node_modules\firebase-tools\node_modules\winston-transport\modern.js:103:17)
+    at doWrite (D:\src\nvm\v22.22.0\node_modules\firebase-tools\node_modules\winston-transport\node_modules\readable-stream\lib\_stream_writable.js:390:139)
+    at writeOrBuffer (D:\src\nvm\v22.22.0\node_modules\firebase-tools\node_modules\winston-transport\node_modules\readable-stream\lib\_stream_writable.js:381:5)
+    at Writable.write (D:\src\nvm\v22.22.0\node_modules\firebase-tools\node_modules\winston-transport\node_modules\readable-stream\lib\_stream_writable.js:302:11)
+    at DerivedLogger.ondata (D:\src\nvm\v22.22.0\node_modules\firebase-tools\node_modules\winston\node_modules\readable-stream\lib\_stream_readable.js:629:20)
+[error] 
+[error] Error: An unexpected error has occurred.
+[debug] [2026-05-04T00:25:43.556Z] Error: EPIPE: broken pipe, write
+    at Socket._write (node:internal/net:63:18)
+    at writeOrBuffer (node:internal/streams/writable:572:12)
+    at _write (node:internal/streams/writable:501:10)
+    at Writable.write (node:internal/streams/writable:510:10)
+    at Console.log (D:\src\nvm\v22.22.0\node_modules\firebase-tools\node_modules\winston\lib\winston\transports\console.js:87:23)
+    at Console._write (D:\src\nvm\v22.22.0\node_modules\firebase-tools\node_modules\winston-transport\modern.js:103:17)
+    at doWrite (D:\src\nvm\v22.22.0\node_modules\firebase-tools\node_modules\winston-transport\node_modules\readable-stream\lib\_stream_writable.js:390:139)
+    at writeOrBuffer (D:\src\nvm\v22.22.0\node_modules\firebase-tools\node_modules\winston-transport\node_modules\readable-stream\lib\_stream_writable.js:381:5)
+    at Writable.write (D:\src\nvm\v22.22.0\node_modules\firebase-tools\node_modules\winston-transport\node_modules\readable-stream\lib\_stream_writable.js:302:11)
+    at DerivedLogger.ondata (D:\src\nvm\v22.22.0\node_modules\firebase-tools\node_modules\winston\node_modules\readable-stream\lib\_stream_readable.js:629:20)
+[error] 
+[error] Error: An unexpected error has occurred.
+[debug] [2026-05-04T00:25:43.566Z] Error: EPIPE: broken pipe, write
+    at Socket._write (node:internal/net:63:18)
+    at writeOrBuffer (node:internal/streams/writable:572:12)
+    at _write (node:internal/streams/writable:501:10)
+    at Writable.write (node:internal/streams/writable:510:10)
+    at Console.log (D:\src\nvm\v22.22.0\node_modules\firebase-tools\node_modules\winston\lib\winston\transports\console.js:87:23)
+    at Console._write (D:\src\nvm\v22.22.0\node_modules\firebase-tools\node_modules\winston-transport\modern.js:103:17)
+    at doWrite (D:\src\nvm\v22.22.0\node_modules\firebase-tools\node_modules\winston-transport\node_modules\readable-stream\lib\_stream_writable.js:390:139)
+    at writeOrBuffer (D:\src\nvm\v22.22.0\node_modules\firebase-tools\node_modules\winston-transport\node_modules\readable-stream\lib\_stream_writable.js:381:5)
+    at Writable.write (D:\src\nvm\v22.22.0\node_modules\firebase-tools\node_modules\winston-transport\node_modules\readable-stream\lib\_stream_writable.js:302:11)
+    at DerivedLogger.ondata (D:\src\nvm\v22.22.0\node_modules\firebase-tools\node_modules\winston\node_modules\readable-stream\lib\_stream_readable.js:629:20)
+[error] 
+[error] Error: An unexpected error has occurred.
+[debug] [2026-05-04T00:25:43.570Z] Error: EPIPE: broken pipe, write
+    at Socket._write (node:internal/net:63:18)
+    at writeOrBuffer (node:internal/streams/writable:572:12)
+    at _write (node:internal/streams/writable:501:10)
+    at Writable.write (node:internal/streams/writable:510:10)
+    at Console.log (D:\src\nvm\v22.22.0\node_modules\firebase-tools\node_modules\winston\lib\winston\transports\console.js:87:23)
+    at Console._write (D:\src\nvm\v22.22.0\node_modules\firebase-tools\node_modules\winston-transport\modern.js:103:17)
+    at doWrite (D:\src\nvm\v22.22.0\node_modules\firebase-tools\node_modules\winston-transport\node_modules\readable-stream\lib\_stream_writable.js:390:139)
+    at writeOrBuffer (D:\src\nvm\v22.22.0\node_modules\firebase-tools\node_modules\winston-transport\node_modules\readable-stream\lib\_stream_writable.js:381:5)
+    at Writable.write (D:\src\nvm\v22.22.0\node_modules\firebase-tools\node_modules\winston-transport\node_modules\readable-stream\lib\_stream_writable.js:302:11)
+    at DerivedLogger.ondata (D:\src\nvm\v22.22.0\node_modules\firebase-tools\node_modules\winston\node_modules\readable-stream\lib\_stream_readable.js:629:20)
+[error] 
+[error] Error: An unexpected error has occurred.
+[debug] [2026-05-04T00:25:43.574Z] Error: EPIPE: broken pipe, write
+    at Socket._write (node:internal/net:63:18)
+    at writeOrBuffer (node:internal/streams/writable:572:12)
+    at _write (node:internal/streams/writable:501:10)
+    at Writable.write (node:internal/streams/writable:510:10)
+    at Console.log (D:\src\nvm\v22.22.0\node_modules\firebase-tools\node_modules\winston\lib\winston\transports\console.js:87:23)
+    at Console._write (D:\src\nvm\v22.22.0\node_modules\firebase-tools\node_modules\winston-transport\modern.js:103:17)
+    at doWrite (D:\src\nvm\v22.22.0\node_modules\firebase-tools\node_modules\winston-transport\node_modules\readable-stream\lib\_stream_writable.js:390:139)
+    at writeOrBuffer (D:\src\nvm\v22.22.0\node_modules\firebase-tools\node_modules\winston-transport\node_modules\readable-stream\lib\_stream_writable.js:381:5)
+    at Writable.write (D:\src\nvm\v22.22.0\node_modules\firebase-tools\node_modules\winston-transport\node_modules\readable-stream\lib\_stream_writable.js:302:11)
+    at DerivedLogger.ondata (D:\src\nvm\v22.22.0\node_modules\firebase-tools\node_modules\winston\node_modules\readable-stream\lib\_stream_readable.js:629:20)
+[error] 
+[error] Error: An unexpected error has occurred.
+[debug] [2026-05-04T00:25:43.576Z] Error: EPIPE: broken pipe, write
+    at Socket._write (node:internal/net:63:18)
+    at writeOrBuffer (node:internal/streams/writable:572:12)
+    at _write (node:internal/streams/writable:501:10)
+    at Writable.write (node:internal/streams/writable:510:10)
+    at Console.log (D:\src\nvm\v22.22.0\node_modules\firebase-tools\node_modules\winston\lib\winston\transports\console.js:87:23)
+    at Console._write (D:\src\nvm\v22.22.0\node_modules\firebase-tools\node_modules\winston-transport\modern.js:103:17)
+    at doWrite (D:\src\nvm\v22.22.0\node_modules\firebase-tools\node_modules\winston-transport\node_modules\readable-stream\lib\_stream_writable.js:390:139)
+    at writeOrBuffer (D:\src\nvm\v22.22.0\node_modules\firebase-tools\node_modules\winston-transport\node_modules\readable-stream\lib\_stream_writable.js:381:5)
+    at Writable.write (D:\src\nvm\v22.22.0\node_modules\firebase-tools\node_modules\winston-transport\node_modules\readable-stream\lib\_stream_writable.js:302:11)
+    at DerivedLogger.ondata (D:\src\nvm\v22.22.0\node_modules\firebase-tools\node_modules\winston\node_modules\readable-stream\lib\_stream_readable.js:629:20)
+[error] 
+[error] Error: An unexpected error has occurred.
+[debug] [2026-05-04T00:25:43.582Z] Error: EPIPE: broken pipe, write
+    at Socket._write (node:internal/net:63:18)
+    at writeOrBuffer (node:internal/streams/writable:572:12)
+    at _write (node:internal/streams/writable:501:10)
+    at Writable.write (node:internal/streams/writable:510:10)
+    at Console.log (D:\src\nvm\v22.22.0\node_modules\firebase-tools\node_modules\winston\lib\winston\transports\console.js:87:23)
+    at Console._write (D:\src\nvm\v22.22.0\node_modules\firebase-tools\node_modules\winston-transport\modern.js:103:17)
+    at doWrite (D:\src\nvm\v22.22.0\node_modules\firebase-tools\node_modules\winston-transport\node_modules\readable-stream\lib\_stream_writable.js:390:139)
+    at writeOrBuffer (D:\src\nvm\v22.22.0\node_modules\firebase-tools\node_modules\winston-transport\node_modules\readable-stream\lib\_stream_writable.js:381:5)
+    at Writable.write (D:\src\nvm\v22.22.0\node_modules\firebase-tools\node_modules\winston-transport\node_modules\readable-stream\lib\_stream_writable.js:302:11)
+    at DerivedLogger.ondata (D:\src\nvm\v22.22.0\node_modules\firebase-tools\node_modules\winston\node_modules\readable-stream\lib\_stream_readable.js:629:20)
+[error] 
+[error] Error: An unexpected error has occurred.
+[debug] [2026-05-04T00:25:43.582Z] Error: EPIPE: broken pipe, write
+    at Socket._write (node:internal/net:63:18)
+    at writeOrBuffer (node:internal/streams/writable:572:12)
+    at _write (node:internal/streams/writable:501:10)
+    at Writable.write (node:internal/streams/writable:510:10)
+    at Console.log (D:\src\nvm\v22.22.0\node_modules\firebase-tools\node_modules\winston\lib\winston\transports\console.js:87:23)
+    at Console._write (D:\src\nvm\v22.22.0\node_modules\firebase-tools\node_modules\winston-transport\modern.js:103:17)
+    at doWrite (D:\src\nvm\v22.22.0\node_modules\firebase-tools\node_modules\winston-transport\node_modules\readable-stream\lib\_stream_writable.js:390:139)
+    at writeOrBuffer (D:\src\nvm\v22.22.0\node_modules\firebase-tools\node_modules\winston-transport\node_modules\readable-stream\lib\_stream_writable.js:381:5)
+    at Writable.write (D:\src\nvm\v22.22.0\node_modules\firebase-tools\node_modules\winston-transport\node_modules\readable-stream\lib\_stream_writable.js:302:11)
+    at DerivedLogger.ondata (D:\src\nvm\v22.22.0\node_modules\firebase-tools\node_modules\winston\node_modules\readable-stream\lib\_stream_readable.js:629:20)
+[error] 
+[error] Error: An unexpected error has occurred.
+[debug] [2026-05-04T00:25:43.585Z] Error: EPIPE: broken pipe, write
+    at Socket._write (node:internal/net:63:18)
+    at writeOrBuffer (node:internal/streams/writable:572:12)
+    at _write (node:internal/streams/writable:501:10)
+    at Writable.write (node:internal/streams/writable:510:10)
+    at Console.log (D:\src\nvm\v22.22.0\node_modules\firebase-tools\node_modules\winston\lib\winston\transports\console.js:87:23)
+    at Console._write (D:\src\nvm\v22.22.0\node_modules\firebase-tools\node_modules\winston-transport\modern.js:103:17)
+    at doWrite (D:\src\nvm\v22.22.0\node_modules\firebase-tools\node_modules\winston-transport\node_modules\readable-stream\lib\_stream_writable.js:390:139)
+    at writeOrBuffer (D:\src\nvm\v22.22.0\node_modules\firebase-tools\node_modules\winston-transport\node_modules\readable-stream\lib\_stream_writable.js:381:5)
+    at Writable.write (D:\src\nvm\v22.22.0\node_modules\firebase-tools\node_modules\winston-transport\node_modules\readable-stream\lib\_stream_writable.js:302:11)
+    at DerivedLogger.ondata (D:\src\nvm\v22.22.0\node_modules\firebase-tools\node_modules\winston\node_modules\readable-stream\lib\_stream_readable.js:629:20)
+[error] 
+[error] Error: An unexpected error has occurred.
+[debug] [2026-05-04T00:25:43.586Z] Error: EPIPE: broken pipe, write
+    at Socket._write (node:internal/net:63:18)
+    at writeOrBuffer (node:internal/streams/writable:572:12)
+    at _write (node:internal/streams/writable:501:10)
+    at Writable.write (node:internal/streams/writable:510:10)
+    at Console.log (D:\src\nvm\v22.22.0\node_modules\firebase-tools\node_modules\winston\lib\winston\transports\console.js:87:23)
+    at Console._write (D:\src\nvm\v22.22.0\node_modules\firebase-tools\node_modules\winston-transport\modern.js:103:17)
+    at doWrite (D:\src\nvm\v22.22.0\node_modules\firebase-tools\node_modules\winston-transport\node_modules\readable-stream\lib\_stream_writable.js:390:139)
+    at writeOrBuffer (D:\src\nvm\v22.22.0\node_modules\firebase-tools\node_modules\winston-transport\node_modules\readable-stream\lib\_stream_writable.js:381:5)
+    at Writable.write (D:\src\nvm\v22.22.0\node_modules\firebase-tools\node_modules\winston-transport\node_modules\readable-stream\lib\_stream_writable.js:302:11)
+    at DerivedLogger.ondata (D:\src\nvm\v22.22.0\node_modules\firebase-tools\node_modules\winston\node_modules\readable-stream\lib\_stream_readable.js:629:20)
+[error] 
+[error] Error: An unexpected error has occurred.
+[debug] [2026-05-04T00:25:43.590Z] Error: EPIPE: broken pipe, write
+    at Socket._write (node:internal/net:63:18)
+    at writeOrBuffer (node:internal/streams/writable:572:12)
+    at _write (node:internal/streams/writable:501:10)
+    at Writable.write (node:internal/streams/writable:510:10)
+    at Console.log (D:\src\nvm\v22.22.0\node_modules\firebase-tools\node_modules\winston\lib\winston\transports\console.js:87:23)
+    at Console._write (D:\src\nvm\v22.22.0\node_modules\firebase-tools\node_modules\winston-transport\modern.js:103:17)
+    at doWrite (D:\src\nvm\v22.22.0\node_modules\firebase-tools\node_modules\winston-transport\node_modules\readable-stream\lib\_stream_writable.js:390:139)
+    at writeOrBuffer (D:\src\nvm\v22.22.0\node_modules\firebase-tools\node_modules\winston-transport\node_modules\readable-stream\lib\_stream_writable.js:381:5)
+    at Writable.write (D:\src\nvm\v22.22.0\node_modules\firebase-tools\node_modules\winston-transport\node_modules\readable-stream\lib\_stream_writable.js:302:11)
+    at DerivedLogger.ondata (D:\src\nvm\v22.22.0\node_modules\firebase-tools\node_modules\winston\node_modules\readable-stream\lib\_stream_readable.js:629:20)
+[error] 
+[error] Error: An unexpected error has occurred.
+[debug] [2026-05-04T00:25:43.591Z] Error: EPIPE: broken pipe, write
+    at Socket._write (node:internal/net:63:18)
+    at writeOrBuffer (node:internal/streams/writable:572:12)
+    at _write (node:internal/streams/writable:501:10)
+    at Writable.write (node:internal/streams/writable:510:10)
+    at Console.log (D:\src\nvm\v22.22.0\node_modules\firebase-tools\node_modules\winston\lib\winston\transports\console.js:87:23)
+    at Console._write (D:\src\nvm\v22.22.0\node_modules\firebase-tools\node_modules\winston-transport\modern.js:103:17)
+    at doWrite (D:\src\nvm\v22.22.0\node_modules\firebase-tools\node_modules\winston-transport\node_modules\readable-stream\lib\_stream_writable.js:390:139)
+    at writeOrBuffer (D:\src\nvm\v22.22.0\node_modules\firebase-tools\node_modules\winston-transport\node_modules\readable-stream\lib\_stream_writable.js:381:5)
+    at Writable.write (D:\src\nvm\v22.22.0\node_modules\firebase-tools\node_modules\winston-transport\node_modules\readable-stream\lib\_stream_writable.js:302:11)
+    at DerivedLogger.ondata (D:\src\nvm\v22.22.0\node_modules\firebase-tools\node_modules\winston\node_modules\readable-stream\lib\_stream_readable.js:629:20)
+[error] 
+[error] Error: An unexpected error has occurred.
+[debug] [2026-05-04T00:25:43.596Z] Error: EPIPE: broken pipe, write
+    at Socket._write (node:internal/net:63:18)
+    at writeOrBuffer (node:internal/streams/writable:572:12)
+    at _write (node:internal/streams/writable:501:10)
+    at Writable.write (node:internal/streams/writable:510:10)
+    at Console.log (D:\src\nvm\v22.22.0\node_modules\firebase-tools\node_modules\winston\lib\winston\transports\console.js:87:23)
+    at Console._write (D:\src\nvm\v22.22.0\node_modules\firebase-tools\node_modules\winston-transport\modern.js:103:17)
+    at doWrite (D:\src\nvm\v22.22.0\node_modules\firebase-tools\node_modules\winston-transport\node_modules\readable-stream\lib\_stream_writable.js:390:139)
+    at writeOrBuffer (D:\src\nvm\v22.22.0\node_modules\firebase-tools\node_modules\winston-transport\node_modules\readable-stream\lib\_stream_writable.js:381:5)
+    at Writable.write (D:\src\nvm\v22.22.0\node_modules\firebase-tools\node_modules\winston-transport\node_modules\readable-stream\lib\_stream_writable.js:302:11)
+    at DerivedLogger.ondata (D:\src\nvm\v22.22.0\node_modules\firebase-tools\node_modules\winston\node_modules\readable-stream\lib\_stream_readable.js:629:20)
+[error] 
+[error] Error: An unexpected error has occurred.
+[debug] [2026-05-04T00:25:43.597Z] Error: EPIPE: broken pipe, write
+    at Socket._write (node:internal/net:63:18)
+    at writeOrBuffer (node:internal/streams/writable:572:12)
+    at _write (node:internal/streams/writable:501:10)
+    at Writable.write (node:internal/streams/writable:510:10)
+    at Console.log (D:\src\nvm\v22.22.0\node_modules\firebase-tools\node_modules\winston\lib\winston\transports\console.js:87:23)
+    at Console._write (D:\src\nvm\v22.22.0\node_modules\firebase-tools\node_modules\winston-transport\modern.js:103:17)
+    at doWrite (D:\src\nvm\v22.22.0\node_modules\firebase-tools\node_modules\winston-transport\node_modules\readable-stream\lib\_stream_writable.js:390:139)
+    at writeOrBuffer (D:\src\nvm\v22.22.0\node_modules\firebase-tools\node_modules\winston-transport\node_modules\readable-stream\lib\_stream_writable.js:381:5)
+    at Writable.write (D:\src\nvm\v22.22.0\node_modules\firebase-tools\node_modules\winston-transport\node_modules\readable-stream\lib\_stream_writable.js:302:11)
+    at DerivedLogger.ondata (D:\src\nvm\v22.22.0\node_modules\firebase-tools\node_modules\winston\node_modules\readable-stream\lib\_stream_readable.js:629:20)
+[error] 
+[error] Error: An unexpected error has occurred.
+[debug] [2026-05-04T00:25:43.603Z] Error: EPIPE: broken pipe, write
+    at Socket._write (node:internal/net:63:18)
+    at writeOrBuffer (node:internal/streams/writable:572:12)
+    at _write (node:internal/streams/writable:501:10)
+    at Writable.write (node:internal/streams/writable:510:10)
+    at Console.log (D:\src\nvm\v22.22.0\node_modules\firebase-tools\node_modules\winston\lib\winston\transports\console.js:87:23)
+    at Console._write (D:\src\nvm\v22.22.0\node_modules\firebase-tools\node_modules\winston-transport\modern.js:103:17)
+    at doWrite (D:\src\nvm\v22.22.0\node_modules\firebase-tools\node_modules\winston-transport\node_modules\readable-stream\lib\_stream_writable.js:390:139)
+    at writeOrBuffer (D:\src\nvm\v22.22.0\node_modules\firebase-tools\node_modules\winston-transport\node_modules\readable-stream\lib\_stream_writable.js:381:5)
+    at Writable.write (D:\src\nvm\v22.22.0\node_modules\firebase-tools\node_modules\winston-transport\node_modules\readable-stream\lib\_stream_writable.js:302:11)
+    at DerivedLogger.ondata (D:\src\nvm\v22.22.0\node_modules\firebase-tools\node_modules\winston\node_modules\readable-stream\lib\_stream_readable.js:629:20)
+[error] 
+[error] Error: An unexpected error has occurred.
+[debug] [2026-05-04T00:25:43.603Z] Error: EPIPE: broken pipe, write
+    at Socket._write (node:internal/net:63:18)
+    at writeOrBuffer (node:internal/streams/writable:572:12)
+    at _write (node:internal/streams/writable:501:10)
+    at Writable.write (node:internal/streams/writable:510:10)
+    at Console.log (D:\src\nvm\v22.22.0\node_modules\firebase-tools\node_modules\winston\lib\winston\transports\console.js:87:23)
+    at Console._write (D:\src\nvm\v22.22.0\node_modules\firebase-tools\node_modules\winston-transport\modern.js:103:17)
+    at doWrite (D:\src\nvm\v22.22.0\node_modules\firebase-tools\node_modules\winston-transport\node_modules\readable-stream\lib\_stream_writable.js:390:139)
+    at writeOrBuffer (D:\src\nvm\v22.22.0\node_modules\firebase-tools\node_modules\winston-transport\node_modules\readable-stream\lib\_stream_writable.js:381:5)
+    at Writable.write (D:\src\nvm\v22.22.0\node_modules\firebase-tools\node_modules\winston-transport\node_modules\readable-stream\lib\_stream_writable.js:302:11)
+    at DerivedLogger.ondata (D:\src\nvm\v22.22.0\node_modules\firebase-tools\node_modules\winston\node_modules\readable-stream\lib\_stream_readable.js:629:20)
+[error] 
+[error] Error: An unexpected error has occurred.
+[debug] [2026-05-04T00:25:43.607Z] Error: EPIPE: broken pipe, write
+    at Socket._write (node:internal/net:63:18)
+    at writeOrBuffer (node:internal/streams/writable:572:12)
+    at _write (node:internal/streams/writable:501:10)
+    at Writable.write (node:internal/streams/writable:510:10)
+    at Console.log (D:\src\nvm\v22.22.0\node_modules\firebase-tools\node_modules\winston\lib\winston\transports\console.js:87:23)
+    at Console._write (D:\src\nvm\v22.22.0\node_modules\firebase-tools\node_modules\winston-transport\modern.js:103:17)
+    at doWrite (D:\src\nvm\v22.22.0\node_modules\firebase-tools\node_modules\winston-transport\node_modules\readable-stream\lib\_stream_writable.js:390:139)
+    at writeOrBuffer (D:\src\nvm\v22.22.0\node_modules\firebase-tools\node_modules\winston-transport\node_modules\readable-stream\lib\_stream_writable.js:381:5)
+    at Writable.write (D:\src\nvm\v22.22.0\node_modules\firebase-tools\node_modules\winston-transport\node_modules\readable-stream\lib\_stream_writable.js:302:11)
+    at DerivedLogger.ondata (D:\src\nvm\v22.22.0\node_modules\firebase-tools\node_modules\winston\node_modules\readable-stream\lib\_stream_readable.js:629:20)
+[error] 
+[error] Error: An unexpected error has occurred.
+[debug] [2026-05-04T00:25:43.607Z] Error: EPIPE: broken pipe, write
+    at Socket._write (node:internal/net:63:18)
+    at writeOrBuffer (node:internal/streams/writable:572:12)
+    at _write (node:internal/streams/writable:501:10)
+    at Writable.write (node:internal/streams/writable:510:10)
+    at Console.log (D:\src\nvm\v22.22.0\node_modules\firebase-tools\node_modules\winston\lib\winston\transports\console.js:87:23)
+    at Console._write (D:\src\nvm\v22.22.0\node_modules\firebase-tools\node_modules\winston-transport\modern.js:103:17)
+    at doWrite (D:\src\nvm\v22.22.0\node_modules\firebase-tools\node_modules\winston-transport\node_modules\readable-stream\lib\_stream_writable.js:390:139)
+    at writeOrBuffer (D:\src\nvm\v22.22.0\node_modules\firebase-tools\node_modules\winston-transport\node_modules\readable-stream\lib\_stream_writable.js:381:5)
+    at Writable.write (D:\src\nvm\v22.22.0\node_modules\firebase-tools\node_modules\winston-transport\node_modules\readable-stream\lib\_stream_writable.js:302:11)
+    at DerivedLogger.ondata (D:\src\nvm\v22.22.0\node_modules\firebase-tools\node_modules\winston\node_modules\readable-stream\lib\_stream_readable.js:629:20)
+[error] 
+[error] Error: An unexpected error has occurred.
+[debug] [2026-05-04T00:25:43.608Z] Error: EPIPE: broken pipe, write
+    at Socket._write (node:internal/net:63:18)
+    at writeOrBuffer (node:internal/streams/writable:572:12)
+    at _write (node:internal/streams/writable:501:10)
+    at Writable.write (node:internal/streams/writable:510:10)
+    at Console.log (D:\src\nvm\v22.22.0\node_modules\firebase-tools\node_modules\winston\lib\winston\transports\console.js:87:23)
+    at Console._write (D:\src\nvm\v22.22.0\node_modules\firebase-tools\node_modules\winston-transport\modern.js:103:17)
+    at doWrite (D:\src\nvm\v22.22.0\node_modules\firebase-tools\node_modules\winston-transport\node_modules\readable-stream\lib\_stream_writable.js:390:139)
+    at writeOrBuffer (D:\src\nvm\v22.22.0\node_modules\firebase-tools\node_modules\winston-transport\node_modules\readable-stream\lib\_stream_writable.js:381:5)
+    at Writable.write (D:\src\nvm\v22.22.0\node_modules\firebase-tools\node_modules\winston-transport\node_modules\readable-stream\lib\_stream_writable.js:302:11)
+    at DerivedLogger.ondata (D:\src\nvm\v22.22.0\node_modules\firebase-tools\node_modules\winston\node_modules\readable-stream\lib\_stream_readable.js:629:20)
+[error] 
+[error] Error: An unexpected error has occurred.
+[debug] [2026-05-04T00:25:43.615Z] Error: EPIPE: broken pipe, write
+    at Socket._write (node:internal/net:63:18)
+    at writeOrBuffer (node:internal/streams/writable:572:12)
+    at _write (node:internal/streams/writable:501:10)
+    at Writable.write (node:internal/streams/writable:510:10)
+    at Console.log (D:\src\nvm\v22.22.0\node_modules\firebase-tools\node_modules\winston\lib\winston\transports\console.js:87:23)
+    at Console._write (D:\src\nvm\v22.22.0\node_modules\firebase-tools\node_modules\winston-transport\modern.js:103:17)
+    at doWrite (D:\src\nvm\v22.22.0\node_modules\firebase-tools\node_modules\winston-transport\node_modules\readable-stream\lib\_stream_writable.js:390:139)
+    at writeOrBuffer (D:\src\nvm\v22.22.0\node_modules\firebase-tools\node_modules\winston-transport\node_modules\readable-stream\lib\_stream_writable.js:381:5)
+    at Writable.write (D:\src\nvm\v22.22.0\node_modules\firebase-tools\node_modules\winston-transport\node_modules\readable-stream\lib\_stream_writable.js:302:11)
+    at DerivedLogger.ondata (D:\src\nvm\v22.22.0\node_modules\firebase-tools\node_modules\winston\node_modules\readable-stream\lib\_stream_readable.js:629:20)
+[error] 
+[error] Error: An unexpected error has occurred.
+[debug] [2026-05-04T00:25:43.616Z] Error: EPIPE: broken pipe, write
+    at Socket._write (node:internal/net:63:18)
+    at writeOrBuffer (node:internal/streams/writable:572:12)
+    at _write (node:internal/streams/writable:501:10)
+    at Writable.write (node:internal/streams/writable:510:10)
+    at Console.log (D:\src\nvm\v22.22.0\node_modules\firebase-tools\node_modules\winston\lib\winston\transports\console.js:87:23)
+    at Console._write (D:\src\nvm\v22.22.0\node_modules\firebase-tools\node_modules\winston-transport\modern.js:103:17)
+    at doWrite (D:\src\nvm\v22.22.0\node_modules\firebase-tools\node_modules\winston-transport\node_modules\readable-stream\lib\_stream_writable.js:390:139)
+    at writeOrBuffer (D:\src\nvm\v22.22.0\node_modules\firebase-tools\node_modules\winston-transport\node_modules\readable-stream\lib\_stream_writable.js:381:5)
+    at Writable.write (D:\src\nvm\v22.22.0\node_modules\firebase-tools\node_modules\winston-transport\node_modules\readable-stream\lib\_stream_writable.js:302:11)
+    at DerivedLogger.ondata (D:\src\nvm\v22.22.0\node_modules\firebase-tools\node_modules\winston\node_modules\readable-stream\lib\_stream_readable.js:629:20)
+[error] 
+[debug] [2026-05-04T00:25:44.251Z] <<< [apiv2][status] POST https://www.googleapis.com/oauth2/v3/token 200
+[debug] [2026-05-04T00:25:44.252Z] <<< [apiv2][body] POST https://www.googleapis.com/oauth2/v3/token [omitted]
+[debug] [2026-05-04T00:25:44.291Z] >>> [apiv2][query] POST https://cloudresourcemanager.googleapis.com/v1/projects/rchat-5eb33:testIamPermissions [none]
+[debug] [2026-05-04T00:25:44.292Z] >>> [apiv2][(partial)header] POST https://cloudresourcemanager.googleapis.com/v1/projects/rchat-5eb33:testIamPermissions  x-goog-user-project=rchat-5eb33
+[debug] [2026-05-04T00:25:44.292Z] >>> [apiv2][body] POST https://cloudresourcemanager.googleapis.com/v1/projects/rchat-5eb33:testIamPermissions {"permissions":["firebase.projects.get","firebasehosting.sites.update"]}
+[debug] [2026-05-04T00:25:45.715Z] <<< [apiv2][status] POST https://cloudresourcemanager.googleapis.com/v1/projects/rchat-5eb33:testIamPermissions 200
+[debug] [2026-05-04T00:25:45.715Z] <<< [apiv2][body] POST https://cloudresourcemanager.googleapis.com/v1/projects/rchat-5eb33:testIamPermissions {"permissions":["firebase.projects.get","firebasehosting.sites.update"]}
+[debug] [2026-05-04T00:25:45.717Z] Checked if tokens are valid: true, expires at: 1777857943253
+[debug] [2026-05-04T00:25:45.717Z] Checked if tokens are valid: true, expires at: 1777857943253
+[debug] [2026-05-04T00:25:45.719Z] >>> [apiv2][query] GET https://firebase.googleapis.com/v1beta1/projects/rchat-5eb33 [none]
+[debug] [2026-05-04T00:25:46.471Z] <<< [apiv2][status] GET https://firebase.googleapis.com/v1beta1/projects/rchat-5eb33 200
+[debug] [2026-05-04T00:25:46.471Z] <<< [apiv2][body] GET https://firebase.googleapis.com/v1beta1/projects/rchat-5eb33 {"projectId":"rchat-5eb33","projectNumber":"1082222107078","displayName":"RChat","name":"projects/rchat-5eb33","resources":{"hostingSite":"rchat-5eb33"},"state":"ACTIVE","etag":"1_fb304a08-935d-4a1c-993f-cef9fae57438"}
+[info] 
+[info] === Deploying to 'rchat-5eb33'...
+[info] 
+[info] i  deploying hosting 
+[debug] [2026-05-04T00:25:46.486Z] Checked if tokens are valid: true, expires at: 1777857943253
+[debug] [2026-05-04T00:25:46.486Z] Checked if tokens are valid: true, expires at: 1777857943253
+[debug] [2026-05-04T00:25:46.487Z] >>> [apiv2][query] POST https://firebasehosting.googleapis.com/v1beta1/projects/-/sites/rchat-5eb33/versions [none]
+[debug] [2026-05-04T00:25:46.487Z] >>> [apiv2][body] POST https://firebasehosting.googleapis.com/v1beta1/projects/-/sites/rchat-5eb33/versions {"status":"CREATED","labels":{"deployment-tool":"cli-firebase"}}
+[debug] [2026-05-04T00:25:48.144Z] <<< [apiv2][status] POST https://firebasehosting.googleapis.com/v1beta1/projects/-/sites/rchat-5eb33/versions 200
+[debug] [2026-05-04T00:25:48.144Z] <<< [apiv2][body] POST https://firebasehosting.googleapis.com/v1beta1/projects/-/sites/rchat-5eb33/versions {"name":"projects/1082222107078/sites/rchat-5eb33/versions/cc186b5f32ba01ba","status":"CREATED","config":{},"labels":{"deployment-tool":"cli-firebase"}}
+[info] i  hosting[rchat-5eb33]: beginning deploy... 
+[info] i  hosting[rchat-5eb33]: found 4 files in client/dist 
+[debug] [2026-05-04T00:25:48.512Z] [hosting] uploading with 200 concurrency
+[debug] [2026-05-04T00:25:48.610Z] Checked if tokens are valid: true, expires at: 1777857943253
+[debug] [2026-05-04T00:25:48.610Z] Checked if tokens are valid: true, expires at: 1777857943253
+[debug] [2026-05-04T00:25:48.613Z] [hosting] hash cache [Y2xpZW50XGRpc3Q] stored for 4 files
+[debug] [2026-05-04T00:25:48.614Z] [hosting][hash queue][FINAL] {"max":60,"min":1,"avg":19.75,"active":0,"complete":4,"success":4,"errored":0,"retried":0,"total":4,"elapsed":68}
+[debug] [2026-05-04T00:25:48.615Z] >>> [apiv2][query] POST https://firebasehosting.googleapis.com/v1beta1/projects/1082222107078/sites/rchat-5eb33/versions/cc186b5f32ba01ba:populateFiles [none]
+[debug] [2026-05-04T00:25:48.615Z] >>> [apiv2][body] POST https://firebasehosting.googleapis.com/v1beta1/projects/1082222107078/sites/rchat-5eb33/versions/cc186b5f32ba01ba:populateFiles {"files":{"/firebase-messaging-sw.js":"967832cbb5e54863010ce80eecffe52d2ea603ed271e592ac32d2518ddf5f68f","/index.html":"d381d4ed677b00dda51504fff0541b1bfccddfb83b10ff0599d84865e4e0032d","/assets/index-BB28-NJ_.css":"95c6d17e28d9e4febfbdbff88d85f2a3be491c0782ef977fd9831efd8b92e773","/assets/index-CIJY5I2T.js":"b58c74582cdd6167729b2210f3ce1df4bb643e7eb241092af374a2b7beded1ac"}}
+[debug] [2026-05-04T00:25:49.240Z] <<< [apiv2][status] POST https://firebasehosting.googleapis.com/v1beta1/projects/1082222107078/sites/rchat-5eb33/versions/cc186b5f32ba01ba:populateFiles 200
+[debug] [2026-05-04T00:25:49.240Z] <<< [apiv2][body] POST https://firebasehosting.googleapis.com/v1beta1/projects/1082222107078/sites/rchat-5eb33/versions/cc186b5f32ba01ba:populateFiles {"uploadRequiredHashes":["95c6d17e28d9e4febfbdbff88d85f2a3be491c0782ef977fd9831efd8b92e773","b58c74582cdd6167729b2210f3ce1df4bb643e7eb241092af374a2b7beded1ac","d381d4ed677b00dda51504fff0541b1bfccddfb83b10ff0599d84865e4e0032d"],"uploadUrl":"https://upload-firebasehosting.googleapis.com/upload/sites/rchat-5eb33/versions/cc186b5f32ba01ba/files"}
+[debug] [2026-05-04T00:25:49.242Z] Checked if tokens are valid: true, expires at: 1777857943253
+[debug] [2026-05-04T00:25:49.243Z] Checked if tokens are valid: true, expires at: 1777857943253
+[debug] [2026-05-04T00:25:49.243Z] Checked if tokens are valid: true, expires at: 1777857943253
+[debug] [2026-05-04T00:25:49.244Z] Checked if tokens are valid: true, expires at: 1777857943253
+[debug] [2026-05-04T00:25:49.245Z] Checked if tokens are valid: true, expires at: 1777857943253
+[debug] [2026-05-04T00:25:49.245Z] Checked if tokens are valid: true, expires at: 1777857943253
+[debug] [2026-05-04T00:25:49.245Z] >>> [apiv2][query] POST https://upload-firebasehosting.googleapis.com/upload/sites/rchat-5eb33/versions/cc186b5f32ba01ba/files/95c6d17e28d9e4febfbdbff88d85f2a3be491c0782ef977fd9831efd8b92e773 [none]
+[debug] [2026-05-04T00:25:49.245Z] >>> [apiv2][body] POST https://upload-firebasehosting.googleapis.com/upload/sites/rchat-5eb33/versions/cc186b5f32ba01ba/files/95c6d17e28d9e4febfbdbff88d85f2a3be491c0782ef977fd9831efd8b92e773 [stream]
+[debug] [2026-05-04T00:25:49.250Z] >>> [apiv2][query] POST https://upload-firebasehosting.googleapis.com/upload/sites/rchat-5eb33/versions/cc186b5f32ba01ba/files/b58c74582cdd6167729b2210f3ce1df4bb643e7eb241092af374a2b7beded1ac [none]
+[debug] [2026-05-04T00:25:49.251Z] >>> [apiv2][body] POST https://upload-firebasehosting.googleapis.com/upload/sites/rchat-5eb33/versions/cc186b5f32ba01ba/files/b58c74582cdd6167729b2210f3ce1df4bb643e7eb241092af374a2b7beded1ac [stream]
+[debug] [2026-05-04T00:25:49.255Z] >>> [apiv2][query] POST https://upload-firebasehosting.googleapis.com/upload/sites/rchat-5eb33/versions/cc186b5f32ba01ba/files/d381d4ed677b00dda51504fff0541b1bfccddfb83b10ff0599d84865e4e0032d [none]
+[debug] [2026-05-04T00:25:49.256Z] >>> [apiv2][body] POST https://upload-firebasehosting.googleapis.com/upload/sites/rchat-5eb33/versions/cc186b5f32ba01ba/files/d381d4ed677b00dda51504fff0541b1bfccddfb83b10ff0599d84865e4e0032d [stream]
+[debug] [2026-05-04T00:25:49.259Z] [hosting][populate queue][FINAL] {"max":636,"min":636,"avg":636,"active":0,"complete":1,"success":1,"errored":0,"retried":0,"total":1,"elapsed":650}
+[debug] [2026-05-04T00:25:49.260Z] [hosting] uploads queued: 3
+[info] i  hosting: uploading new files [0/3] (0%) 
+[debug] [2026-05-04T00:25:50.733Z] <<< [apiv2][status] POST https://upload-firebasehosting.googleapis.com/upload/sites/rchat-5eb33/versions/cc186b5f32ba01ba/files/d381d4ed677b00dda51504fff0541b1bfccddfb83b10ff0599d84865e4e0032d 200
+[debug] [2026-05-04T00:25:50.733Z] <<< [apiv2][body] POST https://upload-firebasehosting.googleapis.com/upload/sites/rchat-5eb33/versions/cc186b5f32ba01ba/files/d381d4ed677b00dda51504fff0541b1bfccddfb83b10ff0599d84865e4e0032d [stream]
+[debug] [2026-05-04T00:25:50.964Z] <<< [apiv2][status] POST https://upload-firebasehosting.googleapis.com/upload/sites/rchat-5eb33/versions/cc186b5f32ba01ba/files/b58c74582cdd6167729b2210f3ce1df4bb643e7eb241092af374a2b7beded1ac 200
+[debug] [2026-05-04T00:25:50.965Z] <<< [apiv2][body] POST https://upload-firebasehosting.googleapis.com/upload/sites/rchat-5eb33/versions/cc186b5f32ba01ba/files/b58c74582cdd6167729b2210f3ce1df4bb643e7eb241092af374a2b7beded1ac [stream]
+[debug] [2026-05-04T00:25:51.958Z] <<< [apiv2][status] POST https://upload-firebasehosting.googleapis.com/upload/sites/rchat-5eb33/versions/cc186b5f32ba01ba/files/95c6d17e28d9e4febfbdbff88d85f2a3be491c0782ef977fd9831efd8b92e773 200
+[debug] [2026-05-04T00:25:51.959Z] <<< [apiv2][body] POST https://upload-firebasehosting.googleapis.com/upload/sites/rchat-5eb33/versions/cc186b5f32ba01ba/files/95c6d17e28d9e4febfbdbff88d85f2a3be491c0782ef977fd9831efd8b92e773 [stream]
+[debug] [2026-05-04T00:25:51.959Z] [hosting][upload queue][FINAL] {"max":2718,"min":1490,"avg":1976.6666666666667,"active":0,"complete":3,"success":3,"errored":0,"retried":0,"total":3,"elapsed":2718}
+[info] i  hosting: upload complete 
+[info] +  hosting[rchat-5eb33]: file upload complete 
+[debug] [2026-05-04T00:25:51.961Z] [hosting] deploy completed after 3811ms
+[debug] [2026-05-04T00:25:51.961Z] [
+  {
+    "config": {
+      "public": "client/dist",
+      "ignore": [
+        "firebase.json",
+        "**/.*",
+        "**/node_modules/**"
+      ],
+      "rewrites": [
+        {
+          "source": "**",
+          "destination": "/index.html"
+        }
+      ],
+      "headers": [
+        {
+          "source": "**/*.@(js|css)",
+          "headers": [
+            {
+              "key": "Cache-Control",
+              "value": "public,max-age=31536000,immutable"
+            }
+          ]
+        },
+        {
+          "source": "index.html",
+          "headers": [
+            {
+              "key": "Cache-Control",
+              "value": "no-cache"
+            }
+          ]
+        }
+      ],
+      "site": "rchat-5eb33"
+    },
+    "version": "projects/1082222107078/sites/rchat-5eb33/versions/cc186b5f32ba01ba"
+  }
+]
+[info] i  hosting[rchat-5eb33]: finalizing version... 
+[debug] [2026-05-04T00:25:51.972Z] Checked if tokens are valid: true, expires at: 1777857943253
+[debug] [2026-05-04T00:25:51.973Z] Checked if tokens are valid: true, expires at: 1777857943253
+[debug] [2026-05-04T00:25:51.975Z] >>> [apiv2][query] PATCH https://firebasehosting.googleapis.com/v1beta1/projects/-/sites/rchat-5eb33/versions/cc186b5f32ba01ba updateMask=status%2Cconfig
+[debug] [2026-05-04T00:25:51.975Z] >>> [apiv2][body] PATCH https://firebasehosting.googleapis.com/v1beta1/projects/-/sites/rchat-5eb33/versions/cc186b5f32ba01ba {"status":"FINALIZED","config":{"rewrites":[{"glob":"**","path":"/index.html"}],"headers":[{"glob":"**/*.@(js|css)","headers":{"Cache-Control":"public,max-age=31536000,immutable"}},{"glob":"index.html","headers":{"Cache-Control":"no-cache"}}]}}
+[debug] [2026-05-04T00:25:52.658Z] <<< [apiv2][status] PATCH https://firebasehosting.googleapis.com/v1beta1/projects/-/sites/rchat-5eb33/versions/cc186b5f32ba01ba 200
+[debug] [2026-05-04T00:25:52.658Z] <<< [apiv2][body] PATCH https://firebasehosting.googleapis.com/v1beta1/projects/-/sites/rchat-5eb33/versions/cc186b5f32ba01ba {"name":"projects/1082222107078/sites/rchat-5eb33/versions/cc186b5f32ba01ba","status":"FINALIZED","config":{"headers":[{"headers":{"Cache-Control":"public,max-age=31536000,immutable"},"glob":"**/*.@(js|css)"},{"headers":{"Cache-Control":"no-cache"},"glob":"index.html"}],"rewrites":[{"glob":"**","path":"/index.html"}]},"labels":{"deployment-tool":"cli-firebase"},"createTime":"2026-05-04T00:27:24.857534Z","createUser":{"email":"mdfaridhossenrehad@gmail.com"},"finalizeTime":"2026-05-04T00:27:30.001806Z","finalizeUser":{"email":"mdfaridhossenrehad@gmail.com"}}
+[debug] [2026-05-04T00:25:52.659Z] [hosting] finalized version for rchat-5eb33:[object Object]
+[info] +  hosting[rchat-5eb33]: version finalized 
+[info] i  hosting[rchat-5eb33]: releasing new version... 
+[debug] [2026-05-04T00:25:52.661Z] Checked if tokens are valid: true, expires at: 1777857943253
+[debug] [2026-05-04T00:25:52.661Z] Checked if tokens are valid: true, expires at: 1777857943253
+[debug] [2026-05-04T00:25:52.662Z] >>> [apiv2][query] POST https://firebasehosting.googleapis.com/v1beta1/projects/-/sites/rchat-5eb33/channels/live/releases versionName=projects%2F1082222107078%2Fsites%2Frchat-5eb33%2Fversions%2Fcc186b5f32ba01ba
+[debug] [2026-05-04T00:25:52.662Z] >>> [apiv2][body] POST https://firebasehosting.googleapis.com/v1beta1/projects/-/sites/rchat-5eb33/channels/live/releases {}
+[debug] [2026-05-04T00:25:53.423Z] <<< [apiv2][status] POST https://firebasehosting.googleapis.com/v1beta1/projects/-/sites/rchat-5eb33/channels/live/releases 200
+[debug] [2026-05-04T00:25:53.423Z] <<< [apiv2][body] POST https://firebasehosting.googleapis.com/v1beta1/projects/-/sites/rchat-5eb33/channels/live/releases {"name":"projects/1082222107078/sites/rchat-5eb33/channels/live/releases/1777854450088000","version":{"name":"projects/1082222107078/sites/rchat-5eb33/versions/cc186b5f32ba01ba","status":"FINALIZED","config":{"headers":[{"headers":{"Cache-Control":"public,max-age=31536000,immutable"},"glob":"**/*.@(js|css)"},{"headers":{"Cache-Control":"no-cache"},"glob":"index.html"}],"rewrites":[{"glob":"**","path":"/index.html"}]},"labels":{"deployment-tool":"cli-firebase"},"createTime":"2026-05-04T00:27:24.857534Z","createUser":{"email":"mdfaridhossenrehad@gmail.com","imageUrl":"https://lh3.googleusercontent.com/a-/ALV-UjVk2BcWecnrH5TDkgbOrcoJedebaZeB_vTOyXjppY0zICi5ej_JRtKdVM7ECUx39fqxDCkuFEcZrz_T2FjewB2LkbVBNt3NSvhwcaLdVyTKVwLgvvy4prOathzoA9z4uXqBC6Ay_8FDWcu9VE6FI-zrMhgGKupC1oryDW8oVtxpHxuY0UmKMjp2XKL2GaO-jiUoECWPzFSRjDxAZ3g_2XOnhhjkeq0FL8d1bJsoqwiuS1_pjVQexsSshziYKUcpYdvMtGOm6uo5TDp0ZVq14EEcHpNM3WlBnAUvKmjHLLaCy67ZtJbPg9quqc7w360g5-6oL8hJ9-XGe3P-_DfiHZyskmbyEZLLFi2JDH8LB8bRO0Lxz4PBKBRmQjcUgLTf26vWbD2-wTdXYEjsax9IF_2-Bjf67lxTc5GB1csduPvzx5fHtmWRAVMLNVSSnT3ZPyjccjG-HcQdQvJbkoNJfI09Z2iWbweqGLdbBrP2z5uEohvqOntGmSmqlQvSaLu6BbggOV_aNVzQp6WT5bYuecpRxNdnVZ6-bF0Ad6hzHwkQPTYfpJbYHhGrIgxOkNdu54WvNKf1mz5hrV6dPsgrDo-yXxq6odJ5a7lrJeTKWv4lBDimNBlS0ixVxC1yIn6dy5xuoYb-de9_tjNtapSPcZcvlFTI9kMeigX_Ic4kNv1nGd0BErsTZvGy9zl4brhBkyuyK_fa-qoxfEUc6oOg57SK7ipmekknW5W0ZFiglQ2jFNdZ--Xkon7hxlw9hfilWWdgWyt5GMldKvgPNvkJn2RjDIZwVz3re5eZeOTLF1mVyxPcmhknWl1UaB_OTXM7JyHa9OVT0OHq6nolT9CZtLm2Cr5PRipZGeeQ4_AqBtJWf4rClohDbahfpeSBGRKNtTXW9OL8uxeGmxrVGF0FOSRTHGsdkSnI93FFRYv0GGc2MyDAwlPVl_g3eB4Q80pTprjVUUryGRrMmJW2XRI0sBwj-XrYKnqZiGtx25i0PEFZsFKDO8fh3pG5FPfna_BAluXSisho9ANlsktbIozUDO4r3c_lxuKMdM3WlDaJ3iT_4RWGy0tl6K4"},"finalizeTime":"2026-05-04T00:27:30.001806Z","finalizeUser":{"email":"mdfaridhossenrehad@gmail.com","imageUrl":"https://lh3.googleusercontent.com/a-/ALV-UjVk2BcWecnrH5TDkgbOrcoJedebaZeB_vTOyXjppY0zICi5ej_JRtKdVM7ECUx39fqxDCkuFEcZrz_T2FjewB2LkbVBNt3NSvhwcaLdVyTKVwLgvvy4prOathzoA9z4uXqBC6Ay_8FDWcu9VE6FI-zrMhgGKupC1oryDW8oVtxpHxuY0UmKMjp2XKL2GaO-jiUoECWPzFSRjDxAZ3g_2XOnhhjkeq0FL8d1bJsoqwiuS1_pjVQexsSshziYKUcpYdvMtGOm6uo5TDp0ZVq14EEcHpNM3WlBnAUvKmjHLLaCy67ZtJbPg9quqc7w360g5-6oL8hJ9-XGe3P-_DfiHZyskmbyEZLLFi2JDH8LB8bRO0Lxz4PBKBRmQjcUgLTf26vWbD2-wTdXYEjsax9IF_2-Bjf67lxTc5GB1csduPvzx5fHtmWRAVMLNVSSnT3ZPyjccjG-HcQdQvJbkoNJfI09Z2iWbweqGLdbBrP2z5uEohvqOntGmSmqlQvSaLu6BbggOV_aNVzQp6WT5bYuecpRxNdnVZ6-bF0Ad6hzHwkQPTYfpJbYHhGrIgxOkNdu54WvNKf1mz5hrV6dPsgrDo-yXxq6odJ5a7lrJeTKWv4lBDimNBlS0ixVxC1yIn6dy5xuoYb-de9_tjNtapSPcZcvlFTI9kMeigX_Ic4kNv1nGd0BErsTZvGy9zl4brhBkyuyK_fa-qoxfEUc6oOg57SK7ipmekknW5W0ZFiglQ2jFNdZ--Xkon7hxlw9hfilWWdgWyt5GMldKvgPNvkJn2RjDIZwVz3re5eZeOTLF1mVyxPcmhknWl1UaB_OTXM7JyHa9OVT0OHq6nolT9CZtLm2Cr5PRipZGeeQ4_AqBtJWf4rClohDbahfpeSBGRKNtTXW9OL8uxeGmxrVGF0FOSRTHGsdkSnI93FFRYv0GGc2MyDAwlPVl_g3eB4Q80pTprjVUUryGRrMmJW2XRI0sBwj-XrYKnqZiGtx25i0PEFZsFKDO8fh3pG5FPfna_BAluXSisho9ANlsktbIozUDO4r3c_lxuKMdM3WlDaJ3iT_4RWGy0tl6K4"}},"type":"DEPLOY","releaseTime":"2026-05-04T00:27:30.088Z","releaseUser":{"email":"mdfaridhossenrehad@gmail.com","imageUrl":"https://lh3.googleusercontent.com/a-/ALV-UjVk2BcWecnrH5TDkgbOrcoJedebaZeB_vTOyXjppY0zICi5ej_JRtKdVM7ECUx39fqxDCkuFEcZrz_T2FjewB2LkbVBNt3NSvhwcaLdVyTKVwLgvvy4prOathzoA9z4uXqBC6Ay_8FDWcu9VE6FI-zrMhgGKupC1oryDW8oVtxpHxuY0UmKMjp2XKL2GaO-jiUoECWPzFSRjDxAZ3g_2XOnhhjkeq0FL8d1bJsoqwiuS1_pjVQexsSshziYKUcpYdvMtGOm6uo5TDp0ZVq14EEcHpNM3WlBnAUvKmjHLLaCy67ZtJbPg9quqc7w360g5-6oL8hJ9-XGe3P-_DfiHZyskmbyEZLLFi2JDH8LB8bRO0Lxz4PBKBRmQjcUgLTf26vWbD2-wTdXYEjsax9IF_2-Bjf67lxTc5GB1csduPvzx5fHtmWRAVMLNVSSnT3ZPyjccjG-HcQdQvJbkoNJfI09Z2iWbweqGLdbBrP2z5uEohvqOntGmSmqlQvSaLu6BbggOV_aNVzQp6WT5bYuecpRxNdnVZ6-bF0Ad6hzHwkQPTYfpJbYHhGrIgxOkNdu54WvNKf1mz5hrV6dPsgrDo-yXxq6odJ5a7lrJeTKWv4lBDimNBlS0ixVxC1yIn6dy5xuoYb-de9_tjNtapSPcZcvlFTI9kMeigX_Ic4kNv1nGd0BErsTZvGy9zl4brhBkyuyK_fa-qoxfEUc6oOg57SK7ipmekknW5W0ZFiglQ2jFNdZ--Xkon7hxlw9hfilWWdgWyt5GMldKvgPNvkJn2RjDIZwVz3re5eZeOTLF1mVyxPcmhknWl1UaB_OTXM7JyHa9OVT0OHq6nolT9CZtLm2Cr5PRipZGeeQ4_AqBtJWf4rClohDbahfpeSBGRKNtTXW9OL8uxeGmxrVGF0FOSRTHGsdkSnI93FFRYv0GGc2MyDAwlPVl_g3eB4Q80pTprjVUUryGRrMmJW2XRI0sBwj-XrYKnqZiGtx25i0PEFZsFKDO8fh3pG5FPfna_BAluXSisho9ANlsktbIozUDO4r3c_lxuKMdM3WlDaJ3iT_4RWGy0tl6K4"}}
+[debug] [2026-05-04T00:25:53.424Z] [hosting] release: {"name":"projects/1082222107078/sites/rchat-5eb33/channels/live/releases/1777854450088000","version":{"name":"projects/1082222107078/sites/rchat-5eb33/versions/cc186b5f32ba01ba","status":"FINALIZED","config":{"headers":[{"headers":{"Cache-Control":"public,max-age=31536000,immutable"},"glob":"**/*.@(js|css)"},{"headers":{"Cache-Control":"no-cache"},"glob":"index.html"}],"rewrites":[{"glob":"**","path":"/index.html"}]},"labels":{"deployment-tool":"cli-firebase"},"createTime":"2026-05-04T00:27:24.857534Z","createUser":{"email":"mdfaridhossenrehad@gmail.com","imageUrl":"https://lh3.googleusercontent.com/a-/ALV-UjVk2BcWecnrH5TDkgbOrcoJedebaZeB_vTOyXjppY0zICi5ej_JRtKdVM7ECUx39fqxDCkuFEcZrz_T2FjewB2LkbVBNt3NSvhwcaLdVyTKVwLgvvy4prOathzoA9z4uXqBC6Ay_8FDWcu9VE6FI-zrMhgGKupC1oryDW8oVtxpHxuY0UmKMjp2XKL2GaO-jiUoECWPzFSRjDxAZ3g_2XOnhhjkeq0FL8d1bJsoqwiuS1_pjVQexsSshziYKUcpYdvMtGOm6uo5TDp0ZVq14EEcHpNM3WlBnAUvKmjHLLaCy67ZtJbPg9quqc7w360g5-6oL8hJ9-XGe3P-_DfiHZyskmbyEZLLFi2JDH8LB8bRO0Lxz4PBKBRmQjcUgLTf26vWbD2-wTdXYEjsax9IF_2-Bjf67lxTc5GB1csduPvzx5fHtmWRAVMLNVSSnT3ZPyjccjG-HcQdQvJbkoNJfI09Z2iWbweqGLdbBrP2z5uEohvqOntGmSmqlQvSaLu6BbggOV_aNVzQp6WT5bYuecpRxNdnVZ6-bF0Ad6hzHwkQPTYfpJbYHhGrIgxOkNdu54WvNKf1mz5hrV6dPsgrDo-yXxq6odJ5a7lrJeTKWv4lBDimNBlS0ixVxC1yIn6dy5xuoYb-de9_tjNtapSPcZcvlFTI9kMeigX_Ic4kNv1nGd0BErsTZvGy9zl4brhBkyuyK_fa-qoxfEUc6oOg57SK7ipmekknW5W0ZFiglQ2jFNdZ--Xkon7hxlw9hfilWWdgWyt5GMldKvgPNvkJn2RjDIZwVz3re5eZeOTLF1mVyxPcmhknWl1UaB_OTXM7JyHa9OVT0OHq6nolT9CZtLm2Cr5PRipZGeeQ4_AqBtJWf4rClohDbahfpeSBGRKNtTXW9OL8uxeGmxrVGF0FOSRTHGsdkSnI93FFRYv0GGc2MyDAwlPVl_g3eB4Q80pTprjVUUryGRrMmJW2XRI0sBwj-XrYKnqZiGtx25i0PEFZsFKDO8fh3pG5FPfna_BAluXSisho9ANlsktbIozUDO4r3c_lxuKMdM3WlDaJ3iT_4RWGy0tl6K4"},"finalizeTime":"2026-05-04T00:27:30.001806Z","finalizeUser":{"email":"mdfaridhossenrehad@gmail.com","imageUrl":"https://lh3.googleusercontent.com/a-/ALV-UjVk2BcWecnrH5TDkgbOrcoJedebaZeB_vTOyXjppY0zICi5ej_JRtKdVM7ECUx39fqxDCkuFEcZrz_T2FjewB2LkbVBNt3NSvhwcaLdVyTKVwLgvvy4prOathzoA9z4uXqBC6Ay_8FDWcu9VE6FI-zrMhgGKupC1oryDW8oVtxpHxuY0UmKMjp2XKL2GaO-jiUoECWPzFSRjDxAZ3g_2XOnhhjkeq0FL8d1bJsoqwiuS1_pjVQexsSshziYKUcpYdvMtGOm6uo5TDp0ZVq14EEcHpNM3WlBnAUvKmjHLLaCy67ZtJbPg9quqc7w360g5-6oL8hJ9-XGe3P-_DfiHZyskmbyEZLLFi2JDH8LB8bRO0Lxz4PBKBRmQjcUgLTf26vWbD2-wTdXYEjsax9IF_2-Bjf67lxTc5GB1csduPvzx5fHtmWRAVMLNVSSnT3ZPyjccjG-HcQdQvJbkoNJfI09Z2iWbweqGLdbBrP2z5uEohvqOntGmSmqlQvSaLu6BbggOV_aNVzQp6WT5bYuecpRxNdnVZ6-bF0Ad6hzHwkQPTYfpJbYHhGrIgxOkNdu54WvNKf1mz5hrV6dPsgrDo-yXxq6odJ5a7lrJeTKWv4lBDimNBlS0ixVxC1yIn6dy5xuoYb-de9_tjNtapSPcZcvlFTI9kMeigX_Ic4kNv1nGd0BErsTZvGy9zl4brhBkyuyK_fa-qoxfEUc6oOg57SK7ipmekknW5W0ZFiglQ2jFNdZ--Xkon7hxlw9hfilWWdgWyt5GMldKvgPNvkJn2RjDIZwVz3re5eZeOTLF1mVyxPcmhknWl1UaB_OTXM7JyHa9OVT0OHq6nolT9CZtLm2Cr5PRipZGeeQ4_AqBtJWf4rClohDbahfpeSBGRKNtTXW9OL8uxeGmxrVGF0FOSRTHGsdkSnI93FFRYv0GGc2MyDAwlPVl_g3eB4Q80pTprjVUUryGRrMmJW2XRI0sBwj-XrYKnqZiGtx25i0PEFZsFKDO8fh3pG5FPfna_BAluXSisho9ANlsktbIozUDO4r3c_lxuKMdM3WlDaJ3iT_4RWGy0tl6K4"}},"type":"DEPLOY","releaseTime":"2026-05-04T00:27:30.088Z","releaseUser":{"email":"mdfaridhossenrehad@gmail.com","imageUrl":"https://lh3.googleusercontent.com/a-/ALV-UjVk2BcWecnrH5TDkgbOrcoJedebaZeB_vTOyXjppY0zICi5ej_JRtKdVM7ECUx39fqxDCkuFEcZrz_T2FjewB2LkbVBNt3NSvhwcaLdVyTKVwLgvvy4prOathzoA9z4uXqBC6Ay_8FDWcu9VE6FI-zrMhgGKupC1oryDW8oVtxpHxuY0UmKMjp2XKL2GaO-jiUoECWPzFSRjDxAZ3g_2XOnhhjkeq0FL8d1bJsoqwiuS1_pjVQexsSshziYKUcpYdvMtGOm6uo5TDp0ZVq14EEcHpNM3WlBnAUvKmjHLLaCy67ZtJbPg9quqc7w360g5-6oL8hJ9-XGe3P-_DfiHZyskmbyEZLLFi2JDH8LB8bRO0Lxz4PBKBRmQjcUgLTf26vWbD2-wTdXYEjsax9IF_2-Bjf67lxTc5GB1csduPvzx5fHtmWRAVMLNVSSnT3ZPyjccjG-HcQdQvJbkoNJfI09Z2iWbweqGLdbBrP2z5uEohvqOntGmSmqlQvSaLu6BbggOV_aNVzQp6WT5bYuecpRxNdnVZ6-bF0Ad6hzHwkQPTYfpJbYHhGrIgxOkNdu54WvNKf1mz5hrV6dPsgrDo-yXxq6odJ5a7lrJeTKWv4lBDimNBlS0ixVxC1yIn6dy5xuoYb-de9_tjNtapSPcZcvlFTI9kMeigX_Ic4kNv1nGd0BErsTZvGy9zl4brhBkyuyK_fa-qoxfEUc6oOg57SK7ipmekknW5W0ZFiglQ2jFNdZ--Xkon7hxlw9hfilWWdgWyt5GMldKvgPNvkJn2RjDIZwVz3re5eZeOTLF1mVyxPcmhknWl1UaB_OTXM7JyHa9OVT0OHq6nolT9CZtLm2Cr5PRipZGeeQ4_AqBtJWf4rClohDbahfpeSBGRKNtTXW9OL8uxeGmxrVGF0FOSRTHGsdkSnI93FFRYv0GGc2MyDAwlPVl_g3eB4Q80pTprjVUUryGRrMmJW2XRI0sBwj-XrYKnqZiGtx25i0PEFZsFKDO8fh3pG5FPfna_BAluXSisho9ANlsktbIozUDO4r3c_lxuKMdM3WlDaJ3iT_4RWGy0tl6K4"}}
+[info] +  hosting[rchat-5eb33]: release complete 
+[info] 
+[info] +  Deploy complete! 
+[info] 
+[info] Project Console: https://console.firebase.google.com/project/rchat-5eb33/overview
+[info] Hosting URL: https://rchat-5eb33.web.app

@@ -3,6 +3,7 @@ import Message from "../models/Message.js";
 import { fileUrl } from "../middleware/uploadMiddleware.js";
 import { sanitizeText } from "../utils/validators.js";
 import { fetchLinkPreview } from "../utils/linkPreview.js";
+import { createMessageNotifications } from "../utils/notifications.js";
 import { sendMessagePush } from "../utils/pushNotifications.js";
 import { ensureMember, populateConversation } from "./conversationController.js";
 
@@ -74,8 +75,12 @@ export const createMessage = async (req, res, next) => {
     await conversation.save();
 
     const hydratedMessage = await populateMessage(Message.findById(message._id));
-    req.app.get("io")?.to(String(conversation._id)).emit("message_received", hydratedMessage);
-    req.app.get("io")?.to(String(conversation._id)).emit("conversation_updated", { conversationId: String(conversation._id) });
+    const io = req.app.get("io");
+    io?.to(String(conversation._id)).emit("message_received", hydratedMessage);
+    io?.to(String(conversation._id)).emit("conversation_updated", { conversationId: String(conversation._id) });
+    createMessageNotifications({ conversation, message: hydratedMessage, sender: req.user, io }).catch((error) => {
+      console.warn("In-app notification failed:", error.message);
+    });
     sendMessagePush({ conversation, message: hydratedMessage, sender: req.user }).catch((error) => {
       console.warn("Push notification failed:", error.message);
     });

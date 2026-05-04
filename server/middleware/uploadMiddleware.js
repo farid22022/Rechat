@@ -18,6 +18,8 @@ const allowed = new Set([
   "image/png",
   "image/webp",
   "image/gif",
+  "video/mp4",
+  "video/webm",
   "application/pdf",
   "text/plain",
   "audio/mpeg",
@@ -25,8 +27,6 @@ const allowed = new Set([
   "audio/webm",
   "audio/ogg",
   "audio/mp4",
-  "video/mp4",
-  "video/webm",
   "application/msword",
   "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
   "application/zip"

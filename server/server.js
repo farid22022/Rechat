@@ -13,6 +13,8 @@ import authRoutes from "./routes/authRoutes.js";
 import userRoutes from "./routes/userRoutes.js";
 import conversationRoutes from "./routes/conversationRoutes.js";
 import messageRoutes from "./routes/messageRoutes.js";
+import notificationRoutes from "./routes/notificationRoutes.js";
+import storyRoutes from "./routes/storyRoutes.js";
 import { notFound, errorHandler } from "./middleware/errorMiddleware.js";
 import registerSocketHandlers from "./socket/socketHandler.js";
 
@@ -81,6 +83,8 @@ app.use("/api/auth", authRoutes);
 app.use("/api/users", userRoutes);
 app.use("/api/conversations", conversationRoutes);
 app.use("/api/messages", messageRoutes);
+app.use("/api/notifications", notificationRoutes);
+app.use("/api/stories", storyRoutes);
 app.use(notFound);
 app.use(errorHandler);
 
